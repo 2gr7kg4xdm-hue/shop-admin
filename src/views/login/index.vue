@@ -10,15 +10,28 @@
       <h2 class="font-bold text-3xl text-gray-800">欢迎回来</h2>
       <div class="flex items-center justify-center space-x-2 my-5">
         <span class="h-px w-16 bg-gray-200"></span>
+        <span class="h-px w-16 bg-gray-200"></span>
         <span class="text-gray-300">账号密码登录</span>
         <span class="h-px w-16  bg-gray-200"></span>
       </div>
       <el-form :model="form" class="w-250px">
         <el-form-item>
-          <el-input v-model="form.username" placeholder="请输入用户名" />
+          <el-input v-model="form.username" placeholder="请输入用户名">
+            <template #prefix>
+              <el-icon>
+                <User />
+              </el-icon>
+            </template>
+          </el-input>
         </el-form-item>
         <el-form-item>
-          <el-input v-model="form.password" placeholder="请输入密码" />
+          <el-input v-model="form.password" placeholder="请输入密码">
+            <template #prefix>
+              <el-icon>
+                <Lock />
+              </el-icon>
+            </template>
+          </el-input>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="onSubmit" round color="#626aef" class="w-250px">登 录</el-button>
@@ -30,7 +43,6 @@
 
 <script setup>
 import { reactive } from 'vue'
-
 const form = reactive({
   username: '',
   password: ''

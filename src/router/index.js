@@ -8,7 +8,7 @@ const routes = [
     component: Layout 
   },
   {
-    path: '/login',
+    path: '',
     component: Login
   },
   {
