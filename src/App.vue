@@ -3,5 +3,9 @@
 </script>
 
 <template>
-  <button class=" bg-purple-500 text-indigo-50 px-4 py-2 rounded-full transition-all duration-500 hover:bg-purple-900 focus:ring-8 ring-purple-500">按钮</button>
+  <!-- 路由出口 -->
+   <router-view></router-view>
 </template>
+
+<style>
+</style>
