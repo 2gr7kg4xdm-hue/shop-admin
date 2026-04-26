@@ -13,8 +13,8 @@
         <span>账号密码登录</span>
         <span class="line"></span>
       </div>
-      <el-form :model="form" class="w-250px">
-        <el-form-item>
+      <el-form ref="formRef" :rules="rules" :model="form" class="w-250px">
+        <el-form-item prop="username">
           <el-input v-model="form.username" placeholder="请输入用户名">
             <template #prefix>
               <el-icon>
@@ -23,7 +23,7 @@
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item>
+        <el-form-item prop="password">
           <el-input v-model="form.password" placeholder="请输入密码">
             <template #prefix>
               <el-icon>
@@ -33,7 +33,7 @@
           </el-input>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="onSubmit" round color="#626aef" class="w-250px">登 录</el-button>
+          <el-button @click="checkFormRef" type="primary" round color="#626aef" class="w-250px">登 录</el-button>
         </el-form-item>
       </el-form>
     </el-col>
@@ -41,14 +41,36 @@
 </template>
 
 <script setup>
-import { reactive } from 'vue'
-const form = reactive({
+import { ref } from 'vue'
+import { ElMessage } from 'element-plus'
+const form = ref({
   username: '',
   password: ''
 })
-
-const onSubmit = () => {
-  console.log('submit!')
+// 创建规则对象
+const rules = {
+  username: [
+    { required: true, message: '用户名不能为空', trigger: 'blur' },
+  ],
+  password: [
+    { required: true, message: '密码不能为空', trigger: 'blur' },
+    { min: 6, max: 12, message: '密码长度6-12个字符', trigger: 'blur' },
+  ]
+}
+// 创建表单对象
+const formRef = ref(null)
+// 点击登录时表单校验
+const checkFormRef = () => {
+  formRef.value.validate((valid) => {
+    if(!valid) {
+      return false
+    } else {
+      ElMessage({
+        message: '登录成功',
+        type: 'success',
+      })
+    }
+  })
 }
 </script>
 
