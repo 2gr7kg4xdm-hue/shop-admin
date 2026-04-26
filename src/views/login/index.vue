@@ -24,7 +24,7 @@
           </el-input>
         </el-form-item>
         <el-form-item prop="password">
-          <el-input v-model="form.password" placeholder="请输入密码">
+          <el-input v-model="form.password" placeholder="请输入密码" type="password" show-password>
             <template #prefix>
               <el-icon>
                 <Lock />
@@ -33,7 +33,7 @@
           </el-input>
         </el-form-item>
         <el-form-item>
-          <el-button @click="checkFormRef" type="primary" round color="#626aef" class="w-250px">登 录</el-button>
+          <el-button @click="onSubmit" type="primary" round class="w-250px bg-[#626aef] hover:bg-[#5560d6]">登 录</el-button>
         </el-form-item>
       </el-form>
     </el-col>
@@ -45,6 +45,8 @@ import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { getLoginAPI } from '@/api/manager.js'
 import { useRouter } from 'vue-router'
+import { useUserStore } from '@/store/user'
+const userStore = useUserStore()
 const router = useRouter()
 const form = ref({
   username: '',
@@ -57,23 +59,27 @@ const rules = {
   ],
   password: [
     { required: true, message: '密码不能为空', trigger: 'blur' },
-    { min: 3, max: 5, message: '密码长度6-12个字符', trigger: 'blur' },
+    { min: 3, max: 5, message: '密码长度3-5个字符', trigger: 'blur' },
   ]
 }
 // 创建表单对象
 const formRef = ref(null)
 // 点击登录时表单校验
-const checkFormRef = () => {
+const onSubmit = () => {
   formRef.value.validate((valid) => {
     if(!valid) {
       return false
     } else {
       getLoginAPI(form.value).then(result => {
+        console.log(result)
         // 登录成功提示
         ElMessage({
           message: '登录成功',
           type: 'success',
         })
+        // 存储token和用户信息
+        userStore.getToken(result.data.data.token)
+        userStore.getUserInfo(form.value)
         // 跳转首页
         router.push('/')
       }).catch(err => {
