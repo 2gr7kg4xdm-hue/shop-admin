@@ -43,6 +43,9 @@
 <script setup>
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { getLoginAPI } from '@/api/manager.js'
+import { useRouter } from 'vue-router'
+const router = useRouter()
 const form = ref({
   username: '',
   password: ''
@@ -54,7 +57,7 @@ const rules = {
   ],
   password: [
     { required: true, message: '密码不能为空', trigger: 'blur' },
-    { min: 6, max: 12, message: '密码长度6-12个字符', trigger: 'blur' },
+    { min: 3, max: 5, message: '密码长度6-12个字符', trigger: 'blur' },
   ]
 }
 // 创建表单对象
@@ -65,9 +68,17 @@ const checkFormRef = () => {
     if(!valid) {
       return false
     } else {
-      ElMessage({
-        message: '登录成功',
-        type: 'success',
+      getLoginAPI(form.value).then(result => {
+        // 登录成功提示
+        ElMessage({
+          message: '登录成功',
+          type: 'success',
+        })
+        // 跳转首页
+        router.push('/')
+      }).catch(err => {
+        // 登录失败提示
+        ElMessage.error(err.response.data.msg)
       })
     }
   })

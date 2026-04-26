@@ -5,10 +5,10 @@ import NotFound from '@/views/404.vue'
 const routes = [
   {
     path: '/',
-    component: Layout 
+    component: Layout,
   },
   {
-    path: '',
+    path: '/login',
     component: Login
   },
   {
