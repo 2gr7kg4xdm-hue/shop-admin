@@ -6,10 +6,10 @@ export const useUserStore = defineStore('user', () => {
   const token = ref('')
   const  userInfo = ref({})
   // 声明action
-  const getToken = (val) => {
+  const setToken = (val) => {
     token.value = val
   }
-  const getUserInfo = (info) => {
+  const setUserInfo = (info) => {
     userInfo.value = info
   }
   // 退出登录，清空数据
@@ -21,8 +21,8 @@ export const useUserStore = defineStore('user', () => {
   return {
     token,
     userInfo,
-    getToken,
-    getUserInfo,
+    setToken,
+    setUserInfo,
     logout
   }
 }, {

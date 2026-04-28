@@ -9,3 +9,11 @@ export const getLoginAPI = (data) => {
     data
   })
 }
+
+// 管理员信息和权限菜单接口
+export const getManagerInfoAPI = () => {
+  return request({
+    url: 'admin/getinfo',
+    method: 'POST'
+  })
+}

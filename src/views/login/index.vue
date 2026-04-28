@@ -33,7 +33,7 @@
           </el-input>
         </el-form-item>
         <el-form-item>
-          <el-button @click="onSubmit" type="primary" round class="w-250px bg-[#626aef] hover:bg-[#5560d6]">登 录</el-button>
+          <el-button :loading="loading" @click="onSubmit" type="primary" round class="w-250px bg-[#626aef] hover:bg-[#5560d6]">登 录</el-button>
         </el-form-item>
       </el-form>
     </el-col>
@@ -42,8 +42,8 @@
 
 <script setup>
 import { ref } from 'vue'
-import { ElMessage } from 'element-plus'
-import { getLoginAPI } from '@/api/manager.js'
+import { toast } from '@/utils/message.js'
+import { getLoginAPI, getManagerInfoAPI } from '@/api/manager.js'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/store/user'
 const userStore = useUserStore()
@@ -52,6 +52,9 @@ const form = ref({
   username: '',
   password: ''
 })
+// 登录按钮加载状态
+const loading =
+ ref(false)
 // 创建规则对象
 const rules = {
   username: [
@@ -70,21 +73,21 @@ const onSubmit = () => {
     if(!valid) {
       return false
     } else {
-      getLoginAPI(form.value).then(result => {
-        console.log(result)
+      loading.value = true
+      getLoginAPI(form.value).then(res => {
+        console.log(res)
         // 登录成功提示
-        ElMessage({
-          message: '登录成功',
-          type: 'success',
+        toast('登录成功')
+        // 存储token
+        // 获取管理员信息
+        userStore.setToken(res.data.token)
+        getManagerInfoAPI().then(res2 => {
+          console.log(res2)
         })
-        // 存储token和用户信息
-        userStore.getToken(result.data.data.token)
-        userStore.getUserInfo(form.value)
         // 跳转首页
         router.push('/')
-      }).catch(err => {
-        // 登录失败提示
-        ElMessage.error(err.response.data.msg)
+      }).finally(() => {
+        loading.value = false
       })
     }
   })
