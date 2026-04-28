@@ -86,7 +86,7 @@ const onSubmit = () => {
           userStore.setUserInfo(res2)
         })
         // 跳转首页
-        router.push('/')
+        router.replace('/')
       }).finally(() => {
         loading.value = false
       })
