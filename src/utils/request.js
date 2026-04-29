@@ -1,7 +1,6 @@
 import axios from "axios"
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/store/user'
-import { toast } from "./message";
 
 // 创建axios实例(配置基地址和超时时间)
 const request = axios.create({
@@ -34,7 +33,6 @@ request.interceptors.response.use(function (response) {
   // 超出 2xx 范围的状态码都会触发该函数。
   // 对响应错误做点什么
   // 登录失败提示
-  toast(error.response.data.msg || '请求失败', 'error')
   return Promise.reject(error);
 });
 // 导出

@@ -13,7 +13,7 @@ export const useUserStore = defineStore('user', () => {
     userInfo.value = info
   }
   // 退出登录，清空数据
-  const logout = () => {
+  const logoutClear = () => {
     userInfo.value = {}
     token.value = ''
   }
@@ -23,7 +23,7 @@ export const useUserStore = defineStore('user', () => {
     userInfo,
     setToken,
     setUserInfo,
-    logout
+    logoutClear
   }
 }, {
   // 开启持久化

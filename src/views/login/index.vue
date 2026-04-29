@@ -70,25 +70,27 @@ const rules = {
 const formRef = ref(null)
 // 点击登录时表单校验
 const onSubmit = () => {
-  formRef.value.validate((valid) => {
+  formRef.value.validate(async (valid) => {
     if(!valid) {
       return false
     } else {
       loading.value = true
-      getLoginAPI(form.value).then(res => {
+      try {
+        const res = await getLoginAPI(form.value)
         // 登录成功提示
         toast('登录成功')
         // 存储token
         // 获取管理员信息
         userStore.setToken(res.data.token)
-        getManagerInfoAPI().then(res2 => {
-          userStore.setUserInfo(res2)
-        })
+        const res2 = await getManagerInfoAPI()
+        userStore.setUserInfo(res2)
         // 跳转首页
         router.replace('/')
-      }).finally(() => {
+      } catch (error) {
+        toast(error?.response?.data?.msg || '请求失败', 'error')
+      } finally {
         loading.value = false
-      })
+      }
     }
   })
 }

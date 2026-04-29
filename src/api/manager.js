@@ -17,3 +17,10 @@ export const getManagerInfoAPI = () => {
     method: 'POST'
   })
 }
+// 退出登录接口
+export const getLogoutAPI = () => {
+  return request({
+    url: 'admin/logout',
+    method: 'POST'
+  })
+}
