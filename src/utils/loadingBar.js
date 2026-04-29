@@ -8,5 +8,5 @@ export function showFullLoading() {
 }
 // 隐藏loading
 export function hideFullLoading() {
-  nprogress.start()
+  nprogress.done()
 }

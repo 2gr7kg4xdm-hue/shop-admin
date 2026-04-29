@@ -18,6 +18,8 @@ router.beforeEach((to, from, next) => {
     toast('请勿重新登录', 'error')
     return next({path: from.path ? from.path : '/'})
   }
+  const title = to.meta.title ? to.meta.title : ''
+  document.title = title + '--帝沙编程后台系统'
   next()
 })
 // 全局后置守卫

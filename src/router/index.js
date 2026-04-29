@@ -6,10 +6,16 @@ const routes = [
   {
     path: '/',
     component: Layout,
+    meta: {
+      title: '后台首页'
+    }
   },
   {
     path: '/login',
-    component: Login
+    component: Login,
+    meta: {
+      title: '登录页'
+    }
   },
   {
     path: '/:pathMatch(.*)*', 
