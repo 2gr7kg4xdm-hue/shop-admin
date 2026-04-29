@@ -24,3 +24,12 @@ export const getLogoutAPI = () => {
     method: 'POST'
   })
 }
+
+// 修改密码接口
+export const updatePasswordAPI = (data) => {
+  return request({
+    url: 'admin/updatepassword',
+    method: 'POST',
+    data
+  })
+}
