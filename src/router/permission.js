@@ -1,7 +1,11 @@
 import router from './index.js'
 import { useUserStore } from '@/store/user.js'
 import { toast } from '@/utils/message.js'
+import { showFullLoading, hideFullLoading } from '@/utils/loadingBar.js'
+// 全局前置守卫
 router.beforeEach((to, from, next) => {
+  // 显示loading进度条
+  showFullLoading()
   const userStore = useUserStore()
   const token = userStore.token
   // 如果没登录，就跳回登录页
@@ -15,4 +19,9 @@ router.beforeEach((to, from, next) => {
     return next({path: from.path ? from.path : '/'})
   }
   next()
+})
+// 全局后置守卫
+router.afterEach((to, from) => {
+  // 隐藏loading进度条
+  hideFullLoading()
 })
