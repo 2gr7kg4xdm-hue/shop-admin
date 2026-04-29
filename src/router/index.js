@@ -2,13 +2,20 @@ import { createWebHashHistory, createRouter } from 'vue-router'
 import Layout from '@/views/layout/index.vue'
 import Login from '@/views/login/index.vue'
 import NotFound from '@/views/404.vue'
+import Admin from '@/views/layouts/index.vue'
 const routes = [
   {
     path: '/',
-    component: Layout,
-    meta: {
-      title: '后台首页'
-    }
+    component: Admin,
+    children: [
+      {
+        path: '/',
+        component: Layout,
+        meta: {
+          title: '后台首页'
+        }
+      }
+    ]
   },
   {
     path: '/login',

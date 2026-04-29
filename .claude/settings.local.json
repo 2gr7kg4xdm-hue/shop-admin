@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s http://localhost:5173/src/main.js)",
+      "Bash(node -e \"const icons = require\\('@element-plus/icons-vue'\\); console.log\\(Object.keys\\(icons\\).filter\\(k => k.includes\\('Goods'\\) || k.includes\\('Picture'\\)\\)\\)\")",
+      "Bash(npm uninstall *)"
+    ]
+  }
+}
