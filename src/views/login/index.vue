@@ -13,7 +13,7 @@
         <span>账号密码登录</span>
         <span class="line"></span>
       </div>
-      <el-form ref="formRef" :rules="rules" :model="form" class="w-250px">
+      <el-form ref="formRef" :rules="rules" :model="form" class="w-250px" @keyup.enter="onSubmit">
         <el-form-item prop="username">
           <el-input v-model="form.username" placeholder="请输入用户名">
             <template #prefix>
@@ -76,7 +76,6 @@ const onSubmit = () => {
     } else {
       loading.value = true
       getLoginAPI(form.value).then(res => {
-        console.log(res)
         // 登录成功提示
         toast('登录成功')
         // 存储token
