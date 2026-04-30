@@ -40,30 +40,27 @@
       </el-dropdown>
     </div>
   </div>
-  <!-- 修改密码抽屉 -->
-  <el-drawer v-model="showDrawer" title="修改密码" :close-on-click-modal="false" size="45%">
-    <el-form ref="formRef" :rules="rules" :model="form" @keyup.enter="onSubmit" label-width="80px" size="small">
-      <el-form-item prop="oldpassword" label="旧密码">
-        <el-input type="password" show-password v-model="form.oldpassword" placeholder="请输入旧密码">
-        </el-input>
-      </el-form-item>
-      <el-form-item label="新密码" prop="password">
-        <el-input v-model="form.password" placeholder="请输入新密码" type="password" show-password>
-        </el-input>
-      </el-form-item>
-      <el-form-item label="确认密码" prop="repassword">
-        <el-input v-model="form.repassword" placeholder="请输入确认密码" type="password" show-password>
-        </el-input>
-      </el-form-item>
-      <el-form-item>
-        <el-button :loading="loading" @click="onSubmit" type="primary">提交</el-button>
-      </el-form-item>
-    </el-form>
-  </el-drawer>
+  <form-drawer ref="formDrawerRef" title="修改密码" destroy-on-close @submit="onSubmit">
+      <el-form ref="formRef" :rules="rules" :model="form" @keyup.enter="onSubmit" label-width="80px" size="small">
+        <el-form-item prop="oldpassword" label="旧密码">
+          <el-input type="password" show-password v-model="form.oldpassword" placeholder="请输入旧密码">
+          </el-input>
+        </el-form-item>
+        <el-form-item label="新密码" prop="password">
+          <el-input v-model="form.password" placeholder="请输入新密码" type="password" show-password>
+          </el-input>
+        </el-form-item>
+        <el-form-item label="确认密码" prop="repassword">
+          <el-input v-model="form.repassword" placeholder="请输入确认密码" type="password" show-password>
+          </el-input>
+        </el-form-item>
+      </el-form>
+  </form-drawer>
 </template>
 
 <script setup>
 import { getLogoutAPI, updatePasswordAPI } from '@/api/manager'
+import FormDrawer from '@/components/FormDrawer.vue'
 import { showModel, toast } from '@/utils/message'
 import { useUserStore } from '@/store/user.js'
 import { useRouter } from 'vue-router'
@@ -77,9 +74,7 @@ const form = ref({
   password: '',
   repassword: ''
 })
-// 登录按钮加载状态
-const loading =
-  ref(false)
+
 // 创建规则对象
 const rules = {
   oldpassword: [
@@ -112,7 +107,7 @@ const onSubmit = () => {
     if (!valid) {
       return false
     } else {
-      loading.value = true
+      formDrawerRef.value.showLoading()
       try {
         await updatePasswordAPI(form.value)
         // 提示修改密码成功
@@ -122,19 +117,20 @@ const onSubmit = () => {
         // 跳转登录页
         router.push('/login')
       } catch (error) {
-        toast(error?.response?.data?.msg || '请求失败', 'error')
+        // 错误提示由响应拦截器统一处理
       } finally {
-        loading.value = false
+        formDrawerRef.value.hideLoading()
       }
     }
   })
 }
 // 修改密码
-const showDrawer = ref(false)
+const formDrawerRef = ref(null)
 const handleCommand = (c) => {
   switch (c) {
     case 'rePassword':
-      showDrawer.value = true
+      // 显示修改密码抽屉
+      formDrawerRef.value.open()
       break;
     case 'logout':
       // 退出登录

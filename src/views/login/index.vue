@@ -87,7 +87,7 @@ const onSubmit = () => {
         // 跳转首页
         router.replace('/')
       } catch (error) {
-        toast(error?.response?.data?.msg || '请求失败', 'error')
+        // 错误提示由响应拦截器统一处理
       } finally {
         loading.value = false
       }

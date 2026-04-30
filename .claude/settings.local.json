@@ -6,7 +6,13 @@
       "Bash(curl -s http://localhost:3000)",
       "Bash(curl -s http://localhost:5173/src/main.js)",
       "Bash(node -e \"const icons = require\\('@element-plus/icons-vue'\\); console.log\\(Object.keys\\(icons\\).filter\\(k => k.includes\\('Goods'\\) || k.includes\\('Picture'\\)\\)\\)\")",
-      "Bash(npm uninstall *)"
+      "Bash(npm uninstall *)",
+      "Bash(node -e \"console.log\\(require\\('d:/vue3/shop-admin/node_modules/pinia/package.json'\\).version\\)\")",
+      "Bash(node -e \"console.log\\(require\\('d:/vue3/shop-admin/node_modules/pinia-plugin-persistedstate/package.json'\\).version\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(curl -s \"http://localhost:5173/src/views/layouts/components/header.vue\")",
+      "Bash(curl -s \"http://localhost:5173/src/components/FormDrawer.vue\")",
+      "Bash(curl -s \"http://localhost:5173/node_modules/.vite/deps/vue.js?v=59a00144\")"
     ]
   }
 }

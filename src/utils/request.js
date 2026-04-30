@@ -31,14 +31,13 @@ request.interceptors.response.use(function (response) {
 }, function (error) {
   // 超出 2xx 范围的状态码都会触发该函数。
   // 对响应错误做点什么
-  const msg = error?.response?.data?.msg || "请求失败"
-  if (msg.includes("非法token")) {
+  if (error?.response?.status === 401) {
     const userStore = useUserStore()
     userStore.logoutClear()
-    toast(msg, "error")
+    toast(error?.response?.data?.msg || "请求失败", "error")
     setTimeout(() => location.reload(), 500)
   } else {
-    toast(msg, "error")
+    toast(error?.response?.data?.msg || "请求失败", "error")
   }
   return Promise.reject(error);
 });
