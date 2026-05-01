@@ -1,6 +1,7 @@
-import router from './index.js'
+import { router } from './index.js'
 import { useUserStore } from '@/store/user.js'
 import { toast } from '@/utils/message.js'
+import { addRouters } from './index.js'
 import { showFullLoading, hideFullLoading } from '@/utils/loadingBar.js'
 // 全局前置守卫
 router.beforeEach((to, from, next) => {
@@ -18,9 +19,15 @@ router.beforeEach((to, from, next) => {
     toast('请勿重新登录', 'error')
     return next({path: from.path ? from.path : '/'})
   }
+  // 是否有新的路由
+  let hasNewRouter = false
+  // 登录了之后,动态添加路由
+  if(token) {
+    hasNewRouter = addRouters(userStore.userInfo.data.menus)
+  }
   const title = to.meta.title ? to.meta.title : ''
   document.title = title + '--帝沙编程后台系统'
-  next()
+  hasNewRouter ? next(to.fullPath) : next()
 })
 // 全局后置守卫
 router.afterEach((to, from) => {
