@@ -4,7 +4,7 @@
       <Header></Header>
     </el-header>
     <el-container>
-      <el-aside>
+      <el-aside :style="{ width: appStore.asideWidth }">
         <Aside></Aside>
       </el-aside>
       <el-main>
@@ -20,4 +20,12 @@
 import Header from './components/header.vue'
 import Aside from './components/aside.vue'
 import TagNav from './components/tagNav.vue'
+import { useAppStore } from '@/store/app.js'
+const appStore = useAppStore()
 </script>
+
+<style>
+.el-aside {
+  transition: all .3s;
+}
+</style>

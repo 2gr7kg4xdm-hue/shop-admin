@@ -4,8 +4,9 @@
       <el-icon size="25" class="mr-2"><eleme-filled /></el-icon>
       帝莎编程
     </span>
-    <el-icon class="icon-btn">
-      <Fold />
+    <el-icon @click="appStore.setAsideWidth" class="icon-btn">
+      <Fold v-if="appStore.asideWidth === '250px'" />
+      <Expand v-else />
     </el-icon>
     <el-tooltip effect="dark" content="刷新" placement="bottom">
       <el-icon @click="handleFresh" class="icon-btn">
@@ -60,10 +61,12 @@
 
 <script setup>
 import { useUserStore } from '@/store/user.js'
+import { useAppStore } from '@/store/app.js'
 import { useRepassoword, useLogout } from '@/conposables/UsePassword'
 import FormDrawer from '@/components/FormDrawer.vue'
 import { useFullscreen } from '@vueuse/core'
 const userStore = useUserStore()
+const appStore = useAppStore()
 const { isFullscreen, toggle } = useFullscreen()
 const { form,
   rules,

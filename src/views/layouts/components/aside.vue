@@ -1,6 +1,6 @@
 <template>
-  <div class="f-menu">
-    <el-menu router :default-active="route.path" class="border-0">
+  <div :style="{ width: appStore.asideWidth }" class="f-menu">
+    <el-menu :collapse="isCollapse" :unique-opened="true" :collapse-transition="false" router :default-active="route.path" class="border-0">
       <template v-for="(item, index) in asideMenus" :key="index">
         <el-sub-menu v-if="item.children && item.children.length > 0" :index="item.name">
           <template #title>
@@ -23,6 +23,9 @@
   </div>
 </template>
 <script setup>
+import { useAppStore } from '@/store/app.js'
+import { computed } from 'vue'
+const appStore = useAppStore()
 import { useRoute } from 'vue-router'
 const route = useRoute()
 // 侧边菜单
@@ -119,12 +122,16 @@ const asideMenus = [{
   }]
 },
 ]
+// 是否折叠
+const isCollapse = computed(() => !(appStore.asideWidth === '250px')) 
 </script>
 <style>
 .f-menu {
+  transition: all 0.3s;
   @apply bg-gray-50 fixed left-0 bottom-0 z-50;
   top: 64px;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
   box-shadow: 2px 0 8px 0 rgb(29 35 41 / 5%);
 }
 </style>
