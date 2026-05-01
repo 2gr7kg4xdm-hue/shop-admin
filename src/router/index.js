@@ -5,7 +5,7 @@ import NotFound from '@/views/404.vue'
 import Admin from '@/views/layouts/index.vue'
 import GoodsList from '@/views/goods/index.vue'
 import Category from '@/views/category/index.vue'
-// 默认路由
+// 默认路由, 所有人都能访问
 const routes = [
   {
     path: '/',
