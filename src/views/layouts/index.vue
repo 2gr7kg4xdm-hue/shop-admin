@@ -29,6 +29,6 @@ const appStore = useAppStore()
   transition: all .3s;
 }
 .el-main {
-  padding-top: 44px;
+  padding-top: 60px;
 }
 </style>

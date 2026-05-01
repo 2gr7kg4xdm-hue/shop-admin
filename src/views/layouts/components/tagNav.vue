@@ -41,14 +41,28 @@ const activeTab = ref(route.path)
 if (!tabListStore.tabList.some(item => item.path === '/')) {
   tabListStore.tabList.unshift({ title: '后台首页', path: '/' })
 }
-
-const removeTab = (targetName) => {
-
+// 删除标签导航
+const removeTab = (removePath) => {
+  const tabs = tabListStore.tabList
+  let aTab = activeTab.value
+  if(removePath === aTab) {
+    tabs.forEach((item, index) => {
+      if(removePath === item.path) {
+        const nextTab = tabs[index + 1] || tabs[index - 1]
+        if(nextTab) {
+          aTab = nextTab.path
+        }
+      }
+    })
+  }
+  activeTab.value = aTab
+  const removedTabList = tabs.filter(item => item.path !== removePath)
+  tabListStore.setTabList(removedTabList)
 }
 // 点击标签导航后,添加高亮并且跳转路由
-const changeTab = (path) => {
-  activeTab.value = path
-  router.push(path)
+const changeTab = (changePath) => {
+  activeTab.value = changePath
+  router.push(changePath)
 }
 // 添加标签导航
 function addTab(tab) {
