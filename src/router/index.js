@@ -3,6 +3,7 @@ import Layout from '@/views/layout/index.vue'
 import Login from '@/views/login/index.vue'
 import NotFound from '@/views/404.vue'
 import Admin from '@/views/layouts/index.vue'
+import GoodsList from '@/views/goods/GoodsList.vue'
 const routes = [
   {
     path: '/',
@@ -13,6 +14,13 @@ const routes = [
         component: Layout,
         meta: {
           title: '后台首页'
+        }
+      },
+      {
+        path: 'goods/list',
+        component: GoodsList,
+        meta: {
+          title: '商品管理'
         }
       }
     ]
