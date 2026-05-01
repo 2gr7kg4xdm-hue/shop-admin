@@ -25,8 +25,8 @@
       </el-tooltip>
       <el-dropdown class="dropdown" @command="handleCommand">
         <span class="flex items-center justify-center">
-          <el-avatar class="mr-2" :size="25" :src="userStore.userInfo.data.avatar" />
-          {{ userStore.userInfo.data.username }}
+          <el-avatar class="mr-2" :size="25" :src="userStore.userInfo.data?.avatar" />
+          {{ userStore.userInfo.data?.username }}
           <el-icon class="el-icon--right">
             <arrow-down />
           </el-icon>
@@ -41,96 +41,42 @@
     </div>
   </div>
   <form-drawer ref="formDrawerRef" title="修改密码" destroy-on-close @submit="onSubmit">
-      <el-form ref="formRef" :rules="rules" :model="form" @keyup.enter="onSubmit" label-width="80px" size="small">
-        <el-form-item prop="oldpassword" label="旧密码">
-          <el-input type="password" show-password v-model="form.oldpassword" placeholder="请输入旧密码">
-          </el-input>
-        </el-form-item>
-        <el-form-item label="新密码" prop="password">
-          <el-input v-model="form.password" placeholder="请输入新密码" type="password" show-password>
-          </el-input>
-        </el-form-item>
-        <el-form-item label="确认密码" prop="repassword">
-          <el-input v-model="form.repassword" placeholder="请输入确认密码" type="password" show-password>
-          </el-input>
-        </el-form-item>
-      </el-form>
+    <el-form ref="formRef" :rules="rules" :model="form" @keyup.enter="onSubmit" label-width="80px" size="small">
+      <el-form-item prop="oldpassword" label="旧密码">
+        <el-input type="password" show-password v-model="form.oldpassword" placeholder="请输入旧密码">
+        </el-input>
+      </el-form-item>
+      <el-form-item label="新密码" prop="password">
+        <el-input v-model="form.password" placeholder="请输入新密码" type="password" show-password>
+        </el-input>
+      </el-form-item>
+      <el-form-item label="确认密码" prop="repassword">
+        <el-input v-model="form.repassword" placeholder="请输入确认密码" type="password" show-password>
+        </el-input>
+      </el-form-item>
+    </el-form>
   </form-drawer>
 </template>
 
 <script setup>
-import { getLogoutAPI, updatePasswordAPI } from '@/api/manager'
-import FormDrawer from '@/components/FormDrawer.vue'
-import { showModel, toast } from '@/utils/message'
 import { useUserStore } from '@/store/user.js'
-import { useRouter } from 'vue-router'
-const userStore = useUserStore()
-const router = useRouter()
+import { useRepassoword, useLogout } from '@/conposables/UsePassword'
+import FormDrawer from '@/components/FormDrawer.vue'
 import { useFullscreen } from '@vueuse/core'
+const userStore = useUserStore()
 const { isFullscreen, toggle } = useFullscreen()
-import { ref } from 'vue'
-const form = ref({
-  oldpassword: '',
-  password: '',
-  repassword: ''
-})
-
-// 创建规则对象
-const rules = {
-  oldpassword: [
-    { required: true, message: '旧密码不能为空', trigger: 'blur' },
-  ],
-  password: [
-    { required: true, message: '新密码不能为空', trigger: 'blur' },
-    { min: 3, max: 5, message: '密码长度3-5个字符', trigger: 'blur' },
-  ],
-  repassword: [
-    { required: true, message: '确认密码不能为空', trigger: 'blur' },
-    { min: 3, max: 5, message: '密码长度3-5个字符', trigger: 'blur' },
-    {
-      validator: (rule, value, callback) => {
-        if (value !== form.value.password) {
-          callback(new Error('两次密码输入不一致'))
-        } else {
-          callback()
-        }
-      },
-      trigger: 'blur'
-    },
-  ]
-}
-// 创建表单对象
-const formRef = ref(null)
-// 点击登录时表单校验
-const onSubmit = () => {
-  formRef.value.validate(async (valid) => {
-    if (!valid) {
-      return false
-    } else {
-      formDrawerRef.value.showLoading()
-      try {
-        await updatePasswordAPI(form.value)
-        // 提示修改密码成功
-        toast('修改密码成功')
-        // 清除token和管理员信息
-        userStore.logoutClear()
-        // 跳转登录页
-        router.push('/login')
-      } catch (error) {
-        // 错误提示由响应拦截器统一处理
-      } finally {
-        formDrawerRef.value.hideLoading()
-      }
-    }
-  })
-}
-// 修改密码
-const formDrawerRef = ref(null)
+const { form,
+  rules,
+  formRef,
+  onSubmit,
+  formDrawerRef,
+  openRepasswordDrawer } = useRepassoword()
+  const { logout } = useLogout()
 const handleCommand = (c) => {
   switch (c) {
     case 'rePassword':
       // 显示修改密码抽屉
-      formDrawerRef.value.open()
+      openRepasswordDrawer()
       break;
     case 'logout':
       // 退出登录
@@ -142,19 +88,7 @@ const handleCommand = (c) => {
 const handleFresh = () => {
   location.reload()
 }
-const logout = () => {
-  showModel('你确定要退出登录吗').then(() => {
-    getLogoutAPI().finally(() => {
-      // 清除token和管理员信息
-      userStore.logoutClear()
-      // 跳转登录页
-      router.push('/login')
-      // 提示登录成功
-      toast('退出登录成功')
-    })
-  }).catch(() => {
-  })
-}
+
 </script>
 
 <style scoped>
