@@ -1,13 +1,14 @@
 <template>
   <div class="tag-nav" :style="{ left: appStore.asideWidth }">
-    <el-tabs v-model="editableTabsValue" type="card" class="demo-tabs" closable @tab-remove="removeTab">
-      <el-tab-pane v-for="item in editableTabs" :key="item.name" :label="item.title" :name="item.name"></el-tab-pane>
+    <el-tabs v-model="activeTab" type="card" class="demo-tabs" @tab-remove="removeTab" @tab-change="changeTab">
+      <el-tab-pane :closable="item.path !== '/'" v-for="item in tabListStore.tabList" :key="item.path"
+        :label="item.title" :name="item.path"></el-tab-pane>
     </el-tabs>
 
     <span class="tag-btn">
       <el-dropdown>
         <span class="el-dropdown-link">
-          <el-icon class="el-icon--right">
+          <el-icon>
             <arrow-down />
           </el-icon>
         </span>
@@ -28,138 +29,41 @@
 <script setup>
 import { ref } from 'vue'
 import { useAppStore } from '@/store/app'
+import { useTabListStore } from '@/store/tabList'
+import { useRoute, onBeforeRouteUpdate, useRouter } from 'vue-router'
+const route = useRoute()
+const router = useRouter()
 const appStore = useAppStore()
-let tabIndex = 2
-const editableTabsValue = ref('2')
-const editableTabs = ref([
-  {
-    title: 'Tab 1',
-    name: '1',
-    content: 'Tab 1 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-  {
-    title: 'Tab 2',
-    name: '2',
-    content: 'Tab 2 content',
-  },
-])
+const tabListStore = useTabListStore()
+const activeTab = ref(route.path)
 
-const addTab = (targetName) => {
-  const newTabName = `${++tabIndex}`
-  editableTabs.value.push({
-    title: 'New Tab',
-    name: newTabName,
-    content: 'New Tab content',
-  })
-  editableTabsValue.value = newTabName
+// 确保后台首页始终在 tabList 里
+if (!tabListStore.tabList.some(item => item.path === '/')) {
+  tabListStore.tabList.unshift({ title: '后台首页', path: '/' })
 }
+
 const removeTab = (targetName) => {
-  const tabs = editableTabs.value
-  let activeName = editableTabsValue.value
-  if (activeName === targetName) {
-    tabs.forEach((tab, index) => {
-      if (tab.name === targetName) {
-        const nextTab = tabs[index + 1] || tabs[index - 1]
-        if (nextTab) {
-          activeName = nextTab.name
-        }
-      }
-    })
-  }
 
-  editableTabsValue.value = activeName
-  editableTabs.value = tabs.filter((tab) => tab.name !== targetName)
 }
+// 点击标签导航后,添加高亮并且跳转路由
+const changeTab = (path) => {
+  activeTab.value = path
+  router.push(path)
+}
+// 添加标签导航
+function addTab(tab) {
+  const noTab = tabListStore.tabList.findIndex(item => item.path === tab.path)
+  if (noTab === -1) {
+    tabListStore.tabList.push(tab)
+  }
+}
+onBeforeRouteUpdate((to, from) => {
+  activeTab.value = to.path
+  addTab({
+    title: to.meta.title,
+    path: to.path
+  })
+})
 </script>
 
 <style scoped>
@@ -177,13 +81,14 @@ const removeTab = (targetName) => {
   height: 32px;
 }
 
-:deep(.el-tabs__header) {
-  @apply mb-0;
-}
-
 .el-tabs {
   flex: 1;
   overflow: hidden;
+}
+
+:deep(.el-tabs__header) {
+  border: 0 !important;
+  @apply mb-0;
 }
 
 :deep(.el-tabs__nav) {
@@ -196,7 +101,9 @@ const removeTab = (targetName) => {
   line-height: 32px;
   @apply bg-white mx-1 rounded;
 }
-:deep(.el-tabs__nav-next), :deep(.el-tabs__nav-prev) {
+
+:deep(.el-tabs__nav-next),
+:deep(.el-tabs__nav-prev) {
   height: 32px;
   line-height: 32px;
 }

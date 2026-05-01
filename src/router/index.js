@@ -40,7 +40,7 @@ const asyncRoutes = [
     name: 'goods/list',
     component: GoodsList,
     meta: {
-      title: '商品管理'
+      title: '商城管理'
     }
   },
   {
