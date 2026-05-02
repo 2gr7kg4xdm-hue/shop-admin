@@ -35,7 +35,9 @@
               </el-tag>
             </div>
           </template>
-          <span class="text-3xl font-bold text-gray-500">{{ item.value }}</span>
+          <span class="text-3xl font-bold text-gray-500">
+            <CountToValue :value="item.value"></CountToValue>
+          </span>
           <!-- 分割线 -->
           <el-divider />
           <div class="flex justify-between text-gray-500">
@@ -51,6 +53,7 @@
 </template>
 
 <script setup>
+import CountToValue from '@/components/CountToValue.vue'
 import { getStatistics1 } from '@/api/index.js'
 import { onMounted, ref } from 'vue'
 const panels = ref([])
