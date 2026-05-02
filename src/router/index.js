@@ -5,6 +5,13 @@ import NotFound from '@/views/404.vue'
 import Admin from '@/views/layouts/index.vue'
 import GoodsList from '@/views/goods/index.vue'
 import Category from '@/views/category/index.vue'
+import User from '@/views/user/index.vue'
+import Order from '@/views/order/index.vue'
+import Comment from '@/views/comment/index.vue'
+import Image from '@/views/imageStore/index.vue'
+import Notice from '@/views/notice/index.vue'
+import Setting from '@/views/setting/index.vue'
+import Coupon from '@/views/coupon/index.vue'
 // 默认路由, 所有人都能访问
 const routes = [
   {
@@ -44,13 +51,61 @@ const asyncRoutes = [
     }
   },
   {
-    path: 'category/list',
-    name: 'category/list',
-    component: Category,
+    path: 'user/list',
+    name: 'user/list',
+    component: User,
     meta: {
-      title: '分类列表'
+      title: '用户列表'
     }
-  }
+  },
+  {
+    path: 'order/list',
+    name: 'order/list',
+    component: Order,
+    meta: {
+      title: '订单列表'
+    }
+  },
+  {
+    path: 'comment/list',
+    name: 'comment/list',
+    component: Comment,
+    meta: {
+      title: '评价列表'
+    }
+  },
+  {
+    path: 'image/list',
+    name: 'image/list',
+    component: Image,
+    meta: {
+      title: '图库列表'
+    }
+  },
+  {
+    path: 'notice/list',
+    name: 'notice/list',
+    component: Notice,
+    meta: {
+      title: '公告列表'
+    }
+  },
+  {
+    path: 'setting/base',
+    name: 'setting/base',
+    component: Setting,
+    meta: {
+      title: '配置列表'
+    }
+  },
+  {
+    path: 'coupon/list',
+    name: 'coupon/list',
+    component: Coupon,
+    meta: {
+      title: '优惠券列表'
+    }
+  },
 ]
 
 export const router = createRouter({

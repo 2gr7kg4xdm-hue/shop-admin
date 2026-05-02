@@ -48,11 +48,12 @@
 
       </el-col>
     </el-row>
-
+    <IndexNav></IndexNav>
   </div>
 </template>
 
 <script setup>
+import IndexNav from '@/components/IndexNav.vue'
 import CountToValue from '@/components/CountToValue.vue'
 import { getStatistics1 } from '@/api/index.js'
 import { onMounted, ref } from 'vue'
