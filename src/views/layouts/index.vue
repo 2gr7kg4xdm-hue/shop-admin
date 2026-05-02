@@ -10,7 +10,11 @@
       <el-main>
         <TagNav></TagNav>
         <!-- 主体内容，路由出口 -->
-        <router-view></router-view>
+        <router-view v-slot="{ Component }">
+          <keep-alive :max="10">
+            <component :is="Component"></component>
+          </keep-alive>
+        </router-view>
       </el-main>
     </el-container>
   </el-container>
