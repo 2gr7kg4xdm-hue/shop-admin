@@ -65,7 +65,7 @@ export function addRouters(menus) {
   const findAndAddRouters = (arr) => {
     arr.forEach(ele => {
       // frontpath 是 /goods/list，去掉开头的 / 得到 goods/list，与 asyncRoutes 匹配
-      const path = ele.frontpath ? ele.frontpath.replace(/^\//, '') : ele.frontpath
+      const path = ele.frontpath ? (ele.frontpath === '/' ? '/' : ele.frontpath.replace(/^\//, '')) : ele.frontpath
       const item = asyncRoutes.find(item => item.path === path)
       if (item && !router.hasRoute(item.name)) {
         router.addRoute('admin', item)
