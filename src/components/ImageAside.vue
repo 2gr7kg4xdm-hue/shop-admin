@@ -12,7 +12,7 @@
   </el-aside>
 
   <FormDrawer title="新增" ref="formDrawerRef" @submit="handleSubmit">
-    <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false" size="normal">
+    <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false" size="default">
       <el-form-item label="分类名称" prop="name">
         <el-input v-model="form.name"></el-input>
       </el-form-item>
@@ -29,8 +29,8 @@ import FormDrawer from '@/components/FormDrawer.vue'
 import { onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import AsideList from './AsideList.vue'
-import { getImageAsideClassList } from '@/api/image_class.js'
-
+import { getImageAsideClassList, createImageClass } from '@/api/image_class.js'
+import { toast } from '@/utils/message.js'
 // 加载动画
 const loading = ref(false)
 const list = ref([])
@@ -79,10 +79,20 @@ const rules = {
   ]
 }
 const formRef = ref(null)
-const handleSubmit = () => {
-  formRef.value.validate((valid) => {
+const handleSubmit =() => {
+  formRef.value.validate(async (valid) => {
     if(!valid) return
-    else console.log('新增成功')
+    formDrawerRef.value.showLoading()
+    try {
+      await createImageClass(form.value)
+      toast('新增成功')
+      // 重新加载数据
+      getData(1)
+      // 关闭新增抽屉
+      formDrawerRef.value.close()
+    } finally {
+      formDrawerRef.value.hideLoading()
+    }
   })
 }
 </script>
