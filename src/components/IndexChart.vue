@@ -43,9 +43,11 @@ const changeActive = (type) => {
 let myChart = null
 onMounted(() => {
   var chartDom = document.getElementById('chart')
-  myChart = echarts.init(chartDom)
-  // 调用获取柱状图数据函数
-  getData()
+  if(chartDom) {
+    myChart = echarts.init(chartDom)
+    // 调用获取柱状图数据函数
+    getData()
+  }
 })
 // 在组件被销毁之前销毁图表
 onBeforeUnmount(() => {
