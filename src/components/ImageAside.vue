@@ -1,13 +1,22 @@
 <template>
   <el-aside class="image-aside" width="220px">
     <div class="top">
-      <div v-for="i in 100" :key="i">{{ i }}</div>
+      <AsideList active>
+        分页标题
+      </AsideList>
+      <AsideList>
+        分页标题
+      </AsideList>
     </div>
     <div class="bottom">
       分页区域
     </div>
   </el-aside>
 </template>
+
+<script setup>
+import AsideList from './AsideList.vue'
+</script>
 
 <style scoped>
 .image-aside {
