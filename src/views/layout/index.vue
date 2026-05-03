@@ -49,11 +49,18 @@
       </el-col>
     </el-row>
     <IndexNav></IndexNav>
+    <el-row :gutter="20">
+      <el-col :span="12" :offset="0">
+        <IndexChart></IndexChart>
+      </el-col>
+      <el-col :span="12" :offset="0"></el-col>
+    </el-row>
   </div>
 </template>
 
 <script setup>
 import IndexNav from '@/components/IndexNav.vue'
+import IndexChart from '@/components/IndexChart.vue'
 import CountToValue from '@/components/CountToValue.vue'
 import { getStatistics1 } from '@/api/index.js'
 import { onMounted, ref } from 'vue'
