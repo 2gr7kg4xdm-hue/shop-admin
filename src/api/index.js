@@ -7,6 +7,12 @@ export const getStatistics1 = () => {
     url: 'admin/statistics1',
   })
 }
+// 后台首页统计接口2
+export const getStatistics2 = () => {
+  return request({
+    url: 'admin/statistics2',
+  })
+}
 // 后台首页统计接口3
 export const getStatistics3 = (type) => {
   return request({

@@ -53,16 +53,20 @@
       <el-col :span="12" :offset="0">
         <IndexChart></IndexChart>
       </el-col>
-      <el-col :span="12" :offset="0"></el-col>
+      <el-col :span="12" :offset="0">
+        <IndexCard title="店铺及商品提示" tip="店铺及商品提示" :datas="goods" class="mb-3"></IndexCard>
+        <IndexCard title="交易提示" tip="需要立即处理的交易订单" :datas="order"></IndexCard>
+      </el-col>
     </el-row>
   </div>
 </template>
 
 <script setup>
+import IndexCard from '@/components/IndexCard.vue'
 import IndexNav from '@/components/IndexNav.vue'
 import IndexChart from '@/components/IndexChart.vue'
 import CountToValue from '@/components/CountToValue.vue'
-import { getStatistics1 } from '@/api/index.js'
+import { getStatistics1, getStatistics2 } from '@/api/index.js'
 import { onMounted, ref } from 'vue'
 const panels = ref([])
 onMounted(async () => {
@@ -72,5 +76,12 @@ onMounted(async () => {
   } catch (err) {
     console.log(err)
   }
+})
+const goods = ref([])
+const order = ref([])
+onMounted(async () => {
+    const res = await getStatistics2()
+    goods.value = res.data.goods
+    order.value = res.data.order
 })
 </script>
