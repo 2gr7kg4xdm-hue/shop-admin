@@ -5,8 +5,8 @@
       
     </el-header>
     <el-container>
-      <ImageAside ref="imageAsideRef"></ImageAside>
-      <ImageMain></ImageMain>
+      <ImageAside ref="imageAsideRef" @change="handleAsideChange"></ImageAside>
+      <ImageMain ref="imageMianRef"></ImageMain>
       
     </el-container>
   </el-container>
@@ -23,6 +23,8 @@ const imageAsideRef = ref(null)
 const handleOpenCreate = () => {
   imageAsideRef.value.handleCreate()
 }
+const imageMianRef = ref(null)
+const handleAsideChange = (image_class_id) => imageMianRef.value.loadImageList(image_class_id)  
 </script>
 
 <style scoped>

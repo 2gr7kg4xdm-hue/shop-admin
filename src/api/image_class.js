@@ -1,4 +1,4 @@
-// 这里写图库模块接口
+// 这里写图库侧边栏模块接口
 import request from "@/utils/request"
 
 // 获取图库模块侧边栏分类数据接口
@@ -21,5 +21,12 @@ export function updateImageClass(id, data) {
     url: `admin/image_class/${id}`,
     method: 'POST',
     data
+  })
+}
+// 删除图库分类接口
+export function deleteImageClass(id) {
+  return request({
+    url: `admin/image_class/${id}/delete`,
+    method: 'POST',
   })
 }

@@ -1,7 +1,7 @@
 <template>
   <el-aside class="image-aside" width="220px">
     <div class="top" v-loading="loading">
-      <AsideList v-for="item in list" :key="item.id" :active="activeId === item.id" @edit="handleEdit(item)">
+      <AsideList v-for="item in list" :key="item.id" :active="activeId === item.id" @edit="handleEdit(item)" @delete="handleDelete(item.id)" @click="handleActiveId(item.id)">
         {{ item.name }}
       </AsideList>
     </div>
@@ -29,7 +29,7 @@ import FormDrawer from '@/components/FormDrawer.vue'
 import { computed, onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import AsideList from './AsideList.vue'
-import { getImageAsideClassList, createImageClass, updateImageClass } from '@/api/image_class.js'
+import { getImageAsideClassList, createImageClass, updateImageClass, deleteImageClass } from '@/api/image_class.js'
 import { toast } from '@/utils/message.js'
 // 加载动画
 const loading = ref(false)
@@ -53,7 +53,7 @@ const getData = async (page = null) => {
     // 默认第一个分类高亮
     const item = list.value[0]
     if (item) {
-      activeId.value = item.id
+      handleActiveId(item.id)
     }
   } catch (err) {
     ElMessage.error('获取分类数据失败')
@@ -108,8 +108,26 @@ const handleEdit = (item) => {
   // 显示修改抽屉
   formDrawerRef.value.open()
 }
+// 删除
+const handleDelete = async (id) => {
+  try {
+    await deleteImageClass(id)
+    toast('删除成功')
+    getData()
+  } catch {
+    toast('删除失败', error)
+  }
+}
+// 点击的分类列表高亮
+const emit = defineEmits(['change'])
+
+const handleActiveId = (id) => {
+  activeId.value = id
+  emit('change', id)
+}
 defineExpose({
-  handleCreate
+  handleCreate,
+  handleActiveId
 })
 </script>
 
