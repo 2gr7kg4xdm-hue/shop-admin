@@ -1,7 +1,7 @@
 <template>
   <div class="aside-list" :class="{ active: active}">
     <span class="truncate"><slot></slot></span>
-    <el-button class="ml-auto" text type="primary" size="small" @click="$emit('edit')">
+    <el-button class="ml-auto" text type="primary" size="small" @click.stop="$emit('edit')">
       <el-icon :size="16"><Edit /></el-icon>
     </el-button>
     <el-popconfirm title="你确定要删除该分类吗？" confirm-button-text="确认" cancel-button-text="取消" @confirm="$emit('delete')">

@@ -7,3 +7,23 @@ export function getImageList(id, page = 1) {
     url: `admin/image_class/${id}/image/${page}`
   })
 }
+// 获取修改图片名称数据接口
+export function updateImage(id, name) {
+  return request({
+    url: `admin/image/${id}`,
+    method: 'POST',
+    data: {
+      name
+    }
+  })
+}
+// 获取删除图片数据接口
+export function delteImageList(ids) {
+  return request({
+    url: `admin/image/delete_all`,
+    method: 'POST',
+    data: {
+      ids
+    }
+  })
+}
