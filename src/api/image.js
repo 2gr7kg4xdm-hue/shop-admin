@@ -27,3 +27,6 @@ export function delteImageList(ids) {
     }
   })
 }
+
+// 上传图片网址
+export const updateFileInternet = '/api/admin/image/upload'

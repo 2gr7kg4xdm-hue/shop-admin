@@ -26,6 +26,10 @@
         @current-change="getData" />
     </div>
   </el-main>
+  <!-- 上传文件抽屉 -->
+  <el-drawer v-model="drawer" title="上传图片">
+    <UploadFile :data="{ image_class_id }" @success="handleUpdateSuccess"></UploadFile>
+  </el-drawer>
 </template>
 
 <script setup>
@@ -33,6 +37,7 @@ import { toast } from '@/utils/message.js'
 import { ref } from 'vue'
 import { getImageList, updateImage, delteImageList } from '@/api/image.js'
 import { showPrompt } from '@/utils/message'
+import UploadFile from '@/components/UploadFile.vue'
 // 分页
 const currentPage = ref(1)
 const total = ref(0)
@@ -77,9 +82,19 @@ const handleDeleteImage = async (id) => {
   toast('删除成功')
   getData()
 }
+// 上传图片
+const drawer = ref(false)
+const uploadImageFile = () => drawer.value = true
 defineExpose({
-  loadImageList
+  loadImageList,
+  uploadImageFile
 })
+// 上传成功
+const handleUpdateSuccess = () => {
+  getData(1)
+  toast('上传成功')
+  drawer.value = false
+}
 </script>
 
 <style scoped>
