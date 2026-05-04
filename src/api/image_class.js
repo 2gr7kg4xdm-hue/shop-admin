@@ -15,3 +15,11 @@ export function createImageClass(data) {
     data
   })
 }
+// 修改图库分类接口
+export function updateImageClass(id, data) {
+  return request({
+    url: `admin/image_class/${id}`,
+    method: 'POST',
+    data
+  })
+}

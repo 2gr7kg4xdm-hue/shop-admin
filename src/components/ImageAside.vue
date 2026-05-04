@@ -1,7 +1,7 @@
 <template>
   <el-aside class="image-aside" width="220px">
     <div class="top" v-loading="loading">
-      <AsideList v-for="item in list" :key="item.id" :active="activeId === item.id">
+      <AsideList v-for="item in list" :key="item.id" :active="activeId === item.id" @edit="handleEdit(item)">
         {{ item.name }}
       </AsideList>
     </div>
@@ -11,7 +11,7 @@
     </div>
   </el-aside>
 
-  <FormDrawer title="新增" ref="formDrawerRef" @submit="handleSubmit">
+  <FormDrawer :title="drawerTitle" ref="formDrawerRef" @submit="handleSubmit">
     <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false" size="default">
       <el-form-item label="分类名称" prop="name">
         <el-input v-model="form.name"></el-input>
@@ -26,10 +26,10 @@
 
 <script setup>
 import FormDrawer from '@/components/FormDrawer.vue'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import AsideList from './AsideList.vue'
-import { getImageAsideClassList, createImageClass } from '@/api/image_class.js'
+import { getImageAsideClassList, createImageClass, updateImageClass } from '@/api/image_class.js'
 import { toast } from '@/utils/message.js'
 // 加载动画
 const loading = ref(false)
@@ -62,13 +62,7 @@ const getData = async (page = null) => {
   }
 }
 onMounted(() => getData())
-// 新增图书
-const formDrawerRef = ref(null)
-const handleCreate = () => formDrawerRef.value.open()
 
-defineExpose({
-  handleCreate
-})
 const form = ref({
   name: '',
   order: 50
@@ -79,15 +73,18 @@ const rules = {
   ]
 }
 const formRef = ref(null)
+const editId = ref(0)
+const drawerTitle = computed(() => editId.value ? '修改' : '新增')
+
 const handleSubmit =() => {
   formRef.value.validate(async (valid) => {
     if(!valid) return
     formDrawerRef.value.showLoading()
     try {
-      await createImageClass(form.value)
-      toast('新增成功')
+      await (editId.value ? updateImageClass(editId.value, form.value) : createImageClass(form.value))
+      toast(drawerTitle.value + '成功')
       // 重新加载数据
-      getData(1)
+      getData(editId.value ? currentPage.value : 1)
       // 关闭新增抽屉
       formDrawerRef.value.close()
     } finally {
@@ -95,6 +92,25 @@ const handleSubmit =() => {
     }
   })
 }
+// 新增图书
+const formDrawerRef = ref(null)
+const handleCreate = () => {
+  editId.value = 0
+  form.value.name = ''
+  form.value.order = 50
+  formDrawerRef.value.open()
+}
+// 修改
+const handleEdit = (item) => {
+  editId.value = item.id
+  form.value.name = item.name
+  form.value.order = item.order
+  // 显示修改抽屉
+  formDrawerRef.value.open()
+}
+defineExpose({
+  handleCreate
+})
 </script>
 
 <style scoped>
