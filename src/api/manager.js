@@ -33,3 +33,17 @@ export const updatePasswordAPI = (data) => {
     data
   })
 }
+// 获取管理员接口
+export const getManagerList = (page, query = {}) => {
+  const q = []
+  for(const key in query) {
+    if(query[key]) {
+      q.push(`${key} = ${encodeURIComponent(query[key]) }`)
+    }
+  }
+  let r = q.join('&')
+  r = r ? ('?' + r) : ''
+  return request({
+    url: `admin/manager/${page}${r}`,
+  })
+}

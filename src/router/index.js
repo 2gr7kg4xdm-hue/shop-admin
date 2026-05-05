@@ -12,6 +12,7 @@ import Image from '@/views/imageStore/index.vue'
 import Notice from '@/views/notice/index.vue'
 import Setting from '@/views/setting/index.vue'
 import Coupon from '@/views/coupon/index.vue'
+import Manager from '@/views/manager/index.vue'
 // 默认路由, 所有人都能访问
 const routes = [
   {
@@ -104,6 +105,14 @@ const asyncRoutes = [
     component: Coupon,
     meta: {
       title: '优惠券列表'
+    }
+  },
+  {
+    path: 'manager/list',
+    name: 'manager/list',
+    component: Manager,
+    meta: {
+      title: '管理员列表'
     }
   },
 ]
