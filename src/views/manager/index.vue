@@ -1,5 +1,22 @@
 <template>
   <el-card shadow="never" class="border-0">
+    <!-- 搜索 -->
+     <el-form :model="searchForm" label-width="80px" size="small" class="mb-3">
+      <el-row :gutter="20">
+        <el-col :span="8" :offset="0">
+          <el-form-item label="关键词">
+            <el-input v-model="searchForm.keyword" placeholder="管理员昵称" clearable></el-input>
+          </el-form-item>
+        </el-col>
+        <el-col :span="8" :offset="8">
+          <div class="flex items-center justify-center">
+            <el-button type="primary" @click="getData">搜索</el-button>
+            <el-button @click="resetSearchForm">重置</el-button>
+          </div>
+        </el-col>
+      </el-row>
+     </el-form>
+     
     <!-- 新增和刷新 -->
     <div class="flex items-center justify-between mb-4">
       <el-button type="primary" size="small" @click="handleCreate">新增</el-button>
@@ -74,6 +91,17 @@ import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getNoticeList, createNotice, updateNotice, deleteNotice } from '@/api/notice'
 import { getManagerList } from '@/api/manager'
+
+// 搜索
+const searchForm = ref({
+  keyword: ''
+})
+// 重置
+const resetSearchForm = () => {
+  searchForm.value.keyword = ''
+  getData()
+}
+
 const tableData = ref([])
 // 加载动画
 const loading = ref(false)
@@ -90,7 +118,7 @@ const getData = async (page = null) => {
   }
   loading.value = true
   try {
-    const res = await getManagerList(currentPage.value)
+    const res = await getManagerList(currentPage.value, searchForm.value)
     total.value = res.data.totalCount
     tableData.value = res.data.list
   } catch {

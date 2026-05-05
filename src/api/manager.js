@@ -38,7 +38,7 @@ export const getManagerList = (page, query = {}) => {
   const q = []
   for(const key in query) {
     if(query[key]) {
-      q.push(`${key} = ${encodeURIComponent(query[key]) }`)
+      q.push(`${key}=${encodeURIComponent(query[key])}`)
     }
   }
   let r = q.join('&')
