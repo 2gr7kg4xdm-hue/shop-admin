@@ -15,4 +15,17 @@ export function createNotice(data) {
     method: 'POST',
     data
   })
+}// 修改公告数据接口
+export function updateNotice(id, data) {
+  return request({
+    url: `admin/notice/${id}`,
+    method: 'POST',
+    data
+  })
+}// 删除公告数据接口
+export function deleteNotice(id) {
+  return request({
+    url: `admin/notice/${id}/delete`,
+    method: 'POST'
+  })
 }

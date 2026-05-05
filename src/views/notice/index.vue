@@ -17,7 +17,7 @@
       <el-table-column prop="create_time" label="发布时间" width="380" />
       <el-table-column label="操作" width="180" align="center">
         <template #default="scope">
-          <el-button type="primary" size="small" text>修改</el-button>
+          <el-button type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
           <el-popconfirm title="你确定要删除该公告吗？" confirm-button-text="确认" cancel-button-text="取消"
             @confirm="handleDelete(scope.row.id)">
             <template #reference>
@@ -33,7 +33,7 @@
     </div>
 
     <!-- 新增表单抽屉 -->
-     <FormDrawer ref="formDrawerRef" title="新增" @submit="handleSubmit">
+     <FormDrawer ref="formDrawerRef" :title="drawerTitle" @submit="handleSubmit">
       <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false">
         <el-form-item label="公告标题" prop="title">
           <el-input v-model="form.title" placeholder="请输入公告标题"></el-input>
@@ -49,9 +49,9 @@
 
 <script setup>
 import FormDrawer from '@/components/FormDrawer.vue'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
-import { getNoticeList, createNotice } from '@/api/notice'
+import { getNoticeList, createNotice, updateNotice, deleteNotice } from '@/api/notice'
 const tableData = ref([])
 // 加载动画
 const loading = ref(false)
@@ -72,13 +72,18 @@ const getData = async (page = null) => {
     total.value = res.data.totalCount
     tableData.value = res.data.list
   } catch {
-    toast('获取分类数据失败', 'error')
+    toast('获取公告数据失败', 'error')
   } finally {
     loading.value = false
   }
 }
 onMounted(() => getData())
 
+// 重置表单
+const resetForm = () => {
+  if (formRef.value) formRef.value.clearValidate()
+  form.value = { title: '', content: '' }
+}
 // 新增
 const formDrawerRef = ref(null)
 const formRef = ref(null)
@@ -91,27 +96,44 @@ const rules = {
   content: [{ required: true, message: '公告内容不能为空', trigger: 'blur' }]
 }
 const handleCreate = () => {
+  editId.value = 0
   formDrawerRef.value.open()
+  resetForm()
 }
 
+const editId = ref(0)
+const drawerTitle = computed(() => editId.value ? "修改" : '新增' )
 // 提交
 const handleSubmit = () => {
   formRef.value.validate( async (valid) => {
     if (!valid) return
     formDrawerRef.value.showLoading()
     try {
-      await createNotice(form.value)
-      toast('新增公告成功')
-      getData(1)
+      await (editId.value ? updateNotice(editId.value, form.value) : createNotice(form.value))
+      toast(drawerTitle.value +'公告成功')
+      getData(editId.value ? false : 1)
       formDrawerRef.value.close()
     } finally {
       formDrawerRef.value.hideLoading()
     }
   })
 }
-
+// 修改
+const handleEdit = (row) => {
+  formDrawerRef.value.open()
+  editId.value = row.id
+  resetForm()
+  form.value.title = row.title
+  form.value.content = row.content
+}
 // 删除
-const handleDelete = () => {
-
+const handleDelete = async (id) => {
+  try {
+    await deleteNotice(id)
+    toast('删除公告成功')
+    getData(1)
+  } catch {
+    toast('删除公告失败', 'error')
+  }
 }
 </script>
