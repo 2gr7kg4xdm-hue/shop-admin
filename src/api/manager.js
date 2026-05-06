@@ -54,3 +54,15 @@ export function updateManagerStatus(id, status) {
     status
   })
 }
+// 增加管理员状态接口
+export function createManager(data) {
+  return request.post(`admin/manager`, data)
+}
+// 修改管理员接口
+export function updateManager(id, data) {
+  return request.post(`admin/manager/${id}`, data)
+}
+// 删除管理员接口
+export function deleteManager(id) {
+  return request.post(`admin/manager/${id}/delete`)
+}

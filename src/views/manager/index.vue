@@ -42,7 +42,7 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="所属管理员">
+      <el-table-column label="所属角色">
         <template #default="{ row }" align="center">
           <span>{{ row.role?.name || '-' }}</span>
         </template>
@@ -78,11 +78,28 @@
     <!-- 新增表单抽屉 -->
     <FormDrawer ref="formDrawerRef" :title="drawerTitle" @submit="handleSubmit">
       <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false">
-        <el-form-item label="公告标题" prop="title">
-          <el-input v-model="form.title" placeholder="请输入公告标题"></el-input>
+        <el-form-item label="用户名" prop="username">
+          <el-input v-model="form.username" placeholder="请输入用户名"></el-input>
         </el-form-item>
-        <el-form-item label="公告内容" prop="content">
-          <el-input v-model="form.content" type="textarea" placeholder="请输入公告内容" :rows="5"></el-input>
+        <el-form-item label="密码" prop="password">
+          <el-input v-model="form.password" placeholder="请输入密码"></el-input>
+        </el-form-item>
+        <el-form-item label="头像" prop="avatar">
+          <el-input v-model="form.avatar"></el-input>
+        </el-form-item>
+        <el-form-item label="所属角色" prop="role_id">
+          <el-select v-model="form.role_id" placeholder="请选择所属角色" clearable filterable>
+            <el-option v-for="item in roles"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id">
+            </el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="状态" prop="status">
+          <el-switch v-model="form.status" :active-value="1" :inactive-value="0">
+          </el-switch>
+          
         </el-form-item>
       </el-form>
     </FormDrawer>
@@ -94,8 +111,7 @@
 import FormDrawer from '@/components/FormDrawer.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
-import { getNoticeList, createNotice, updateNotice, deleteNotice } from '@/api/notice'
-import { getManagerList, updateManagerStatus } from '@/api/manager'
+import { getManagerList, updateManagerStatus, createManager, updateManager, deleteManager } from '@/api/manager'
 // 搜索
 const searchForm = ref({
   keyword: ''
@@ -113,7 +129,7 @@ const loading = ref(false)
 const currentPage = ref(1)
 const total = ref(0)
 const limit = ref(10)
-
+const roles = ref([])
 // 获取数据
 const getData = async (page = null) => {
   // 切换页数
@@ -124,6 +140,7 @@ const getData = async (page = null) => {
   try {
     const res = await getManagerList(currentPage.value, searchForm.value)
     total.value = res.data.totalCount
+    roles.value = res.data.roles
     tableData.value = res.data.list.map(item => {
       item.statusLoading = false
       return item
@@ -139,18 +156,26 @@ onMounted(() => getData())
 // 重置表单
 const resetForm = () => {
   if (formRef.value) formRef.value.clearValidate()
-  form.value = { title: '', content: '' }
+  form.value = {     
+    username: '',
+    password: '',
+    role_id: null,
+    status: 1,
+    avatar: '' }
 }
 // 新增
 const formDrawerRef = ref(null)
 const formRef = ref(null)
 const form = ref({
-  title: '',
-  content: ''
+  username: '',
+  password: '',
+  role_id: null,
+  status: 1,
+  avatar: ''
 })
 const rules = {
-  title: [{ required: true, message: '公告标题不能为空', trigger: 'blur' }],
-  content: [{ required: true, message: '公告内容不能为空', trigger: 'blur' }]
+  username: [{ required: true, message: '用户名不能为空', trigger: 'blur' }],
+  password: [{ required: true, message: '密码不能为空', trigger: 'blur' }]
 }
 const handleCreate = () => {
   editId.value = 0
@@ -166,8 +191,8 @@ const handleSubmit = () => {
     if (!valid) return
     formDrawerRef.value.showLoading()
     try {
-      await (editId.value ? updateNotice(editId.value, form.value) : createNotice(form.value))
-      toast(drawerTitle.value + '公告成功')
+      await (editId.value ? updateManager(editId.value, form.value) : createManager(form.value))
+      toast(drawerTitle.value + '管理员成功')
       getData(editId.value ? false : 1)
       formDrawerRef.value.close()
     } finally {
@@ -180,13 +205,16 @@ const handleEdit = (row) => {
   formDrawerRef.value.open()
   editId.value = row.id
   resetForm()
-  form.value.title = row.title
-  form.value.content = row.content
+  form.value.username = row.username
+  form.value.password = row.password
+  form.value.role_id = row.role_id
+  form.value.status = row.status
+  form.value.avatar = row.avatar
 }
 // 删除
 const handleDelete = async (id) => {
   try {
-    await deleteNotice(id)
+    await deleteManager(id)
     toast('删除公告成功')
     getData(1)
   } catch {
