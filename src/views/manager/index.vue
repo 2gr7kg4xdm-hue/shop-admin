@@ -49,19 +49,24 @@
       </el-table-column>
       <el-table-column label="状态" width="120">
         <template #default="{ row }">
-          <el-switch :modelValue="row.status" :active-value="1" :inactive-value="0">
+          <el-switch :modelValue="row.status" :active-value="1" :inactive-value="0" :loading="row.statusLoading" :disabled="row.super ===1" @change="handleManagerStatus($event, row)">
           </el-switch>
         </template>
       </el-table-column>
       <el-table-column label="操作" width="180" align="center">
         <template #default="scope">
-          <el-button type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
-          <el-popconfirm title="你确定要删除该管理员吗？" confirm-button-text="确认" cancel-button-text="取消"
-            @confirm="handleDelete(scope.row.id)">
-            <template #reference>
-              <el-button type="primary" size="small" text>删除</el-button>
-            </template>
-          </el-popconfirm>
+          <div v-if="scope.row.super === 1">
+            <small class="text-sm text-gray-500">暂无操作</small>
+          </div>
+          <div v-else>
+            <el-button type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
+            <el-popconfirm title="你确定要删除该管理员吗？" confirm-button-text="确认" cancel-button-text="取消"
+              @confirm="handleDelete(scope.row.id)">
+              <template #reference>
+                <el-button type="primary" size="small" text>删除</el-button>
+              </template>
+            </el-popconfirm>
+          </div>
         </template>
       </el-table-column>
     </el-table>
@@ -90,8 +95,7 @@ import FormDrawer from '@/components/FormDrawer.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getNoticeList, createNotice, updateNotice, deleteNotice } from '@/api/notice'
-import { getManagerList } from '@/api/manager'
-
+import { getManagerList, updateManagerStatus } from '@/api/manager'
 // 搜索
 const searchForm = ref({
   keyword: ''
@@ -120,7 +124,10 @@ const getData = async (page = null) => {
   try {
     const res = await getManagerList(currentPage.value, searchForm.value)
     total.value = res.data.totalCount
-    tableData.value = res.data.list
+    tableData.value = res.data.list.map(item => {
+      item.statusLoading = false
+      return item
+    })
   } catch {
     toast('获取公告数据失败', 'error')
   } finally {
@@ -184,6 +191,18 @@ const handleDelete = async (id) => {
     getData(1)
   } catch {
     toast('删除公告失败', 'error')
+  }
+}
+
+// 修改管理员状态
+const handleManagerStatus = async (status, row) => {
+  row.statusLoading = true
+  try {
+    await updateManagerStatus(row.id, status)
+    toast('修改状态成功')
+    row.status = status
+  } finally {
+    row.statusLoading = false
   }
 }
 </script>

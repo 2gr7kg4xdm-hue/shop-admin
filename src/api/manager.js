@@ -47,3 +47,10 @@ export const getManagerList = (page, query = {}) => {
     url: `admin/manager/${page}${r}`,
   })
 }
+
+// 修改管理员状态接口
+export function updateManagerStatus(id, status) {
+  return request.post(`admin/manager/${id}/update_status`, {
+    status
+  })
+}
