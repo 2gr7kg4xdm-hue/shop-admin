@@ -52,73 +52,41 @@ import FormDrawer from '@/components/FormDrawer.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getNoticeList, createNotice, updateNotice, deleteNotice } from '@/api/notice'
-import { useInitTable } from '@/conposables/useCommon'
+import { useInitTable, useInitForm } from '@/conposables/useCommon'
 const {
   tableData,
   loading,
   currentPage,
   total,
   limit,
-  getData
+  getData,
+  handleDelete
 } = useInitTable({
-  getList: getNoticeList
+  getList: getNoticeList,
+  delete: deleteNotice
 })
 
-// 重置表单
-const resetForm = () => {
-  if (formRef.value) formRef.value.clearValidate()
-  form.value = { title: '', content: '' }
-}
-// 新增
-const formDrawerRef = ref(null)
-const formRef = ref(null)
-const form = ref({
-  title: '',
-  content: ''
+const {
+  formDrawerRef,
+  formRef,
+  form,
+  rules,
+  drawerTitle,
+  handleCreate,
+  handleSubmit,
+  handleEdit,
+} = useInitForm({
+  form: {
+    title: '', 
+    content: ''
+  },
+  rules: {
+    title: [{ required: true, message: '公告标题不能为空', trigger: 'blur' }],
+    content: [{ required: true, message: '公告内容不能为空', trigger: 'blur' }]
+  },
+  update: updateNotice,
+  create: createNotice,
+  getData,
 })
-const rules = {
-  title: [{ required: true, message: '公告标题不能为空', trigger: 'blur' }],
-  content: [{ required: true, message: '公告内容不能为空', trigger: 'blur' }]
-}
-const handleCreate = () => {
-  editId.value = 0
-  formDrawerRef.value.open()
-  resetForm()
-}
 
-const editId = ref(0)
-const drawerTitle = computed(() => editId.value ? "修改" : '新增' )
-// 提交
-const handleSubmit = () => {
-  formRef.value.validate( async (valid) => {
-    if (!valid) return
-    formDrawerRef.value.showLoading()
-    try {
-      await (editId.value ? updateNotice(editId.value, form.value) : createNotice(form.value))
-      toast(drawerTitle.value +'公告成功')
-      getData(editId.value ? false : 1)
-      formDrawerRef.value.close()
-    } finally {
-      formDrawerRef.value.hideLoading()
-    }
-  })
-}
-// 修改
-const handleEdit = (row) => {
-  formDrawerRef.value.open()
-  editId.value = row.id
-  resetForm()
-  form.value.title = row.title
-  form.value.content = row.content
-}
-// 删除
-const handleDelete = async (id) => {
-  try {
-    await deleteNotice(id)
-    toast('删除公告成功')
-    getData(1)
-  } catch {
-    toast('删除公告失败', 'error')
-  }
-}
 </script>

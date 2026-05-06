@@ -114,7 +114,7 @@ import ChooseImage from '@/components/ChooseImage.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getManagerList, updateManagerStatus, createManager, updateManager, deleteManager } from '@/api/manager'
-import { useInitTable } from '@/conposables/useCommon'
+import { useInitTable, useInitForm } from '@/conposables/useCommon'
 const {
   searchForm,
   resetSearchForm,
@@ -123,12 +123,16 @@ const {
   currentPage,
   total,
   limit,
-  getData
+  getData,
+  handleDelete,
+  handleManagerStatus
 } = useInitTable({
   searchForm: {
     keyword: ''
   },
   getList: getManagerList,
+  delete: deleteManager,
+  updateStatus: updateManagerStatus,
   onGetListSuccess : (res) => {
     total.value = res.data.totalCount
     roles.value = res.data.roles
@@ -138,85 +142,30 @@ const {
     })
   }
 })
-const roles = ref([])
-// 重置表单
-const resetForm = () => {
-  if (formRef.value) formRef.value.clearValidate()
-  form.value = {     
+const {
+  formDrawerRef,
+  formRef,
+  form,
+  rules,
+  drawerTitle,
+  handleCreate,
+  handleSubmit,
+  handleEdit,
+} = useInitForm({
+  form: {
     username: '',
     password: '',
     role_id: null,
     status: 1,
-    avatar: '' }
-}
-// 新增
-const formDrawerRef = ref(null)
-const formRef = ref(null)
-const form = ref({
-  username: '',
-  password: '',
-  role_id: null,
-  status: 1,
-  avatar: ''
+    avatar: ''
+  },
+  rules: {
+    username: [{ required: true, message: '用户名不能为空', trigger: 'blur' }],
+    password: [{ required: true, message: '密码不能为空', trigger: 'blur' }]
+  },
+  update: updateManager,
+  create: createManager,
+  getData
 })
-const rules = {
-  username: [{ required: true, message: '用户名不能为空', trigger: 'blur' }],
-  password: [{ required: true, message: '密码不能为空', trigger: 'blur' }]
-}
-const handleCreate = () => {
-  editId.value = 0
-  formDrawerRef.value.open()
-  resetForm()
-}
-
-const editId = ref(0)
-const drawerTitle = computed(() => editId.value ? "修改" : '新增')
-// 提交
-const handleSubmit = () => {
-  formRef.value.validate(async (valid) => {
-    if (!valid) return
-    formDrawerRef.value.showLoading()
-    try {
-      await (editId.value ? updateManager(editId.value, form.value) : createManager(form.value))
-      toast(drawerTitle.value + '管理员成功')
-      getData(editId.value ? false : 1)
-      formDrawerRef.value.close()
-    } finally {
-      formDrawerRef.value.hideLoading()
-    }
-  })
-}
-// 修改
-const handleEdit = (row) => {
-  formDrawerRef.value.open()
-  editId.value = row.id
-  resetForm()
-  form.value.username = row.username
-  form.value.password = row.password
-  form.value.role_id = row.role_id
-  form.value.status = row.status
-  form.value.avatar = row.avatar
-}
-// 删除
-const handleDelete = async (id) => {
-  try {
-    await deleteManager(id)
-    toast('删除公告成功')
-    getData(1)
-  } catch {
-    toast('删除公告失败', 'error')
-  }
-}
-
-// 修改管理员状态
-const handleManagerStatus = async (status, row) => {
-  row.statusLoading = true
-  try {
-    await updateManagerStatus(row.id, status)
-    toast('修改状态成功')
-    row.status = status
-  } finally {
-    row.statusLoading = false
-  }
-}
+const roles = ref([])
 </script>

@@ -1,15 +1,8 @@
-import { onMounted, reactive, ref } from "vue"
+import { onMounted, computed, reactive, ref } from "vue"
+import { toast } from '@/utils/message.js'
 
+// 搜索、重置、修改
 export function useInitTable(opt = {}) {
-  // // 搜索
-  // const searchForm = ref({
-  //   keyword: ''
-  // })
-  // // 重置
-  // const resetSearchForm = () => {
-  //   searchForm.value.keyword = ''
-  //   getData()
-  // }
   let searchForm = null
   let resetSearchForm = null
   if(opt.searchForm) {
@@ -53,6 +46,28 @@ export function useInitTable(opt = {}) {
     }
   }
   onMounted(() => getData())
+  // 删除
+  const handleDelete = async (id) => {
+    try {
+      await opt.delete(id)
+      toast('删除成功')
+      getData(1)
+    } catch {
+      toast('删除失败', 'error')
+    }
+  }
+
+  // 修改管理员状态
+  const handleManagerStatus = async (status, row) => {
+    row.statusLoading = true
+    try {
+      await opt.updateStatus(row.id, status)
+      toast('修改状态成功')
+      row.status = status
+    } finally {
+      row.statusLoading = false
+    }
+  }
   return {
     searchForm,
     resetSearchForm,
@@ -61,6 +76,67 @@ export function useInitTable(opt = {}) {
     currentPage,
     total,
     limit,
-    getData
+    getData,
+    handleDelete,
+    handleManagerStatus
+  }
+}
+
+// 新增和修改功能
+export function useInitForm(opt = {}) {
+  // 新增
+  const formDrawerRef = ref(null)
+  const formRef = ref(null)
+  const form = ref({})
+  const rules = opt.rules
+  const editId = ref(0)
+  // 重置表单
+  const resetForm = () => {
+    if (formRef.value) formRef.value.clearValidate()
+    form.value = { ...opt.form }
+  }
+  // 新增
+  const handleCreate = () => {
+    editId.value = 0
+    formDrawerRef.value.open()
+    resetForm()
+  }
+
+  const drawerTitle = computed(() => editId.value ? "修改" : '新增')
+  // 提交
+  const handleSubmit = () => {
+    formRef.value.validate(async (valid) => {
+      if (!valid) return
+      formDrawerRef.value.showLoading()
+      try {
+        await (editId.value ? opt.update(editId.value, form.value) : opt.create(form.value))
+        toast(drawerTitle.value + '成功')
+        opt.getData(editId.value ? false : 1)
+        formDrawerRef.value.close()
+      } finally {
+        formDrawerRef.value.hideLoading()
+      }
+    })
+  }
+  // 修改
+  const handleEdit = (row) => {
+    formDrawerRef.value.open()
+    editId.value = row.id
+    resetForm()
+    for(const key in row) {
+      form.value[key] = row[key]
+    }
+  }
+  return {
+    formDrawerRef,
+    formRef,
+    form,
+    rules,
+    editId,
+    drawerTitle,
+    resetForm,
+    handleCreate,
+    handleSubmit,
+    handleEdit,
   }
 }
