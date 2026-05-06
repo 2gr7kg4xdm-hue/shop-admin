@@ -1,4 +1,5 @@
 <template>
+  
   <el-card shadow="never" class="border-0">
     <!-- 搜索 -->
      <el-form :model="searchForm" label-width="80px" size="small" class="mb-3">
@@ -85,7 +86,7 @@
           <el-input v-model="form.password" placeholder="请输入密码"></el-input>
         </el-form-item>
         <el-form-item label="头像" prop="avatar">
-          <el-input v-model="form.avatar"></el-input>
+          <ChooseImage v-model="form.avatar"></ChooseImage>
         </el-form-item>
         <el-form-item label="所属角色" prop="role_id">
           <el-select v-model="form.role_id" placeholder="请选择所属角色" clearable filterable>
@@ -109,6 +110,7 @@
 
 <script setup>
 import FormDrawer from '@/components/FormDrawer.vue'
+import ChooseImage from '@/components/ChooseImage.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getManagerList, updateManagerStatus, createManager, updateManager, deleteManager } from '@/api/manager'

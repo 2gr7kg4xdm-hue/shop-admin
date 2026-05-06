@@ -1,0 +1,76 @@
+<template>
+  <div v-if="modelValue">
+    <el-image :src="modelValue" fit="cover" class="w-[100px] h-[100px] rounded border mr-2"></el-image>
+  </div>
+  <div class="choose-image-btn" @click="open">
+    <el-icon :size="25" class="text-gray-500">
+      <Plus />
+    </el-icon>
+  </div>
+  <el-dialog title="选择图片" v-model="dialogVisible" width="80%" top="5vh">
+    <el-container class="bg-white rounded" style="height: 70vh;">
+      <el-header class="image-header">
+        <el-button type="primary" size="small" @click="handleOpenCreate">新增图书分类</el-button>
+        <el-button type="warning" size="small" @click="handleUploadFile">上传图片</el-button>
+      </el-header>
+      <el-container>
+        <ImageAside ref="imageAsideRef" @change="handleAsideChange"></ImageAside>
+        <ImageMain ref="imageMianRef" @choose="handleChoose" :isVisibleCheckbox="true"></ImageMain>
+      </el-container>
+    </el-container>
+    <template #footer>
+      <span>
+        <el-button @click="close">取消</el-button>
+        <el-button type="primary" @click="submit">确定</el-button>
+      </span>
+    </template>
+  </el-dialog>
+
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import ImageAside from '@/components/ImageAside.vue'
+import ImageMain from '@/components/ImageMain.vue'
+
+const dialogVisible = ref(false)
+const open = () => dialogVisible.value = true
+const close = () => dialogVisible.value = false
+
+const imageAsideRef = ref(null)
+const handleOpenCreate = () => {
+  imageAsideRef.value.handleCreate()
+}
+const imageMianRef = ref(null)
+const handleAsideChange = (image_class_id) => imageMianRef.value.loadImageList(image_class_id)
+
+// 上传图片
+const handleUploadFile = () => imageMianRef.value.uploadImageFile()
+
+const imageUrl = ref([])
+const handleChoose = (checkedImage) => {
+  imageUrl.value = checkedImage.map(item => item.url)
+}
+const props = defineProps({
+  modelValue: [String, Array]
+})
+const emit = defineEmits(['update:modelValue'])
+const submit = () => {
+  if(imageUrl) {
+    const url = imageUrl.value[0]
+    emit('update:modelValue', url)
+  }
+  // 关闭选择图片的弹框
+  close()
+}
+</script>
+
+<style scoped>
+.image-header {
+  border-bottom: 1px solid #eeeeee;
+  @apply flex items-center;
+}
+.choose-image-btn {
+  @apply w-[100px] h-[100px] rounded border flex items-center justify-center cursor-pointer hover:bg-gray-100;
+}
+</style>

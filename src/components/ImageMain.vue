@@ -3,11 +3,13 @@
     <div class="top p-3">
       <el-row :gutter="10">
         <el-col :span="6" :offset="0" v-for="item in list" :key="item.id">
-          <el-card shadow="hover" :body-style="{ padding: '0px' }">
+          <el-card shadow="hover" :body-style="{ padding: '0px' }" :style="item.checked ? 'border: 1px solid #3b82f6;' : ''" class="m-2">
             <el-image :src="item.url" fit="cover" class="w-full h-150px" :preview-src-list="[item.url]"
               :initial-index="0"></el-image>
             <div class="image-title">{{ item.name }}</div>
             <div class="flex justify-center items-center p-2">
+              <el-checkbox v-if="isVisibleCheckbox" v-model="item.checked" @change="handleImageChange(item)"></el-checkbox>
+              
               <el-button type="primary" size="small" text @click="handleUpdateImage(item)">重命名</el-button>
               <el-popconfirm title="你确定要删除该图片吗？" confirm-button-text="确认" cancel-button-text="取消"
                 @confirm="handleDeleteImage(item.id)">
@@ -34,7 +36,7 @@
 
 <script setup>
 import { toast } from '@/utils/message.js'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { getImageList, updateImage, delteImageList } from '@/api/image.js'
 import { showPrompt } from '@/utils/message'
 import UploadFile from '@/components/UploadFile.vue'
@@ -55,7 +57,10 @@ const getData = async (page = null) => {
   try {
     const res = await getImageList(image_class_id.value, currentPage.value)
     total.value = res.data.totalCount
-    list.value = res.data.list
+    list.value = res.data.list.map(item => {
+      item.checked = false
+      return item
+    })
   } catch (err) {
     toast('获取分类数据失败')
   } finally {
@@ -85,16 +90,32 @@ const handleDeleteImage = async (id) => {
 // 上传图片
 const drawer = ref(false)
 const uploadImageFile = () => drawer.value = true
-defineExpose({
-  loadImageList,
-  uploadImageFile
-})
 // 上传成功
 const handleUpdateSuccess = () => {
   getData(1)
   toast('上传成功')
   drawer.value = false
 }
+// 选择的图片
+const checkedImage = computed(() => list.value.filter(item => item.checked))
+const emit = defineEmits(['choose'])
+const handleImageChange = (item) => {
+  if(item.checked && checkedImage.value.length > 1) {
+    item.checked = false
+    toast('最多只能选择一张', 'error')
+  }
+  emit('choose', checkedImage.value)
+}
+defineExpose({
+  loadImageList,
+  uploadImageFile
+})
+defineProps({
+  isVisibleCheckbox: {
+    type: Boolean,
+    default: false
+  }
+})
 </script>
 
 <style scoped>
