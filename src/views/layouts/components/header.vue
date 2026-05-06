@@ -62,7 +62,7 @@
 <script setup>
 import { useUserStore } from '@/store/user.js'
 import { useAppStore } from '@/store/app.js'
-import { useRepassoword, useLogout } from '@/conposables/UsePassword'
+import { useRepassoword, useLogout } from '@/composables/UsePassword'
 import FormDrawer from '@/components/FormDrawer.vue'
 import { useFullscreen } from '@vueuse/core'
 const userStore = useUserStore()

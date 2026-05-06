@@ -19,16 +19,7 @@
      </el-form>
      
     <!-- 新增和刷新 -->
-    <div class="flex items-center justify-between mb-4">
-      <el-button type="primary" size="small" @click="handleCreate">新增</el-button>
-      <el-tooltip effect="dark" content="刷新数据" placement="top">
-        <el-button text @click="getData">
-          <el-icon :size="20">
-            <Refresh />
-          </el-icon>
-        </el-button>
-      </el-tooltip>
-    </div>
+    <ListHeader @create="handleCreate" @refresh="getData"></ListHeader>
     <!-- 表格 -->
     <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
       <el-table-column prop="title" label="管理员" width="280">
@@ -109,12 +100,13 @@
 </template>
 
 <script setup>
+import ListHeader from '@/components/ListHeader.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
 import ChooseImage from '@/components/ChooseImage.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getManagerList, updateManagerStatus, createManager, updateManager, deleteManager } from '@/api/manager'
-import { useInitTable, useInitForm } from '@/conposables/useCommon'
+import { useInitTable, useInitForm } from '@/composables/useCommon'
 const {
   searchForm,
   resetSearchForm,

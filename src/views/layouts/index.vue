@@ -11,7 +11,7 @@
         <TagNav></TagNav>
         <!-- 主体内容，路由出口 -->
         <router-view v-slot="{ Component }">
-          <transition name="fade">
+          <transition name="fade" mode="out-in">
            <keep-alive :max="10">
               <component :is="Component"></component>
             </keep-alive>

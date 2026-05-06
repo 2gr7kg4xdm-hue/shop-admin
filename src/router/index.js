@@ -13,6 +13,7 @@ import Notice from '@/views/notice/index.vue'
 import Setting from '@/views/setting/index.vue'
 import Coupon from '@/views/coupon/index.vue'
 import Manager from '@/views/manager/index.vue'
+import Access from '@/views/access/index.vue'
 // 默认路由, 所有人都能访问
 const routes = [
   {
@@ -113,6 +114,14 @@ const asyncRoutes = [
     component: Manager,
     meta: {
       title: '管理员列表'
+    }
+  },
+  {
+    path: 'access/list',
+    name: 'access/list',
+    component: Access,
+    meta: {
+      title: '菜单权限列表'
     }
   },
 ]

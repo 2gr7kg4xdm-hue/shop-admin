@@ -24,7 +24,7 @@
 </template>
 
 <script setup>
-import { useTabList } from '@/conposables/useTabList'
+import { useTabList } from '@/composables/useTabList'
 import { useAppStore } from '@/store/app'
 import { useTabListStore } from '@/store/tabList'
 const tabListStore = useTabListStore()

@@ -1,0 +1,7 @@
+// 这里写公共模块相关接口
+import request from "@/utils/request"
+
+// 公告列表数据接口
+export function getRuleList(page) {
+  return request.get(`admin/rule/${page}`)
+}
