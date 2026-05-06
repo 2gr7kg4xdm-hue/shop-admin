@@ -52,32 +52,17 @@ import FormDrawer from '@/components/FormDrawer.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getNoticeList, createNotice, updateNotice, deleteNotice } from '@/api/notice'
-const tableData = ref([])
-// 加载动画
-const loading = ref(false)
-// 分页
-const currentPage = ref(1)
-const total = ref(0)
-const limit = ref(10)
-
-// 获取数据
-const getData = async (page = null) => {
-  // 切换页数
-  if (typeof page === 'number') {
-    currentPage.value = page
-  }
-  loading.value = true
-  try {
-    const res = await getNoticeList(currentPage.value)
-    total.value = res.data.totalCount
-    tableData.value = res.data.list
-  } catch {
-    toast('获取公告数据失败', 'error')
-  } finally {
-    loading.value = false
-  }
-}
-onMounted(() => getData())
+import { useInitTable } from '@/conposables/useCommon'
+const {
+  tableData,
+  loading,
+  currentPage,
+  total,
+  limit,
+  getData
+} = useInitTable({
+  getList: getNoticeList
+})
 
 // 重置表单
 const resetForm = () => {

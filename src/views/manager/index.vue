@@ -114,47 +114,31 @@ import ChooseImage from '@/components/ChooseImage.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getManagerList, updateManagerStatus, createManager, updateManager, deleteManager } from '@/api/manager'
-// 搜索
-const searchForm = ref({
-  keyword: ''
-})
-// 重置
-const resetSearchForm = () => {
-  searchForm.value.keyword = ''
-  getData()
-}
-
-const tableData = ref([])
-// 加载动画
-const loading = ref(false)
-// 分页
-const currentPage = ref(1)
-const total = ref(0)
-const limit = ref(10)
-const roles = ref([])
-// 获取数据
-const getData = async (page = null) => {
-  // 切换页数
-  if (typeof page === 'number') {
-    currentPage.value = page
-  }
-  loading.value = true
-  try {
-    const res = await getManagerList(currentPage.value, searchForm.value)
+import { useInitTable } from '@/conposables/useCommon'
+const {
+  searchForm,
+  resetSearchForm,
+  tableData,
+  loading,
+  currentPage,
+  total,
+  limit,
+  getData
+} = useInitTable({
+  searchForm: {
+    keyword: ''
+  },
+  getList: getManagerList,
+  onGetListSuccess : (res) => {
     total.value = res.data.totalCount
     roles.value = res.data.roles
     tableData.value = res.data.list.map(item => {
       item.statusLoading = false
       return item
     })
-  } catch {
-    toast('获取公告数据失败', 'error')
-  } finally {
-    loading.value = false
   }
-}
-onMounted(() => getData())
-
+})
+const roles = ref([])
 // 重置表单
 const resetForm = () => {
   if (formRef.value) formRef.value.clearValidate()
