@@ -48,7 +48,16 @@
     </FormDrawer>
     <!-- 配置权限树形控件 -->
     <FormDrawer ref="setRuleFormDrawerRef" title="配置权限" @submit="handleSetRuleSubmit">
-      <el-tree-v2 style="max-width: 600px" :data="ruleList" :props="{ label: 'name', children: 'child'}" show-checkbox :height="treeHeight" />
+      <el-tree-v2 ref="treeV2Ref" node-key="id" style="max-width: 600px" :data="ruleList" :props="{ label: 'name', children: 'child'}" show-checkbox :height="treeHeight" :default-expanded-keys="defaultExpandedKeys">
+        <template #default="{ node, data }">
+          <div>
+            <el-tag :type="data.menu ? undefined : 'info'" size="small">
+              {{ data.menu ? '菜单' : '权限' }}
+            </el-tag>
+            <span>{{ data.name }}</span>
+          </div>
+        </template>
+      </el-tree-v2>
     </FormDrawer>
   </el-card>
 
@@ -101,15 +110,25 @@ const {
   getData,
 })
 
+// 当前用户拥有的权限ID
+const currentRulesId = ref([])
+const treeV2Ref = ref(null)
 const ruleList = ref([])
 const setRuleFormDrawerRef = ref(null)
-const treeHeight = window.innerHeight - 170
-const ruleId = ref(0)
+const treeHeight = window.innerHeight - 180
+const roleId = ref(0)
+const defaultExpandedKeys = ref([])
 const openSetRule = async (row) => {
-  ruleId.value = row.id
+  roleId.value = row.id
   const res = await getRuleList(1)
+  defaultExpandedKeys.value = res.data.list.map(item => item.id)
   ruleList.value = res.data.list
   setRuleFormDrawerRef.value.open()
+  // 获取当前用户拥有的权限ID
+  currentRulesId.value = row.rules.map(item => item.id)
+  setTimeout(() => {
+    treeV2Ref.value.setCheckedKeys(currentRulesId.value)
+  }, 150)
 }
 const handleSetRuleSubmit = () => {
 
