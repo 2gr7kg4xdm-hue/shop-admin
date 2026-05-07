@@ -23,3 +23,10 @@ export function updateRoleStatus(id, status) {
     status
   })
 }
+// 配置角色权限接口
+export function setRoleRules(id, rule_ids) {
+  return request.post(`admin/role/set_rules`, {
+    id,
+    rule_ids
+  })
+}

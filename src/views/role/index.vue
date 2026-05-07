@@ -48,7 +48,7 @@
     </FormDrawer>
     <!-- 配置权限树形控件 -->
     <FormDrawer ref="setRuleFormDrawerRef" title="配置权限" @submit="handleSetRuleSubmit">
-      <el-tree-v2 ref="treeV2Ref" node-key="id" style="max-width: 600px" :data="ruleList" :props="{ label: 'name', children: 'child'}" show-checkbox :height="treeHeight" :default-expanded-keys="defaultExpandedKeys">
+      <el-tree-v2 ref="treeV2Ref" node-key="id" style="max-width: 600px" :data="ruleList" :props="{ label: 'name', children: 'child'}" show-checkbox :height="treeHeight" :default-expanded-keys="defaultExpandedKeys" @check="handleTreeCheck" :check-strictly="checkStrictly">
         <template #default="{ node, data }">
           <div>
             <el-tag :type="data.menu ? undefined : 'info'" size="small">
@@ -68,7 +68,7 @@ import ListHeader from '@/components/ListHeader.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
-import { getRoleList, createRole, updateRole, deleteRole, updateRoleStatus } from '@/api/role'
+import { getRoleList, createRole, updateRole, deleteRole, updateRoleStatus, setRoleRules } from '@/api/role'
 import { useInitTable, useInitForm } from '@/composables/useCommon'
 import { getRuleList } from '@/api/rule'
 const {
@@ -111,26 +111,42 @@ const {
 })
 
 // 当前用户拥有的权限ID
-const currentRulesId = ref([])
+const currentRulesIds = ref([])
 const treeV2Ref = ref(null)
 const ruleList = ref([])
 const setRuleFormDrawerRef = ref(null)
 const treeHeight = window.innerHeight - 180
 const roleId = ref(0)
 const defaultExpandedKeys = ref([])
+const checkStrictly = ref(false)
 const openSetRule = async (row) => {
   roleId.value = row.id
+  checkStrictly.value = true
   const res = await getRuleList(1)
   defaultExpandedKeys.value = res.data.list.map(item => item.id)
   ruleList.value = res.data.list
   setRuleFormDrawerRef.value.open()
   // 获取当前用户拥有的权限ID
-  currentRulesId.value = row.rules.map(item => item.id)
+  currentRulesIds.value = row.rules.map(item => item.id)
   setTimeout(() => {
-    treeV2Ref.value.setCheckedKeys(currentRulesId.value)
+    treeV2Ref.value.setCheckedKeys(currentRulesIds.value)
+    checkStrictly.value = false
   }, 150)
 }
-const handleSetRuleSubmit = () => {
+const handleSetRuleSubmit = async () => {
+  setRuleFormDrawerRef.value.showLoading()
+  try {
+    await setRoleRules(roleId.value, currentRulesIds.value)
+    toast('配置权限成功')
+    setRuleFormDrawerRef.value.close()
+    getData()
+  } finally {
+    setRuleFormDrawerRef.value.hideLoading()
+  }
+}
 
+const handleTreeCheck = (...e) => {
+  const { checkedKeys, halfCheckedKeys } = e[1]
+  currentRulesIds.value = [...checkedKeys, ...halfCheckedKeys]
 }
 </script>
