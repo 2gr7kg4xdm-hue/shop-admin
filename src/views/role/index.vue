@@ -13,8 +13,9 @@
           </el-switch>
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="180" align="center">
+      <el-table-column label="操作" width="270" align="center">
         <template #default="scope">
+          <el-button type="primary" size="small" text @click="openSetRule(scope.row)">配置权限</el-button>
           <el-button type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
           <el-popconfirm title="你确定要删除该公告吗？" confirm-button-text="确认" cancel-button-text="取消"
             @confirm="handleDelete(scope.row.id)">
@@ -45,6 +46,10 @@
         </el-form-item>
       </el-form>
     </FormDrawer>
+    <!-- 配置权限树形控件 -->
+    <FormDrawer ref="setRuleFormDrawerRef" title="配置权限" @submit="handleSetRuleSubmit">
+      <el-tree-v2 style="max-width: 600px" :data="ruleList" :props="{ label: 'name', children: 'child'}" show-checkbox :height="treeHeight" />
+    </FormDrawer>
   </el-card>
 
 </template>
@@ -56,6 +61,7 @@ import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getRoleList, createRole, updateRole, deleteRole, updateRoleStatus } from '@/api/role'
 import { useInitTable, useInitForm } from '@/composables/useCommon'
+import { getRuleList } from '@/api/rule'
 const {
   tableData,
   loading,
@@ -95,4 +101,17 @@ const {
   getData,
 })
 
+const ruleList = ref([])
+const setRuleFormDrawerRef = ref(null)
+const treeHeight = window.innerHeight - 170
+const ruleId = ref(0)
+const openSetRule = async (row) => {
+  ruleId.value = row.id
+  const res = await getRuleList(1)
+  ruleList.value = res.data.list
+  setRuleFormDrawerRef.value.open()
+}
+const handleSetRuleSubmit = () => {
+
+}
 </script>
