@@ -13,13 +13,18 @@
             <span>{{ data.name }}</span>
           </div>
           <div class="ml-auto">
-            <el-switch :modelValue="data.status" :active-value="1" :inactive-value="0">
+            <el-switch :modelValue="data.status" :active-value="1" :inactive-value="0" @click.stop="() => { }" @change="handleManagerStatus($event, data)">
             </el-switch>
             <el-button text type="primary" size="small" @click.stop="handleEdit(data)">修改</el-button>
-            <el-button text type="primary" size="small">增加</el-button>
-            <el-button text type="primary" size="small">删除</el-button>
+            <el-button text type="primary" size="small" @click.stop="handleAdd(data.id)">增加</el-button>
+              <el-popconfirm title="你确定要删除该权限吗？" confirm-button-text="确认" cancel-button-text="取消"
+                @confirm="handleDelete(data.id)">
+                <template #reference>
+                  <el-button type="primary" size="small" text @click.stop="() => {}">删除</el-button>
+                </template>
+              </el-popconfirm>
+            </div>
           </div>
-        </div>
       </template>
     </el-tree>
 
@@ -64,7 +69,7 @@
 import IconSelect from '@/components/IconSelect.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
 import ListHeader from '@/components/ListHeader.vue'
-import { getRuleList, createRule, updateRule } from '@/api/rule'
+import { getRuleList, createRule, updateRule, updateRuleStatus, deleteRule } from '@/api/rule'
 import { useInitTable, useInitForm } from '@/composables/useCommon.js'
 import { ref } from 'vue'
 const defaultExpandedkeys = ref([])
@@ -72,9 +77,13 @@ const options = ref([])
 const {
   loading,
   tableData,
-  getData
+  getData,
+  handleDelete,
+  handleManagerStatus
 } = useInitTable({
   getList: getRuleList,
+  delete: deleteRule,
+  updateStatus: updateRuleStatus,
   onGetListSuccess: (res) => {
     options.value = res.data.rules
     tableData.value = res.data.list
@@ -102,14 +111,17 @@ const {
     icon: '',
     frontpath: ''
   },
-  rules: {
-    title: [{ required: true, message: '公告标题不能为空', trigger: 'blur' }],
-    content: [{ required: true, message: '公告内容不能为空', trigger: 'blur' }]
-  },
+  rules: {},
   update: updateRule,
   create: createRule,
   getData,
 })
+// 增加
+const handleAdd = (id) => {
+  handleCreate()
+  form.value.rule_id = id
+  form.value.status = 1
+}
 </script>
 
 <style>
