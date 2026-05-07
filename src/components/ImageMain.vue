@@ -35,10 +35,9 @@
 </template>
 
 <script setup>
-import { toast } from '@/utils/message.js'
+import { toast, showPrompt } from '@/utils/message.js'
 import { computed, ref } from 'vue'
 import { getImageList, updateImage, delteImageList } from '@/api/image.js'
-import { showPrompt } from '@/utils/message'
 import UploadFile from '@/components/UploadFile.vue'
 // 分页
 const currentPage = ref(1)

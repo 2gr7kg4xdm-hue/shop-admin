@@ -1,8 +1,8 @@
 // 这里写消息提示的方法
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElNotification, ElMessageBox } from 'element-plus'
 // 消息提示
 export function toast(message, type = 'success', dangerouslyUseHTMLString = false) {
-  ElMessage({
+  ElNotification({
     message,
     type,
     dangerouslyUseHTMLString

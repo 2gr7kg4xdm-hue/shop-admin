@@ -39,7 +39,7 @@
           <el-input v-model="form.name" placeholder="名称"></el-input>
         </el-form-item>
         <el-form-item label="菜单图标" prop="icon" v-if="form.menu === 1">
-          <el-input v-model="form.icon"></el-input>
+          <IconSelect v-model="form.icon"></IconSelect>
         </el-form-item>
         <el-form-item label="前端路由" prop="frontpath" v-if="form.menu === 1 && form.rule_id > 0">
           <el-input v-model="form.frontpath" placeholder="前端路由"></el-input>
@@ -61,6 +61,7 @@
 </template>
 
 <script setup>
+import IconSelect from '@/components/IconSelect.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
 import ListHeader from '@/components/ListHeader.vue'
 import { getRuleList, createRule, updateRule } from '@/api/rule'

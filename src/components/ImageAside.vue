@@ -27,7 +27,7 @@
 <script setup>
 import FormDrawer from '@/components/FormDrawer.vue'
 import { computed, onMounted, ref } from 'vue'
-import { ElMessage } from 'element-plus'
+import { ElNotification } from 'element-plus'
 import AsideList from './AsideList.vue'
 import { getImageAsideClassList, createImageClass, updateImageClass, deleteImageClass } from '@/api/image_class.js'
 import { toast } from '@/utils/message.js'
@@ -56,7 +56,7 @@ const getData = async (page = null) => {
       handleActiveId(item.id)
     }
   } catch (err) {
-    ElMessage.error('获取分类数据失败')
+    ElNotification.error({ title: '错误', message: '获取分类数据失败' })
   } finally {
     loading.value = false
   }

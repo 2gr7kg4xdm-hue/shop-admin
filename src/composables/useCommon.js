@@ -1,6 +1,5 @@
 import { onMounted, computed, reactive, ref } from "vue"
 import { toast } from '@/utils/message.js'
-
 // 搜索、重置、修改
 export function useInitTable(opt = {}) {
   let searchForm = null
