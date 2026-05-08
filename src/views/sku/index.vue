@@ -1,9 +1,10 @@
 <template>
   <el-card shadow="never" class="border-0">
     <!-- 新增和刷新 -->
-    <ListHeader @create="handleCreate" @refresh="getData"></ListHeader>
+    <ListHeader data="create,delete,refresh" @create="handleCreate" @refresh="getData" @delete="handleMultiDelete"></ListHeader>
     <!-- 表格 -->
-    <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+    <el-table @selection-change="handleSectionChange" ref="tableRef" :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+      <el-table-column type="selection" width="55" />
       <el-table-column prop="name" label="规格名称" />
       <el-table-column prop="default" label="规格值" width="380" />
       <el-table-column prop="order" label="排序" width="380" />
@@ -100,4 +101,21 @@ const {
   create: createSkus,
   getData,
 })
+
+// 选中的规格id
+const multiSectionIds = ref([])
+const handleSectionChange = (e) => {
+  multiSectionIds.value = e.map(item => item.id)
+}
+const tableRef = ref(null)
+// 批量删除
+const handleMultiDelete = async () => {
+  await deleteSkus(multiSectionIds.value)
+  toast('删除成功')
+  if(tableRef.value) {
+    // 清空选中
+    tableRef.value.clearSelection()
+  }
+  getData()
+}
 </script>
