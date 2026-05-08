@@ -56,13 +56,17 @@ export function useInitTable(opt = {}) {
     }
   }
 
-  // 修改管理员状态
+  // 修改状态
   const handleManagerStatus = async (status, row) => {
     row.statusLoading = true
     try {
       await opt.updateStatus(row.id, status)
       toast('修改状态成功')
-      row.status = status
+      if (opt.onUpdateStatusSuccess && typeof opt.onUpdateStatusSuccess === 'function') {
+        opt.onUpdateStatusSuccess()
+      } else {
+        row.status = status
+      }
     } finally {
       row.statusLoading = false
     }

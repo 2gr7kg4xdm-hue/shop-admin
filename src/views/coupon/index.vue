@@ -23,11 +23,18 @@
       <el-table-column prop="used" label="已使用"/>
       <el-table-column label="操作" width="180" align="center">
         <template #default="scope">
-          <el-button type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
-          <el-popconfirm title="你确定要删除该优惠券吗？" confirm-button-text="确认" cancel-button-text="取消"
+          <el-button v-if="scope.row.statusText === '未开始'" type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
+          <el-popconfirm v-if="scope.row.statusText !== '领取中'" title="你确定要删除该优惠券吗？" confirm-button-text="确认" cancel-button-text="取消"
             @confirm="handleDelete(scope.row.id)">
             <template #reference>
               <el-button type="primary" size="small" text>删除</el-button>
+            </template>
+          </el-popconfirm>
+
+          <el-popconfirm v-if="scope.row.statusText === '领取中'" title="你确定要让该优惠券失效吗？" confirm-button-text="失效" cancel-button-text="取消"
+            @confirm="handleManagerStatus(0, scope.row)">
+            <template #reference>
+              <el-button type="danger" size="small">失效</el-button>
             </template>
           </el-popconfirm>
         </template>
@@ -93,10 +100,12 @@ const {
   total,
   limit,
   getData,
-  handleDelete
+  handleDelete,
+  handleManagerStatus
 } = useInitTable({
   getList: getCouponList,
   delete: deleteCoupon,
+  updateStatus: updateCouponStatus,
   onGetListSuccess: (res) => {
     tableData.value = res.data.list.map(item => {
       // 转换优惠券状态
@@ -104,7 +113,8 @@ const {
       return item
     })
     total.value = res.data.totalCount
-  }
+  },
+  onUpdateStatusSuccess: () => getData()
 })
 // 获取优惠券状态
 const formatStatus = (row) => {

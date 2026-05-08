@@ -17,7 +17,7 @@ export function deleteCoupon(id) {
   return request.post(`admin/coupon/${id}/delete`)
 }
 // 修改优惠券状态接口
-export function updateCouponStatus(id, status) {
+export function updateCouponStatus(id) {
   return request.post(`admin/coupon/${id}/update_status`, {
     status: 0
   })
