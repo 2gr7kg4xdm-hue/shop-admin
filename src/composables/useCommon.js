@@ -67,6 +67,23 @@ export function useInitTable(opt = {}) {
       row.statusLoading = false
     }
   }
+
+  // 选中的规格id
+  const multiSectionIds = ref([])
+  const handleSectionChange = (e) => {
+    multiSectionIds.value = e.map(item => item.id)
+  }
+  const tableRef = ref(null)
+  // 批量删除
+  const handleMultiDelete = async () => {
+    await opt.delete(multiSectionIds.value)
+    toast('删除成功')
+    if (tableRef.value) {
+      // 清空选中
+      tableRef.value.clearSelection()
+    }
+    getData()
+  }
   return {
     searchForm,
     resetSearchForm,
@@ -77,7 +94,10 @@ export function useInitTable(opt = {}) {
     limit,
     getData,
     handleDelete,
-    handleManagerStatus
+    handleManagerStatus,
+    handleSectionChange,
+    tableRef,
+    handleMultiDelete
   }
 }
 

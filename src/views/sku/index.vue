@@ -70,7 +70,10 @@ const {
   limit,
   getData,
   handleDelete,
-  handleManagerStatus
+  handleManagerStatus,
+  handleSectionChange,
+  tableRef,
+  handleMultiDelete
 } = useInitTable({
   getList: getSkusList,
   delete: deleteSkus,
@@ -102,20 +105,4 @@ const {
   getData,
 })
 
-// 选中的规格id
-const multiSectionIds = ref([])
-const handleSectionChange = (e) => {
-  multiSectionIds.value = e.map(item => item.id)
-}
-const tableRef = ref(null)
-// 批量删除
-const handleMultiDelete = async () => {
-  await deleteSkus(multiSectionIds.value)
-  toast('删除成功')
-  if(tableRef.value) {
-    // 清空选中
-    tableRef.value.clearSelection()
-  }
-  getData()
-}
 </script>
