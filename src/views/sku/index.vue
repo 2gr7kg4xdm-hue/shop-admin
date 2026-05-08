@@ -32,7 +32,7 @@
     </div>
 
     <!-- 新增表单抽屉 -->
-    <FormDrawer ref="formDrawerRef" :title="drawerTitle" @submit="handleSubmit">
+    <FormDrawer destroyOnClose ref="formDrawerRef" :title="drawerTitle" @submit="handleSubmit">
       <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false">
         <el-form-item label="规格名称" prop="name">
           <el-input v-model="form.name" placeholder="请输入规格名称"></el-input>
@@ -44,8 +44,8 @@
           <el-switch v-model="form.status" :active-value="1" :inactive-value="0">
           </el-switch>
         </el-form-item>
-        <el-form-item label="规格值" prop="name">
-
+        <el-form-item label="规格值" prop="default">
+          <TagSkus v-model="form.default"></TagSkus>
         </el-form-item>
       </el-form>
     </FormDrawer>
@@ -54,6 +54,7 @@
 </template>
 
 <script setup>
+import TagSkus from '@/components/TagSkus.vue'
 import ListHeader from '@/components/ListHeader.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
 import { computed, onMounted, ref } from 'vue'
@@ -93,7 +94,7 @@ const {
   },
   rules: {
     name: [{ required: true, message: '规格名称不能为空', trigger: 'blur' }],
-    desc: [{ required: true, message: '角色描述不能为空', trigger: 'blur' }]
+    desc: [{ required: true, message: '规格值不能为空', trigger: 'blur' }]
   },
   update: updateSkus,
   create: createSkus,
