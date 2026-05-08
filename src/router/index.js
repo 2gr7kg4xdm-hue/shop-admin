@@ -14,7 +14,8 @@ import Setting from '@/views/setting/index.vue'
 import Coupon from '@/views/coupon/index.vue'
 import Manager from '@/views/manager/index.vue'
 import Access from '@/views/access/index.vue'
-import Role from "@/views/role/index.vue"
+import Role from '@/views/role/index.vue'
+import Sku from '@/views/sku/index.vue'
 // 默认路由, 所有人都能访问
 const routes = [
   {
@@ -131,6 +132,14 @@ const asyncRoutes = [
     component: Role,
     meta: {
       title: '角色列表'
+    }
+  },
+  {
+    path: 'skus/list',
+    name: 'skus/list',
+    component: Sku,
+    meta: {
+      title: '规格列表'
     }
   },
 ]

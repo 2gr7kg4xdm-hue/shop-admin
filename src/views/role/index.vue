@@ -17,7 +17,7 @@
         <template #default="scope">
           <el-button type="primary" size="small" text @click="openSetRule(scope.row)">配置权限</el-button>
           <el-button type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
-          <el-popconfirm title="你确定要删除该公告吗？" confirm-button-text="确认" cancel-button-text="取消"
+          <el-popconfirm title="你确定要删除该角色吗？" confirm-button-text="确认" cancel-button-text="取消"
             @confirm="handleDelete(scope.row.id)">
             <template #reference>
               <el-button type="primary" size="small" text>删除</el-button>
