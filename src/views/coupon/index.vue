@@ -6,9 +6,9 @@
     <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
       <el-table-column prop="name" label="优惠券名称" width="380">
         <template #default="{ row }">
-          <div class="border border-dashed px-4 py-2">
-            <h5>{{ row.name }}</h5>
-            <span>{{ row.start_time }}~{{ row.end_time }}</span>
+          <div class="border border-dashed px-4 py-2 rounded" :class="row.statusText === '领取中' ? 'active' : 'inactive'">
+            <h5 class="text-sm font-bold">{{ row.name }}</h5>
+            <small>{{ row.start_time }}~{{ row.end_time }}</small>
           </div>
         </template>
       </el-table-column>
@@ -41,11 +41,37 @@
     <!-- 新增表单抽屉 -->
     <FormDrawer ref="formDrawerRef" :title="drawerTitle" @submit="handleSubmit">
       <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false">
-        <el-form-item label="公告标题" prop="title">
-          <el-input v-model="form.title" placeholder="请输入公告标题"></el-input>
+        <el-form-item label="优惠券名称" prop="name">
+          <el-input v-model="form.name" placeholder="优惠券名称" style="width: 50%;"></el-input>
         </el-form-item>
-        <el-form-item label="公告内容" prop="content">
-          <el-input v-model="form.content" type="textarea" placeholder="请输入公告内容" :rows="5"></el-input>
+        <el-form-item label="类型" prop="type">
+          <el-radio-group v-model="form.type">
+            <el-radio :value="0" size="large" border>满减</el-radio>
+            <el-radio :value="1" size="large" border>折扣</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="面值" prop="value">
+          <el-input v-model="form.value" type="number" style="width:80%;">
+            <template #append>{{ form.type ? '折' : '元' }}</template>
+          </el-input>
+        </el-form-item>
+        <el-form-item label="发行量" prop="total">
+          <el-input-number v-model="form.total" :min="0" :max="1000"/>
+        </el-form-item>
+        <el-form-item label="最低使用价格" prop="min_price">
+          <el-input v-model="form.min_price" type="number" style="width:80%;">
+            <template #append=>元</template>
+          </el-input>
+        </el-form-item>
+        <el-form-item label="价格排序" prop="order">
+          <el-input-number v-model="form.order" :min="0" :max="1000" />
+        </el-form-item>
+        <el-form-item label="活动时间" prop="min_price">
+          <el-date-picker :editable="false" v-model="timeRange" value-format="YYYY-MM-DD HH:mm:ss" type="datetimerange" range-separator="~" start-placeholder="开始时间"
+            end-placeholder="结束时间" />
+        </el-form-item>
+        <el-form-item label="描述" prop="desc">
+          <el-input v-model="form.desc" type="textarea" placeholder="请输入描述" :rows="3"></el-input>
         </el-form-item>
       </el-form>
     </FormDrawer>
@@ -58,7 +84,7 @@ import ListHeader from '@/components/ListHeader.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
-import { getCouponList, createCoupon, updateCoupon, deleteCoupon } from '@/api/coupon'
+import { getCouponList, createCoupon, updateCoupon, deleteCoupon, updateCouponStatus } from '@/api/coupon'
 import { useInitTable, useInitForm } from '@/composables/useCommon'
 const {
   tableData,
@@ -70,8 +96,31 @@ const {
   handleDelete
 } = useInitTable({
   getList: getCouponList,
-  delete: deleteCoupon
+  delete: deleteCoupon,
+  onGetListSuccess: (res) => {
+    tableData.value = res.data.list.map(item => {
+      // 转换优惠券状态
+      item.statusText = formatStatus(item)
+      return item
+    })
+    total.value = res.data.totalCount
+  }
 })
+// 获取优惠券状态
+const formatStatus = (row) => {
+  let s = '领取中'
+  const start_time = (new Date(row.start_time)).getTime()
+  const now_time = (new Date()).getTime()
+  const end_time = (new Date(row.end_time)).getTime()
+  if(end_time < now_time) {
+    s = '已结束'
+  } else if(start_time > now_time) {
+    s = '未开始'
+  } else if (row.status === 0) {
+    s = '已失效'
+  }
+  return s
+}
 
 const {
   formDrawerRef,
@@ -86,21 +135,49 @@ const {
   form: {
     name: '',
     type: 0,
-    value: 20,
+    value: 0,
     total: 100,
-    min_price: 100,
-    start_time: 1654949675,
-    end_time: 1664949675,
+    min_price: 0,
+    start_time: null,
+    end_time: null,
     order: 50,
     desc: ''
   },
   rules: {
     title: [{ required: true, message: '优惠券不能为空', trigger: 'blur' }],
-    content: [{ required: true, message: '描述不能为空', trigger: 'blur' }]
+    desc: [{ required: true, message: '描述不能为空', trigger: 'blur' }]
   },
   update: updateCoupon,
   create: createCoupon,
   getData,
+  beforeSubmit: (f) => {
+    if(typeof f.start_time !== 'number') {
+      f.start_time = (new Date(f.start_time)).getTime()
+    }
+    if(typeof f.end_time !== 'number') {
+      f.end_time = (new Date(f.end_time)).getTime()
+    }
+    return f
+  }
 })
 
+// 获取时间范围
+const timeRange = computed({
+  get() {
+    return form.value.start_time && form.value.end_time ? [form.value.start_time, form.value.end_time] : []
+  },
+  set(val) {
+    form.value.start_time = val[0]
+    form.value.end_time = val[1]
+  }
+})
 </script>
+
+<style scoped>
+.active {
+  @apply border-rose-200 bg-rose-50 text-red-400;
+}
+.inactive {
+  @apply border-gray-200 bg-gray-50 text-gray-400;
+}
+</style>

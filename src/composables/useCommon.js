@@ -126,9 +126,17 @@ export function useInitForm(opt = {}) {
   const handleSubmit = () => {
     formRef.value.validate(async (valid) => {
       if (!valid) return
+      // 声明将要传入的参数
+      let body = ref(null)
+      if (opt.beforeSubmit && typeof opt.beforeSubmit === 'function') {
+        // 转换为时间戳
+        body.value = opt.beforeSubmit(form.value)
+      } else {
+        body.value = { ...form.value }
+      }
       formDrawerRef.value.showLoading()
       try {
-        await (editId.value ? opt.update(editId.value, form.value) : opt.create(form.value))
+        await (editId.value ? opt.update(editId.value, form.value) : opt.create(body.value))
         toast(drawerTitle.value + '成功')
         opt.getData(editId.value ? false : 1)
         formDrawerRef.value.close()
