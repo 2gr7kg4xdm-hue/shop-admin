@@ -1,0 +1,145 @@
+import { createWebHashHistory, createRouter } from 'vue-router'
+import Layout from '@/views/layout/index.vue'
+import Login from '@/views/login/index.vue'
+import NotFound from '@/views/404.vue'
+import Admin from '@/views/layouts/index.vue'
+import GoodsList from '@/views/goods/index.vue'
+import Category from '@/views/category/index.vue'
+import User from '@/views/user/index.vue'
+import Order from '@/views/order/index.vue'
+import Comment from '@/views/comment/index.vue'
+import Image from '@/views/imageStore/index.vue'
+import Notice from '@/views/notice/index.vue'
+import Setting from '@/views/setting/index.vue'
+import Coupon from '@/views/coupon/index.vue'
+import Manager from '@/views/manager/index.vue'
+// 默认路由, 所有人都能访问
+const routes = [
+  {
+    path: '/',
+    name: 'admin',
+    component: Admin,
+  },
+  {
+    path: '/login',
+    component: Login,
+    meta: {
+      title: '登录页'
+    }
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: NotFound
+  },
+]
+// 动态路由（路径不带 /，作为 Admin 的子路由）
+const asyncRoutes = [
+  {
+    path: '/',
+    name: '/',
+    component: Layout,
+    meta: {
+      title: '后台首页'
+    }
+  },
+  {
+    path: 'goods/list',
+    name: 'goods/list',
+    component: GoodsList,
+    meta: {
+      title: '商城管理'
+    }
+  },
+  {
+    path: 'user/list',
+    name: 'user/list',
+    component: User,
+    meta: {
+      title: '用户列表'
+    }
+  },
+  {
+    path: 'order/list',
+    name: 'order/list',
+    component: Order,
+    meta: {
+      title: '订单列表'
+    }
+  },
+  {
+    path: 'comment/list',
+    name: 'comment/list',
+    component: Comment,
+    meta: {
+      title: '评价列表'
+    }
+  },
+  {
+    path: 'image/list',
+    name: 'image/list',
+    component: Image,
+    meta: {
+      title: '图库列表'
+    }
+  },
+  {
+    path: 'notice/list',
+    name: 'notice/list',
+    component: Notice,
+    meta: {
+      title: '公告列表'
+    }
+  },
+  {
+    path: 'setting/base',
+    name: 'setting/base',
+    component: Setting,
+    meta: {
+      title: '配置列表'
+    }
+  },
+  {
+    path: 'coupon/list',
+    name: 'coupon/list',
+    component: Coupon,
+    meta: {
+      title: '优惠券列表'
+    }
+  },
+  {
+    path: 'manager/list',
+    name: 'manager/list',
+    component: Manager,
+    meta: {
+      title: '管理员列表'
+    }
+  },
+]
+
+export const router = createRouter({
+  history: createWebHashHistory(),
+  routes,
+})
+
+// 动态添加路由的方法
+export function addRouters(menus) {
+  // 是否有新的路由
+  let hasNewRouter = false
+  const findAndAddRouters = (arr) => {
+    arr.forEach(ele => {
+      // frontpath 是 /goods/list，去掉开头的 / 得到 goods/list，与 asyncRoutes 匹配
+      const path = ele.frontpath ? (ele.frontpath === '/' ? '/' : ele.frontpath.replace(/^\//, '')) : ele.frontpath
+      const item = asyncRoutes.find(item => item.path === path)
+      if (item && !router.hasRoute(item.name)) {
+        router.addRoute('admin', item)
+        hasNewRouter = true
+      }
+      if(ele.child && ele.child.length > 0) {
+        findAndAddRouters(ele.child)
+      }
+    })
+  }
+  findAndAddRouters(menus)
+  return hasNewRouter
+}
