@@ -8,11 +8,11 @@ export function getGoodsList(page, query = {}) {
 }
 // 增加商品数据接口
 export function createGoods(data) {
-  return request.post(`admin/coupon`, data)
+  return request.post(`admin/goods`, data)
 }
 // 修改商品数据接口
 export function updateGoods(id, data) {
-  return request.post(`admin/coupon/${id}`, data)
+  return request.post(`admin/goods/${id}`, data)
 }// 批量删除商品数据接口
 export function deleteGoods(ids) {
   return request.post(`admin/goods/delete_all`, {
