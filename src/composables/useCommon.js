@@ -88,6 +88,16 @@ export function useInitTable(opt = {}) {
     }
     getData()
   }
+  // 批量改变状态
+  const handleMultiUpdateStatus = async (status) => {
+    await opt.updateStatus(multiSectionIds.value, status)
+    toast('修改状态成功')
+    if (tableRef.value) {
+      // 清空选中
+      tableRef.value.clearSelection()
+    }
+    getData()
+  }
   return {
     searchForm,
     resetSearchForm,
@@ -101,7 +111,8 @@ export function useInitTable(opt = {}) {
     handleManagerStatus,
     handleSectionChange,
     tableRef,
-    handleMultiDelete
+    handleMultiDelete,
+    handleMultiUpdateStatus
   }
 }
 

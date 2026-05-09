@@ -19,7 +19,7 @@ export function deleteGoods(ids) {
     ids
   })
 }
-// 修改商品状态接口
+// 修改商品状态接口(批量上架/下架)
 export function updateGoodsStatus(ids, status) {
   return request.post(`admin/goods/changestatus`, {
     ids,

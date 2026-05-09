@@ -21,9 +21,14 @@
         </template>
       </Search>
       <!-- 新增和刷新 -->
-      <ListHeader data="create,refresh,delete" @create="handleCreate" @refresh="getData"></ListHeader>
+      <ListHeader @delete="handleMultiDelete" data="create,refresh,delete" @create="handleCreate" @refresh="getData">
+        <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'off'" @click="handleMultiUpdateStatus(1)">上架</el-button>
+        <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'saling'"@click="handleMultiUpdateStatus(0)">下架</el-button>
+        
+      </ListHeader>
       <!-- 表格 -->
-      <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+      <el-table @selection-change="handleSectionChange" ref="tableRef" :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+        <el-table-column type="selection" width="55" />
         <el-table-column prop="title" label="商品" width="280">
           <template #default="{ row }">
             <div class="flex">
@@ -35,7 +40,7 @@
                   <el-divider direction="vertical" />
                   <span class="text-gray-500 text-xs">￥{{ row.min_oprice }}</span>
                   <p class="text-gray-400 text-xs mb-1">分类：{{ row.category ? row.category.name : '未分类' }}</p>
-                  <p class="text-gray-400 text-xs">创建时间：{{ row.category.create_time }}</p>
+                  <p class="text-gray-400 text-xs">创建时间：{{ row.category?.create_time }}</p>
                 </div>
               </div>
             </div>
@@ -169,7 +174,10 @@ const {
   limit,
   getData,
   handleDelete,
-  handleManagerStatus
+  handleMultiUpdateStatus,
+  handleSectionChange,
+  tableRef,
+  handleMultiDelete
 } = useInitTable({
   searchForm: {
     tab: 'all',

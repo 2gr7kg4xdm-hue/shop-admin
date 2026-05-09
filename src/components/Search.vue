@@ -36,7 +36,6 @@ defineEmits(['search', 'reset'])
 const showSearch = ref(false)
 
 const slots = useSlots()
-console.log(slots)
 // 声明高级搜索
 const hasShowSearch = ref(!!slots.show)
 </script>
