@@ -14,10 +14,32 @@
               <el-input v-model="searchForm.title" placeholder="商品名称" clearable></el-input>
             </el-form-item>
           </el-col>
-          <el-col :span="8" :offset="8">
-            <div class="flex items-center justify-center">
+          <el-col v-if="showSearch" :span="8" :offset="0">
+            <el-form-item label="商品分类" prop="category_id">
+              <el-select v-model="searchForm.category_id" placeholder="商品分类" clearable>
+                <el-option v-for="item in categoryList"
+                  :key="item.id"
+                  :label="item.name"
+                  :id="item.id">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="8" :offset="showSearch ? 0 : 8">
+            <div class="flex items-center justify-end">
               <el-button type="primary" @click="getData">搜索</el-button>
               <el-button @click="resetSearchForm">重置</el-button>
+              <el-button type="primary" @click="showSearch = !showSearch" text>
+                <div>
+                  <span>{{ showSearch ? '收起' : '展开' }}</span>
+                  <el-icon v-if="showSearch">
+                    <ArrowUp />
+                  </el-icon>
+                  <el-icon v-else>
+                    <ArrowDown />
+                  </el-icon>
+                </div>
+              </el-button>
             </div>
           </el-col>
         </el-row>
@@ -68,7 +90,7 @@
             <span>{{ row.stock }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center">
+        <el-table-column label="操作" align="center" class="flex justify-end">
           <template #default="scope">
             <div v-if="searchForm.tab !== 'delete'">
               <el-button class="!px-1" type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
@@ -217,7 +239,10 @@ const tabbars = ref([
 const categoryList = ref([])
 const getCategory = async () => {
   const res = await getCategoryList()
-  categoryList.value = res
+  categoryList.value = res.data
 }
 onMounted(() => getCategory())
+
+// 展开和收起
+const showSearch = ref(false)
 </script>
