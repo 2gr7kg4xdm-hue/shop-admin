@@ -7,64 +7,39 @@
     </el-tabs>
     <el-card shadow="never" class="border-0">
       <!-- 搜索 -->
-      <el-form :model="searchForm" label-width="80px" size="small" class="mb-3">
-        <el-row :gutter="20">
-          <el-col :span="8" :offset="0">
-            <el-form-item label="商品名称">
-              <el-input v-model="searchForm.title" placeholder="商品名称" clearable></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col v-if="showSearch" :span="8" :offset="0">
-            <el-form-item label="商品分类" prop="category_id">
-              <el-select v-model="searchForm.category_id" placeholder="商品分类" clearable>
-                <el-option v-for="item in categoryList"
-                  :key="item.id"
-                  :label="item.name"
-                  :id="item.id">
-                </el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="8" :offset="showSearch ? 0 : 8">
-            <div class="flex items-center justify-end">
-              <el-button type="primary" @click="getData">搜索</el-button>
-              <el-button @click="resetSearchForm">重置</el-button>
-              <el-button type="primary" @click="showSearch = !showSearch" text>
-                <div>
-                  <span>{{ showSearch ? '收起' : '展开' }}</span>
-                  <el-icon v-if="showSearch">
-                    <ArrowUp />
-                  </el-icon>
-                  <el-icon v-else>
-                    <ArrowDown />
-                  </el-icon>
-                </div>
-              </el-button>
-            </div>
-          </el-col>
-        </el-row>
-      </el-form>
-
+      <Search :model="searchForm" @search="getData" @reset="resetSearchForm">
+        <SearchItem label="商品名称">
+          <el-input v-model="searchForm.title" placeholder="商品名称" clearable></el-input>
+        </SearchItem>
+        <template #show>
+          <SearchItem label="商品分类">
+            <el-select v-model="searchForm.category_id" placeholder="商品分类" clearable>
+              <el-option v-for="item in categoryList" :key="item.id" :label="item.name" :value="item.id">
+              </el-option>
+            </el-select>
+          </SearchItem>
+        </template>
+      </Search>
       <!-- 新增和刷新 -->
       <ListHeader data="create,refresh,delete" @create="handleCreate" @refresh="getData"></ListHeader>
       <!-- 表格 -->
       <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
         <el-table-column prop="title" label="商品" width="280">
           <template #default="{ row }">
-          <div class="flex">
-            <el-image class="mr-3" :src="row.cover" fit="cover" style="width: 50px; height: 50px;"></el-image>
-            <div class="flex-1">
-              <h5>{{ row.title }}</h5>
-              <div>
-                <span class="text-rose-500">￥{{ row.min_price }}</span>
-                 <el-divider direction="vertical" />
-                <span class="text-gray-500 text-xs">￥{{ row.min_oprice }}</span>
-                <p class="text-gray-400 text-xs mb-1">分类：{{ row.category? row.category.name : '未分类' }}</p>
-                <p class="text-gray-400 text-xs">创建时间：{{ row.category.create_time }}</p>
+            <div class="flex">
+              <el-image class="mr-3" :src="row.cover" fit="cover" style="width: 50px; height: 50px;"></el-image>
+              <div class="flex-1">
+                <h5>{{ row.title }}</h5>
+                <div>
+                  <span class="text-rose-500">￥{{ row.min_price }}</span>
+                  <el-divider direction="vertical" />
+                  <span class="text-gray-500 text-xs">￥{{ row.min_oprice }}</span>
+                  <p class="text-gray-400 text-xs mb-1">分类：{{ row.category ? row.category.name : '未分类' }}</p>
+                  <p class="text-gray-400 text-xs">创建时间：{{ row.category.create_time }}</p>
+                </div>
               </div>
             </div>
-          </div>
-        </template>
+          </template>
         </el-table-column>
         <el-table-column label="实际销量" width="70" align="center">
           <template #default="{ row }">
@@ -144,6 +119,8 @@
 </template>
 
 <script setup>
+import Search from '@/components/Search.vue'
+import SearchItem from '@/components/SearchItem.vue'
 import ListHeader from '@/components/ListHeader.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
 import ChooseImage from '@/components/ChooseImage.vue'
@@ -243,6 +220,4 @@ const getCategory = async () => {
 }
 onMounted(() => getCategory())
 
-// 展开和收起
-const showSearch = ref(false)
 </script>
