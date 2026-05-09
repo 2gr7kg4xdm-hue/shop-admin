@@ -1,6 +1,6 @@
 // 这里写管理员相关接口
 import request from "@/utils/request"
-
+import { queryToUrl } from "@/utils/queryToUrl"
 // 登录接口
 export const getLoginAPI = (data) => {
   return request({
@@ -35,14 +35,7 @@ export const updatePasswordAPI = (data) => {
 }
 // 获取管理员接口
 export const getManagerList = (page, query = {}) => {
-  const q = []
-  for(const key in query) {
-    if(query[key]) {
-      q.push(`${key}=${encodeURIComponent(query[key])}`)
-    }
-  }
-  let r = q.join('&')
-  r = r ? ('?' + r) : ''
+  const r = queryToUrl(query)
   return request({
     url: `admin/manager/${page}${r}`,
   })

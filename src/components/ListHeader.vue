@@ -3,7 +3,7 @@
   <div class="flex items-center justify-between mb-4">
     <div>
       <el-button v-if="btns.includes('create')" type="primary" size="small" @click="$emit('create')">新增</el-button>
-      <el-popconfirm v-if="btns.includes('delete')" title="你确定要删除该规格吗？" confirm-button-text="确认" cancel-button-text="取消" @confirm="$emit('delete')">
+      <el-popconfirm v-if="btns.includes('delete')" title="你确定要批量删除选中吗？" confirm-button-text="确认" cancel-button-text="取消" @confirm="$emit('delete')">
         <template #reference>
           <el-button type="danger" size="small">批量删除</el-button>
         </template>
