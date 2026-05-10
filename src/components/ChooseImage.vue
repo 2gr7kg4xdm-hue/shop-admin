@@ -4,7 +4,8 @@
       class="w-[100px] h-[100px] rounded border mr-2"></el-image>
     <div v-else class="flex flex-wrap">
       <div class="relative mx-1 mb-2 w-[100px] h-[100px]" v-for="(url, index) in modelValue" :key="index">
-        <el-icon class="bg-white cursor-pointer rounded-full" style="position: absolute; top: 5px; right: 5px; z-index: 99;" @click="removeImage(url)">
+        <el-icon class="bg-white cursor-pointer rounded-full"
+          style="position: absolute; top: 5px; right: 5px; z-index: 99;" @click="removeImage(url)">
           <CircleClose />
         </el-icon>
         <el-image :src="url" fit="cover" class="w-[100px] h-[100px] rounded border mr-2"></el-image>
@@ -24,7 +25,7 @@
       </el-header>
       <el-container>
         <ImageAside ref="imageAsideRef" @change="handleAsideChange"></ImageAside>
-        <ImageMain ref="imageMianRef" @choose="handleChoose" :isVisibleCheckbox="true"></ImageMain>
+        <ImageMain :limit="limit" ref="imageMianRef" @choose="handleChoose" :isVisibleCheckbox="true"></ImageMain>
       </el-container>
     </el-container>
     <template #footer>
@@ -41,7 +42,7 @@
 import { ref } from 'vue'
 import ImageAside from '@/components/ImageAside.vue'
 import ImageMain from '@/components/ImageMain.vue'
-
+import { toast } from "@/utils/message"
 const dialogVisible = ref(false)
 const open = () => dialogVisible.value = true
 const close = () => dialogVisible.value = false
@@ -61,19 +62,32 @@ const handleChoose = (checkedImage) => {
   imageUrl.value = checkedImage.map(item => item.url)
 }
 const props = defineProps({
-  modelValue: [String, Array]
+  modelValue: [String, Array],
+  limit: {
+    type: Number,
+    default: 1
+  }
 })
 const emit = defineEmits(['update:modelValue'])
 const submit = () => {
-  if (imageUrl) {
-    const url = imageUrl.value[0]
-    emit('update:modelValue', url)
+  // 声明图片的url
+  let value = []
+  if (props.limit === 1) {
+    value = imageUrl.value[0]
+  } else {
+    value = [...props.modelValue, ...imageUrl.value]
+    if (value.length > props.limit) {
+      return toast(`最多还能选择${props.limit - props.modelValue.length}张`)
+    }
+  }
+  if (imageUrl.value) {
+    emit('update:modelValue', value)
   }
   // 关闭选择图片的弹框
   close()
 }
 // 点击删除轮播图
-const removeImage = (url) =>  emit('update:modelValue', props.modelValue.filter(item => item !== url))
+const removeImage = (url) => emit('update:modelValue', props.modelValue.filter(item => item !== url))
 
 </script>
 

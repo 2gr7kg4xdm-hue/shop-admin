@@ -99,9 +99,9 @@ const handleUpdateSuccess = () => {
 const checkedImage = computed(() => list.value.filter(item => item.checked))
 const emit = defineEmits(['choose'])
 const handleImageChange = (item) => {
-  if(item.checked && checkedImage.value.length > 1) {
+  if(item.checked && checkedImage.value.length > props.limit) {
     item.checked = false
-    toast('最多只能选择一张', 'error')
+    toast(`最多只能选择${props.limit}张`, 'error')
   }
   emit('choose', checkedImage.value)
 }
@@ -109,10 +109,14 @@ defineExpose({
   loadImageList,
   uploadImageFile
 })
-defineProps({
+const props = defineProps({
   isVisibleCheckbox: {
     type: Boolean,
     default: false
+  },
+  limit: {
+    type: Number,
+    default: 1
   }
 })
 </script>
