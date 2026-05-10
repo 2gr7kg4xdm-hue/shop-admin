@@ -26,3 +26,13 @@ export function updateGoodsStatus(ids, status) {
     status
   })
 }
+// 查看商品资料接口
+export function readGoods(id) {
+  return request.get(`admin/goods/read/${id}`)
+}
+// 设置商品轮播图接口
+export function setGoodsBanners(id, data) {
+  return request.post(`admin/goods/banners/${id}`, {
+    data
+  })
+}

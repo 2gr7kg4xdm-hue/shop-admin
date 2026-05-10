@@ -75,7 +75,7 @@
             <div v-if="searchForm.tab !== 'delete'">
               <el-button class="!px-1" type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
               <el-button class="!px-1" type="primary" size="small" text>商品规格</el-button>
-              <el-button class="!px-1" type="primary" size="small" text>设置轮播图</el-button>
+              <el-button class="!px-1" type="primary" size="small" text @click="handleSetBanners(scope.row)">设置轮播图</el-button>
               <el-button class="!px-1" type="primary" size="small" text>商品详情</el-button>
               <el-popconfirm title="你确定要删除该商品吗？" confirm-button-text="确认" cancel-button-text="取消"
                 @confirm="handleDelete(scope.row.id)">
@@ -149,11 +149,14 @@
         </el-form>
       </FormDrawer>
     </el-card>
+
+    <Banners ref="bannersDrawerRef"></Banners>
   </div>
 
 </template>
 
 <script setup>
+import Banners from './components/Banners.vue'
 import Search from '@/components/Search.vue'
 import SearchItem from '@/components/SearchItem.vue'
 import ListHeader from '@/components/ListHeader.vue'
@@ -262,5 +265,9 @@ const getCategory = async () => {
   categoryList.value = res.data
 }
 onMounted(() => getCategory())
-
+// 设置轮播图
+const bannersDrawerRef = ref(null)
+const handleSetBanners = (row) => {
+  bannersDrawerRef.value.open(row)
+}
 </script>
