@@ -50,8 +50,8 @@ const getData = async (page = null) => {
     const res = await getImageAsideClassList(currentPage.value)
     total.value = res.data.totalCount
     list.value = res.data.list
-    // 默认第一个分类高亮
-    const item = list.value[0]
+    // 默认选中第一个有效分类（id > 0）
+    const item = list.value.find(item => item.id > 0)
     if (item) {
       handleActiveId(item.id)
     }

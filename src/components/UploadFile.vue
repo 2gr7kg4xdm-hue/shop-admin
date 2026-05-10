@@ -28,6 +28,6 @@ const uploadSuccess = (response, uploadFile, uploadFiles) => {
 }
 const uploadError = (error, uploadFile, uploadFiles) => {
   const msg = JSON.parse(error.message).msg || '上传失败'
-  toast(msg, error)
+  toast(msg, 'error')
 }
 </script>

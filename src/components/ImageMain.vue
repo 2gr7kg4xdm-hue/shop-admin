@@ -52,6 +52,10 @@ const getData = async (page = null) => {
   if (typeof page === 'number') {
     currentPage.value = page
   }
+  if (image_class_id.value === 0) {
+    loading.value = false
+    return
+  }
   loading.value = true
   try {
     const res = await getImageList(image_class_id.value, currentPage.value)
@@ -88,7 +92,13 @@ const handleDeleteImage = async (id) => {
 }
 // 上传图片
 const drawer = ref(false)
-const uploadImageFile = () => drawer.value = true
+const uploadImageFile = () => {
+  if (image_class_id.value === 0) {
+    toast('请先选择一个图片分类', 'error')
+    return
+  }
+  drawer.value = true
+}
 // 上传成功
 const handleUpdateSuccess = () => {
   getData(1)

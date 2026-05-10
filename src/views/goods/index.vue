@@ -74,9 +74,9 @@
           <template #default="scope">
             <div v-if="searchForm.tab !== 'delete'">
               <el-button class="!px-1" type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
-              <el-button class="!px-1" type="primary" size="small" text>商品规格</el-button>
+              <el-button class="!px-1" type="primary" size="small" text @click="handleSetSkus(scope.row)" :loading="scope.row.skusLoading">商品规格</el-button>
               <el-button class="!px-1" :type="scope.row.goods_banner?.length === 0 ? 'danger' : 'primary'" size="small" text @click="handleSetBanners(scope.row)" :loading="scope.row.bannersLoading">设置轮播图</el-button>
-              <el-button class="!px-1" :type="!scope.row.content ? 'danger' : 'primary'" size="small" text             @click="handleSetContent(scope.row)" :loading="scope.row.contentLoading">商品详情</el-button>
+              <el-button class="!px-1" :type="!scope.row.content ? 'danger' : 'primary'" size="small" text @click="handleSetContent(scope.row)" :loading="scope.row.contentLoading">商品详情</el-button>
               <el-popconfirm title="你确定要删除该商品吗？" confirm-button-text="确认" cancel-button-text="取消"
                 @confirm="handleDelete(scope.row.id)">
                 <template #reference>
@@ -152,11 +152,13 @@
 
     <Banners @reload="getData" ref="bannersDrawerRef"></Banners>
     <Content @reload="getData" ref="contentDrawerRef"></Content>
+    <Skus @reload="getData" ref="skusDrawerRef"></Skus>
   </div>
 
 </template>
 
 <script setup>
+import Skus from './components/Skus.vue'
 import Content from './components/Content.vue'
 import Banners from './components/Banners.vue'
 import Search from '@/components/Search.vue'
@@ -277,5 +279,10 @@ const handleSetBanners = (row) => {
 const contentDrawerRef = ref(null)
 const handleSetContent = (row) => {
   contentDrawerRef.value.open(row)
+}
+// 更新商品规格
+const skusDrawerRef = ref(null)
+const handleSetSkus = (row) => {
+  skusDrawerRef.value.open(row)
 }
 </script>

@@ -34,3 +34,7 @@ export function readGoods(id) {
 export function setGoodsBanners(id, data) {
   return request.post(`admin/goods/banners/${id}`, data)
 }
+// 更新商品规格接口
+export function updateGoodsSkus(id, data) {
+  return request.post(`admin/goods/updateskus/${id}`, data)
+}
