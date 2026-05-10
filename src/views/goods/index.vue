@@ -75,7 +75,7 @@
             <div v-if="searchForm.tab !== 'delete'">
               <el-button class="!px-1" type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
               <el-button class="!px-1" type="primary" size="small" text>商品规格</el-button>
-              <el-button class="!px-1" type="primary" size="small" text @click="handleSetBanners(scope.row)">设置轮播图</el-button>
+              <el-button class="!px-1" :type="scope.row.goods_banner?.length === 0 ? 'danger' : 'primary'" size="small" text @click="handleSetBanners(scope.row)" :loading="scope.row.bannersLoading">设置轮播图</el-button>
               <el-button class="!px-1" type="primary" size="small" text>商品详情</el-button>
               <el-popconfirm title="你确定要删除该商品吗？" confirm-button-text="确认" cancel-button-text="取消"
                 @confirm="handleDelete(scope.row.id)">
@@ -150,7 +150,7 @@
       </FormDrawer>
     </el-card>
 
-    <Banners ref="bannersDrawerRef"></Banners>
+    <Banners @reload="getData" ref="bannersDrawerRef"></Banners>
   </div>
 
 </template>
@@ -194,7 +194,7 @@ const {
     total.value = res.data.totalCount
     roles.value = res.data.roles
     tableData.value = res.data.list.map(item => {
-      item.statusLoading = false
+      item.bannersLoading = false
       return item
     })
   }

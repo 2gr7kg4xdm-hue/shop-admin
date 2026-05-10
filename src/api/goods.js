@@ -32,7 +32,5 @@ export function readGoods(id) {
 }
 // 设置商品轮播图接口
 export function setGoodsBanners(id, data) {
-  return request.post(`admin/goods/banners/${id}`, {
-    data
-  })
+  return request.post(`admin/goods/banners/${id}`, data)
 }
