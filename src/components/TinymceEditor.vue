@@ -47,14 +47,11 @@ const init = {
     editor.ui.registry.addButton('imageUpload', {
       tooltip: '插入图片',
       icon: 'image',
-      onAction: (e) => {
-        ChooseImageRef.value.open((data) => {
-          data.forEach(url => {
-            editor.insertContent(`&nbsp;<img src="${url}" style="width:100%;">&nbsp;`)
-          })
-        })
+      onAction() {
+        editor.insertContent(`<img src="http://tangzhe123-com.oss-cn-shenzhen.aliyuncs.com/public/69da51bbca277.png" style="width: 100px" />`)
       }
     })
+
   }
 };
 const revert_data = (d) => {
