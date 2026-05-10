@@ -1,6 +1,6 @@
 <template>
   <editor v-model="content" tag-name="div" :init="init" />
-  <choose-image :limit="9" ref="ChooseImageRef"></choose-image>
+  <ChooseImage :preview="false" ref="chooseImageRef" :limit="9"></ChooseImage>
 </template>
 
 <script setup>
@@ -13,8 +13,7 @@ const props = defineProps({
 })
 
 const emit = defineEmits(["update:modelValue"])
-
-const ChooseImageRef = ref(null)
+const chooseImageRef = ref(null)
 
 const init = {
   language: "zh_CN",
@@ -48,7 +47,11 @@ const init = {
       tooltip: '插入图片',
       icon: 'image',
       onAction() {
-        editor.insertContent(`<img src="http://tangzhe123-com.oss-cn-shenzhen.aliyuncs.com/public/69da51bbca277.png" style="width: 100px" />`)
+        chooseImageRef.value.open((data) => {
+          data.forEach(url => {
+            editor.insertContent(`<img src="${url}" style="width: 100%" />`)
+          })
+        }) 
       }
     })
 

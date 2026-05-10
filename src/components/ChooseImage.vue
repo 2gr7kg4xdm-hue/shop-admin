@@ -1,5 +1,5 @@
 <template>
-  <div v-if="modelValue">
+  <div v-if="modelValue && preview">
     <el-image v-if="typeof modelValue === 'string'" :src="modelValue" fit="cover"
       class="w-[100px] h-[100px] rounded border mr-2"></el-image>
     <div v-else class="flex flex-wrap">
@@ -12,7 +12,7 @@
       </div>
     </div>
   </div>
-  <div class="choose-image-btn" @click="open">
+  <div v-if="preview" class="choose-image-btn" @click="open">
     <el-icon :size="25" class="text-gray-500">
       <Plus />
     </el-icon>
@@ -44,7 +44,12 @@ import ImageAside from '@/components/ImageAside.vue'
 import ImageMain from '@/components/ImageMain.vue'
 import { toast } from "@/utils/message"
 const dialogVisible = ref(false)
-const open = () => dialogVisible.value = true
+
+const callbackFunction = ref(null)
+const open = (callback = null) => {
+  callbackFunction.value = callback
+  dialogVisible.value = true
+}
 const close = () => dialogVisible.value = false
 
 const imageAsideRef = ref(null)
@@ -66,6 +71,11 @@ const props = defineProps({
   limit: {
     type: Number,
     default: 1
+  },
+  // 是否显示选择图片按钮
+  preview: {
+    type: Boolean,
+    default: true
   }
 })
 const emit = defineEmits(['update:modelValue'])
@@ -75,13 +85,17 @@ const submit = () => {
   if (props.limit === 1) {
     value = imageUrl.value[0]
   } else {
-    value = [...props.modelValue, ...imageUrl.value]
+    value = props.preview ? [...props.modelValue, ...imageUrl.value] : [...imageUrl.value]
     if (value.length > props.limit) {
-      return toast(`最多还能选择${props.limit - props.modelValue.length}张`)
+      const limitImage = props.preview ? (props.limit - props.modelValue.length) : props.limit
+      return toast(`最多还能选择${limitImage}张`)
     }
   }
-  if (imageUrl.value) {
+  if (value && props.preview) {
     emit('update:modelValue', value)
+  } 
+  if(!props.preview && typeof callbackFunction.value === 'function') {
+    callbackFunction.value(value)
   }
   // 关闭选择图片的弹框
   close()
@@ -89,6 +103,9 @@ const submit = () => {
 // 点击删除轮播图
 const removeImage = (url) => emit('update:modelValue', props.modelValue.filter(item => item !== url))
 
+defineExpose({
+  open
+})
 </script>
 
 <style scoped>
