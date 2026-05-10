@@ -76,7 +76,7 @@
               <el-button class="!px-1" type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
               <el-button class="!px-1" type="primary" size="small" text>商品规格</el-button>
               <el-button class="!px-1" :type="scope.row.goods_banner?.length === 0 ? 'danger' : 'primary'" size="small" text @click="handleSetBanners(scope.row)" :loading="scope.row.bannersLoading">设置轮播图</el-button>
-              <el-button class="!px-1" type="primary" size="small" text>商品详情</el-button>
+              <el-button class="!px-1" :type="!scope.row.content ? 'danger' : 'primary'" size="small" text             @click="handleSetContent(scope.row)" :loading="scope.row.contentLoading">商品详情</el-button>
               <el-popconfirm title="你确定要删除该商品吗？" confirm-button-text="确认" cancel-button-text="取消"
                 @confirm="handleDelete(scope.row.id)">
                 <template #reference>
@@ -151,11 +151,13 @@
     </el-card>
 
     <Banners @reload="getData" ref="bannersDrawerRef"></Banners>
+    <Content @reload="getData" ref="contentDrawerRef"></Content>
   </div>
 
 </template>
 
 <script setup>
+import Content from './components/Content.vue'
 import Banners from './components/Banners.vue'
 import Search from '@/components/Search.vue'
 import SearchItem from '@/components/SearchItem.vue'
@@ -195,6 +197,7 @@ const {
     roles.value = res.data.roles
     tableData.value = res.data.list.map(item => {
       item.bannersLoading = false
+      item.contentLoading = false
       return item
     })
   }
@@ -269,5 +272,10 @@ onMounted(() => getCategory())
 const bannersDrawerRef = ref(null)
 const handleSetBanners = (row) => {
   bannersDrawerRef.value.open(row)
+}
+// 设置商品详情
+const contentDrawerRef = ref(null)
+const handleSetContent = (row) => {
+  contentDrawerRef.value.open(row)
 }
 </script>
