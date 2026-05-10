@@ -65,7 +65,7 @@ const getData = async (page = null) => {
       return item
     })
   } catch (err) {
-    toast('获取分类数据失败')
+    toast('获取分类数据失败', 'error')
   } finally {
     loading.value = false
   }

@@ -35,7 +35,7 @@
         </el-form-item>
       </template>
       <template v-else>
-        多规格
+        <SkuCard></SkuCard>
       </template>
     </el-form>
   </FormDrawer>
@@ -46,6 +46,7 @@ import FormDrawer from '@/components/FormDrawer.vue'
 import { ref } from 'vue'
 import { readGoods, updateGoodsSkus } from '@/api/goods'
 import { toast } from "@/utils/message"
+import SkuCard from './SkuCard.vue'
 const form = ref({
   sku_type: 0,
   "sku_value": {
