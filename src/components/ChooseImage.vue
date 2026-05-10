@@ -1,6 +1,15 @@
 <template>
   <div v-if="modelValue">
-    <el-image :src="modelValue" fit="cover" class="w-[100px] h-[100px] rounded border mr-2"></el-image>
+    <el-image v-if="typeof modelValue === 'string'" :src="modelValue" fit="cover"
+      class="w-[100px] h-[100px] rounded border mr-2"></el-image>
+    <div v-else class="flex flex-wrap">
+      <div class="relative mx-1 mb-2 w-[100px] h-[100px]" v-for="(url, index) in modelValue" :key="index">
+        <el-icon class="bg-white cursor-pointer rounded-full" style="position: absolute; top: 5px; right: 5px; z-index: 99;" @click="removeImage(url)">
+          <CircleClose />
+        </el-icon>
+        <el-image :src="url" fit="cover" class="w-[100px] h-[100px] rounded border mr-2"></el-image>
+      </div>
+    </div>
   </div>
   <div class="choose-image-btn" @click="open">
     <el-icon :size="25" class="text-gray-500">
@@ -56,13 +65,16 @@ const props = defineProps({
 })
 const emit = defineEmits(['update:modelValue'])
 const submit = () => {
-  if(imageUrl) {
+  if (imageUrl) {
     const url = imageUrl.value[0]
     emit('update:modelValue', url)
   }
   // 关闭选择图片的弹框
   close()
 }
+// 点击删除轮播图
+const removeImage = (url) =>  emit('update:modelValue', props.modelValue.filter(item => item !== url))
+
 </script>
 
 <style scoped>
@@ -70,6 +82,7 @@ const submit = () => {
   border-bottom: 1px solid #eeeeee;
   @apply flex items-center;
 }
+
 .choose-image-btn {
   @apply w-[100px] h-[100px] rounded border flex items-center justify-center cursor-pointer hover:bg-gray-100;
 }

@@ -32,8 +32,7 @@ const goodsId = ref(0)
 const open = async (row) => {
   goodsId.value = row.id
   const res = await readGoods(goodsId.value)
-  form.banners = res.data.goodsBanner.map(item => item.url)
-  console.log(form.banners)
+  form.value.banners = res.data.goodsBanner.map(item => item.url)
   drawerVisible.value = true
 }
 defineExpose({
