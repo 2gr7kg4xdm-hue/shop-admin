@@ -16,9 +16,16 @@
           <el-button size="small"><el-icon>
               <Bottom />
             </el-icon></el-button>
-          <el-button size="small"><el-icon>
-              <Delete />
-            </el-icon></el-button>
+            <el-popconfirm title="你确定要删除该选项吗？" confirm-button-text="确认" cancel-button-text="取消"
+            @confirm="handleDeleteSkuCard(item)">
+            <template #reference>
+              <el-button size="small">
+                <el-icon>
+                  <Delete />
+                </el-icon>
+              </el-button>
+            </template>
+          </el-popconfirm>
         </div>
       </template>
       <SKuCardItem :SkusCardIds="item.id"></SKuCardItem>
@@ -30,7 +37,7 @@
 
 <script setup>
 import SKuCardItem from './SKuCardItem.vue'
-import { sku_card_list, btnLoading, addSkusCrad, handleUpdateSkuCard } from '@/composables/useSkus.js'
+import { sku_card_list, btnLoading, addSkusCrad, handleUpdateSkuCard, handleDeleteSkuCard } from '@/composables/useSkus.js'
 </script>
 
 <style>

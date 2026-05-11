@@ -46,3 +46,7 @@ export function createGoodsSkusCard(data) {
 export function updateGoodsSkusCard(id, data) {
   return request.post(`admin/goods_skus_card/${id}`, data)
 }
+// 删除商品规格选项接口
+export function deleteGoodsSkusCard(id) {
+  return request.post(`admin/goods_skus_card/${id}/delete`)
+}

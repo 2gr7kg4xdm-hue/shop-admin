@@ -1,5 +1,5 @@
 import { ref } from "vue"
-import { createGoodsSkusCard, updateGoodsSkusCard } from "@/api/goods"
+import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard } from "@/api/goods"
 // 当前商品id
 export const goodsId = ref(0)
 // 规格选项列表
@@ -56,6 +56,15 @@ export const handleUpdateSkuCard = async (item) => {
     item.loading = false
   }
 }
+// 删除规格选项
+export const handleDeleteSkuCard = async (item) => {
+  item.loading = true
+  await deleteGoodsSkusCard(item.id)
+  const index = sku_card_list.value.findIndex(ele => ele.id === item.id)
+  if(index !== -1) {
+    sku_card_list.value.splice(index, 1)
+  }
+} 
 // 初始化规格的值
 export const initSkusCardItem = (id) => {
   const item = sku_card_list.value.find(item => item.id === id)
