@@ -1,5 +1,5 @@
 <template>
-  <el-form-item label="商品规格">
+  <el-form-item label="商品规格" v-loading="formLoading">
     <el-card v-loading="item.loading" shadow="never" class="w-full mb-3" v-for="(item, index) in sku_card_list"
       :key="item.id">
       <template #header>
@@ -40,7 +40,7 @@
 
 <script setup>
 import SKuCardItem from './SKuCardItem.vue'
-import { sku_card_list, btnLoading, addSkusCrad, handleUpdateSkuCard, handleDeleteSkuCard, handleSwapSkuCard } from '@/composables/useSkus.js'
+import { sku_card_list, btnLoading, addSkusCrad, handleUpdateSkuCard, handleDeleteSkuCard, handleSwapSkuCard, formLoading } from '@/composables/useSkus.js'
 </script>
 
 <style>

@@ -50,3 +50,7 @@ export function updateGoodsSkusCard(id, data) {
 export function deleteGoodsSkusCard(id) {
   return request.post(`admin/goods_skus_card/${id}/delete`)
 }
+// 排序商品规格选项接口
+export function sortGoodsSkusCard(data) {
+  return request.post(`admin/goods_skus_card/sort`, data)
+}

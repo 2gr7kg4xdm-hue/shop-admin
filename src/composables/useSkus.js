@@ -1,5 +1,5 @@
 import { ref } from "vue"
-import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard } from "@/api/goods"
+import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard } from "@/api/goods"
 import { arrayToUp, arrayToDown } from "@/utils/arrayUpOrDown"
 // 当前商品id
 export const goodsId = ref(0)
@@ -62,16 +62,29 @@ export const handleDeleteSkuCard = async (item) => {
   item.loading = true
   await deleteGoodsSkusCard(item.id)
   const index = sku_card_list.value.findIndex(ele => ele.id === item.id)
-  if(index !== -1) {
+  if (index !== -1) {
     sku_card_list.value.splice(index, 1)
   }
 }
 // 排序规格选项
-export const handleSwapSkuCard = (action, index) => {
-  if(action === 'up') {
-    arrayToUp(sku_card_list.value, index)
-  } else {
-    arrayToDown(sku_card_list.value, index)
+export const formLoading = ref(false)
+export const handleSwapSkuCard = async (action, index) => {
+  // 拷贝sku_card_list.value
+  const objList = JSON.parse(JSON.stringify(sku_card_list.value))
+  const func = action === 'up' ? arrayToUp : arrayToDown
+  func(objList, index)
+  const sortData = objList.map((ele, i) => {
+    return {
+      id: ele.id,
+      order: i + 1
+    }
+  })
+  formLoading.value = true
+  try {
+    await sortGoodsSkusCard({ sortdata: sortData })
+    func(sku_card_list.value, index)
+  } finally {
+    formLoading.value = false
   }
 }
 // 初始化规格的值
