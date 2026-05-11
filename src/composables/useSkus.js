@@ -1,5 +1,5 @@
 import { ref } from "vue"
-
+import { createGoodsSkusCard } from "@/api/goods"
 // 当前商品id
 export const goodsId = ref(0)
 // 规格选项列表
@@ -16,6 +16,28 @@ export const ininSkuCardList = (data) => {
     })
     return item
   })
+}
+
+// 添加规格选项
+export const btnLoading = ref(false)
+export const addSkusCrad = async () => {
+  btnLoading.value = true
+  try {
+    const res = await createGoodsSkusCard({
+      goods_id: goodsId.value,
+      name: '规格选项',
+      order: 50,
+      type: 0
+    })
+    sku_card_list.value.push({
+      ...res.data,
+      text: res.data.name,
+      loading: false,
+      goodsSkusCardValue: []
+    })
+  } finally {
+    btnLoading.value = false
+  }
 }
 // 初始化规格的值
 export const initSkusCardItem = (id) => {

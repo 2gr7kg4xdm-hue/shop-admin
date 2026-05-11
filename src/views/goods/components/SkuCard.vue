@@ -23,14 +23,14 @@
       </template>
       <SKuCardItem :SkusCardIds="item.id"></SKuCardItem>
     </el-card>
-    <el-button type="success" size="small">添加规格</el-button>
+    <el-button type="success" size="small" :loading="loading" @click="addSkusCrad">添加规格</el-button>
     
   </el-form-item>
 </template>
 
 <script setup>
 import SKuCardItem from './SKuCardItem.vue'
-import { sku_card_list } from '@/composables/useSkus.js'
+import { sku_card_list, btnLoading, addSkusCrad } from '@/composables/useSkus.js'
 </script>
 
 <style>

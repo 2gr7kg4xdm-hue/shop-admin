@@ -38,3 +38,7 @@ export function setGoodsBanners(id, data) {
 export function updateGoodsSkus(id, data) {
   return request.post(`admin/goods/updateskus/${id}`, data)
 }
+// 添加商品规格选项接口
+export function createGoodsSkusCard(data) {
+  return request.post(`admin/goods_skus_card`, data)
+}
