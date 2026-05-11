@@ -47,6 +47,7 @@ import { ref } from 'vue'
 import { readGoods, updateGoodsSkus } from '@/api/goods'
 import { toast } from "@/utils/message"
 import SkuCard from './SkuCard.vue'
+import { goodsId, ininSkuCardList } from '@/composables/useSkus.js'
 const form = ref({
   sku_type: 0,
   "sku_value": {
@@ -65,8 +66,6 @@ defineProps({
 })
 const formDrawerRef = ref(null)
 
-// 声明当前点击的商品id
-const goodsId = ref(0)
 // 打开设置商品详情抽屉
 const open = async (row) => {
   row.skusLoading = true
@@ -81,6 +80,7 @@ const open = async (row) => {
       "weight": 0,
       "volume": 0
     },
+      ininSkuCardList(res.data)
       formDrawerRef.value.open()
   } finally {
     row.skusLoading = false

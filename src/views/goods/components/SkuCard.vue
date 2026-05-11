@@ -1,9 +1,9 @@
 <template>
   <el-form-item label="商品规格">
-    <el-card shadow="never" class="w-full mb-3">
+    <el-card shadow="never" class="w-full mb-3" v-for="item in sku_card_list" :key="item.id">
       <template #header>
         <div class="flex items-center">
-          <el-input placeholder="规格选项" style="width: 200px;">
+          <el-input :placeholder="item.text" style="width: 200px;">
             <template #append>
               <el-icon>
                 <more />
@@ -21,7 +21,7 @@
             </el-icon></el-button>
         </div>
       </template>
-      <SKuCardItem></SKuCardItem>
+      <SKuCardItem :SkusCardIds="item.id"></SKuCardItem>
     </el-card>
     <el-button type="success" size="small">添加规格</el-button>
     
@@ -30,6 +30,7 @@
 
 <script setup>
 import SKuCardItem from './SKuCardItem.vue'
+import { sku_card_list } from '@/composables/useSkus.js'
 </script>
 
 <style>
