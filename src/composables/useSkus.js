@@ -1,4 +1,4 @@
-import { ref } from "vue"
+import { ref, nextTick } from "vue"
 import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard } from "@/api/goods"
 import { arrayToUp, arrayToDown } from "@/utils/arrayUpOrDown"
 // 当前商品id
@@ -90,7 +90,35 @@ export const handleSwapSkuCard = async (action, index) => {
 // 初始化规格的值
 export const initSkusCardItem = (id) => {
   const item = sku_card_list.value.find(item => item.id === id)
+  const inputValue = ref('')
+  const inputVisible = ref(false)
+  const InputRef = ref()
+
+  const handleClose = (tag) => {
+    dynamicTags.value.splice(dynamicTags.value.indexOf(tag), 1)
+  }
+
+  const showInput = () => {
+    inputVisible.value = true
+    nextTick(() => {
+      InputRef.value.input.focus()
+    })
+  }
+
+  const handleInputConfirm = () => {
+    if (inputValue.value) {
+      dynamicTags.value.push(inputValue.value)
+    }
+    inputVisible.value = false
+    inputValue.value = ''
+  }
   return {
-    item
+    item,
+    inputValue,
+    inputVisible,
+    InputRef,
+    handleClose,
+    showInput,
+    handleInputConfirm
   }
 }
