@@ -1,6 +1,7 @@
 <template>
   <el-form-item label="商品规格">
-    <el-card v-loading="item.loading" shadow="never" class="w-full mb-3" v-for="item in sku_card_list" :key="item.id">
+    <el-card v-loading="item.loading" shadow="never" class="w-full mb-3" v-for="(item, index) in sku_card_list"
+      :key="item.id">
       <template #header>
         <div class="flex items-center">
           <el-input @change="handleUpdateSkuCard(item)" v-model="item.text" style="width: 200px;">
@@ -10,13 +11,15 @@
               </el-icon>
             </template>
           </el-input>
-          <el-button size="small" class="ml-auto"><el-icon>
+          <el-button :disabled="index === 0" @click="handleSwapSkuCard('up', index)" size="small"
+            class="ml-auto"><el-icon>
               <Top />
             </el-icon></el-button>
-          <el-button size="small"><el-icon>
+          <el-button :disabled="index === sku_card_list.length - 1" @click="handleSwapSkuCard('down', index)"
+            size="small"><el-icon>
               <Bottom />
             </el-icon></el-button>
-            <el-popconfirm title="你确定要删除该选项吗？" confirm-button-text="确认" cancel-button-text="取消"
+          <el-popconfirm title="你确定要删除该选项吗？" confirm-button-text="确认" cancel-button-text="取消"
             @confirm="handleDeleteSkuCard(item)">
             <template #reference>
               <el-button size="small">
@@ -31,13 +34,13 @@
       <SKuCardItem :SkusCardIds="item.id"></SKuCardItem>
     </el-card>
     <el-button type="success" size="small" :loading="btnLoading" @click="addSkusCrad">添加规格</el-button>
-    
+
   </el-form-item>
 </template>
 
 <script setup>
 import SKuCardItem from './SKuCardItem.vue'
-import { sku_card_list, btnLoading, addSkusCrad, handleUpdateSkuCard, handleDeleteSkuCard } from '@/composables/useSkus.js'
+import { sku_card_list, btnLoading, addSkusCrad, handleUpdateSkuCard, handleDeleteSkuCard, handleSwapSkuCard } from '@/composables/useSkus.js'
 </script>
 
 <style>
