@@ -1,5 +1,5 @@
 import { ref } from "vue"
-import { createGoodsSkusCard } from "@/api/goods"
+import { createGoodsSkusCard, updateGoodsSkusCard } from "@/api/goods"
 // 当前商品id
 export const goodsId = ref(0)
 // 规格选项列表
@@ -37,6 +37,23 @@ export const addSkusCrad = async () => {
     })
   } finally {
     btnLoading.value = false
+  }
+}
+// 修改规格选项
+export const handleUpdateSkuCard = async (item) => {
+  item.loading = true
+  try {
+    await updateGoodsSkusCard(item.id, {
+      goods_id: item.goods_id,
+      name: item.text,
+      order: item.order,
+      type: 0
+    })
+    item.name = item.text
+  } catch (error) {
+    item.text = item.name
+  } finally {
+    item.loading = false
   }
 }
 // 初始化规格的值

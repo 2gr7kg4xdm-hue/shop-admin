@@ -1,9 +1,9 @@
 <template>
   <el-form-item label="商品规格">
-    <el-card shadow="never" class="w-full mb-3" v-for="item in sku_card_list" :key="item.id">
+    <el-card v-loading="item.loading" shadow="never" class="w-full mb-3" v-for="item in sku_card_list" :key="item.id">
       <template #header>
         <div class="flex items-center">
-          <el-input :placeholder="item.text" style="width: 200px;">
+          <el-input @change="handleUpdateSkuCard(item)" v-model="item.text" style="width: 200px;">
             <template #append>
               <el-icon>
                 <more />
@@ -23,14 +23,14 @@
       </template>
       <SKuCardItem :SkusCardIds="item.id"></SKuCardItem>
     </el-card>
-    <el-button type="success" size="small" :loading="loading" @click="addSkusCrad">添加规格</el-button>
+    <el-button type="success" size="small" :loading="btnLoading" @click="addSkusCrad">添加规格</el-button>
     
   </el-form-item>
 </template>
 
 <script setup>
 import SKuCardItem from './SKuCardItem.vue'
-import { sku_card_list, btnLoading, addSkusCrad } from '@/composables/useSkus.js'
+import { sku_card_list, btnLoading, addSkusCrad, handleUpdateSkuCard } from '@/composables/useSkus.js'
 </script>
 
 <style>

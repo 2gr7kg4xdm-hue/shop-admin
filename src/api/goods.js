@@ -42,3 +42,7 @@ export function updateGoodsSkus(id, data) {
 export function createGoodsSkusCard(data) {
   return request.post(`admin/goods_skus_card`, data)
 }
+// 修改商品规格选项接口
+export function updateGoodsSkusCard(id, data) {
+  return request.post(`admin/goods_skus_card/${id}`, data)
+}
