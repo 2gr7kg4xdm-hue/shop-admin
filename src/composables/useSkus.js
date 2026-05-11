@@ -1,5 +1,5 @@
 import { ref, nextTick } from "vue"
-import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard } from "@/api/goods"
+import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard, createGoodsSkusCardValue } from "@/api/goods"
 import { arrayToUp, arrayToDown } from "@/utils/arrayUpOrDown"
 // 当前商品id
 export const goodsId = ref(0)
@@ -105,18 +105,36 @@ export const initSkusCardItem = (id) => {
     })
   }
 
-  const handleInputConfirm = () => {
-    if (inputValue.value) {
-      dynamicTags.value.push(inputValue.value)
+  const loading = ref(false)
+  const handleInputConfirm = async () => {
+    if (!inputValue.value) {
+      inputVisible.value = false
+      return
     }
-    inputVisible.value = false
-    inputValue.value = ''
+    loading.value = true
+    try {
+      const res = await createGoodsSkusCardValue({
+        goods_skus_card_id: id,
+        name: item.name,
+        order: 50,
+        value: inputValue.value
+      })
+      item.goodsSkusCardValue.push({
+        ...res.data,
+        text: res.data.value
+      })
+    } finally {
+      inputVisible.value = false
+      inputValue.value = ''
+      loading.value = false
+    }
   }
   return {
     item,
     inputValue,
     inputVisible,
     InputRef,
+    loading,
     handleClose,
     showInput,
     handleInputConfirm
