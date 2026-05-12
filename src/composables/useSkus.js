@@ -1,5 +1,5 @@
 import { ref, nextTick } from "vue"
-import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard, createGoodsSkusCardValue, updateGoodsSkusCardValue } from "@/api/goods"
+import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard, createGoodsSkusCardValue, updateGoodsSkusCardValue, deleteGoodsSkusCardValue } from "@/api/goods"
 import { arrayToUp, arrayToDown } from "@/utils/arrayUpOrDown"
 // 当前商品id
 export const goodsId = ref(0)
@@ -90,12 +90,23 @@ export const handleSwapSkuCard = async (action, index) => {
 // 初始化规格的值
 export const initSkusCardItem = (id) => {
   const item = sku_card_list.value.find(item => item.id === id)
+  const loading = ref(false)
   const inputValue = ref('')
   const inputVisible = ref(false)
   const InputRef = ref()
 
-  const handleClose = (tag) => {
-    dynamicTags.value.splice(dynamicTags.value.indexOf(tag), 1)
+  const handleClose = async (tag) => {
+    loading.value = true
+    try {
+      await deleteGoodsSkusCardValue(tag.id)
+      const index = item.goodsSkusCardValue.find(ele => ele.id === tag.id)
+      if(index !== -1) {
+        item.goodsSkusCardValue.splice(index, 1)
+      }
+    } finally {
+      loading.value = false
+    }
+
   }
 
   const showInput = () => {
@@ -105,7 +116,6 @@ export const initSkusCardItem = (id) => {
     })
   }
 
-  const loading = ref(false)
   const handleInputConfirm = async () => {
     if (!inputValue.value) {
       inputVisible.value = false

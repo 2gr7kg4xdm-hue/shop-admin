@@ -62,3 +62,7 @@ export function createGoodsSkusCardValue(data) {
 export function updateGoodsSkusCardValue(id, data) {
   return request.post(`admin/goods_skus_card_value/${id}`, data)
 }
+// 删除商品规格选项的值接口
+export function deleteGoodsSkusCardValue(id) {
+  return request.post(`admin/goods_skus_card_value/${id}/delete`)
+}
