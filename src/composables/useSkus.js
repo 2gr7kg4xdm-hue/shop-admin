@@ -1,5 +1,5 @@
 import { ref, nextTick } from "vue"
-import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard, createGoodsSkusCardValue } from "@/api/goods"
+import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard, createGoodsSkusCardValue, updateGoodsSkusCardValue } from "@/api/goods"
 import { arrayToUp, arrayToDown } from "@/utils/arrayUpOrDown"
 // 当前商品id
 export const goodsId = ref(0)
@@ -129,6 +129,23 @@ export const initSkusCardItem = (id) => {
       loading.value = false
     }
   }
+// 修改规格选项的值
+  const handleChange = async (value, tag) => {
+    loading.value = true
+    try {
+      await updateGoodsSkusCardValue(tag.id, {
+        goods_skus_card_id: id,
+        name: item.name,
+        order: tag.order,
+        value: value
+      })
+      tag.value = value
+    } catch {
+      tag.text = tag.value
+    } finally {
+      loading.value = false
+    }
+  }
   return {
     item,
     inputValue,
@@ -137,6 +154,7 @@ export const initSkusCardItem = (id) => {
     loading,
     handleClose,
     showInput,
-    handleInputConfirm
+    handleInputConfirm,
+    handleChange
   }
 }

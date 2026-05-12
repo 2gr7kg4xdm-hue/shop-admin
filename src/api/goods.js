@@ -58,3 +58,7 @@ export function sortGoodsSkusCard(data) {
 export function createGoodsSkusCardValue(data) {
   return request.post(`admin/goods_skus_card_value`, data)
 }
+// 修改商品规格选项的值接口
+export function updateGoodsSkusCardValue(id, data) {
+  return request.post(`admin/goods_skus_card_value/${id}`, data)
+}
