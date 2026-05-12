@@ -8,14 +8,23 @@
     <el-container style="height: 65vh;">
       <el-aside class="sku-aside" width="220px">
         <div class="top" v-loading="loading">
-          {{ tableData }}
+          <div class="sku-list" :class="{ 'active': activeId === item.id}" v-for="item in tableData" :key="item.id" @click="handleChangeActiveId(item.id)">
+            {{ item.name }}
+          </div>
         </div>
         <div class="bottom">
           <el-pagination background layout="prev, next" :current-page="currentPage" :total="total" :page-size="limit"
             @current-change="getData" />
         </div>
       </el-aside>
-      <el-main></el-main>
+      <el-main>
+        <el-checkbox-group v-model="form.list">
+          <el-checkbox class="mb-2 p-3 rounded border-1" v-for="item in list" :key="item" :value="item">
+            {{item}}
+          </el-checkbox>
+        </el-checkbox-group>
+        
+      </el-main>
     </el-container>
     <template #footer>
     <span>
@@ -39,13 +48,35 @@ const {
   getData,
   tableData
 } = useInitTable({
-  getList: getSkusList
+  getList: getSkusList,
+  onGetListSuccess:(res) => {
+    total.value = res.data.totalCount
+    tableData.value = res.data.list
+    if(tableData.value.length > 0) {
+      handleChangeActiveId(tableData.value[0].id)
+    }
+  }
 })
 const dialogVisible = ref(false)
 // 打开修改规格的弹框的方法
 const open = () => {
   getData(1)
   dialogVisible.value = true
+}
+// 激活的规格选项id
+const activeId = ref(0)
+// 规格选项的值的列表
+const list = ref([])
+const form = ref({
+  list: []
+})
+const handleChangeActiveId = (id) => {
+  activeId.value = id
+  list.value = []
+  const item = tableData.value.find(ele => ele.id === id)
+  if(item) {
+    list.value = item.default.split(',')
+  }
 }
 // 提交
 const submit = () => {
@@ -79,5 +110,13 @@ defineExpose({
   display: flex;
   justify-content: center;
   height: 50px;
+}
+.sku-list {
+  border-bottom: 1px solid #f4f4f4;
+  @apply p-3 text-sm text-gray-600 flex items-center cursor-pointer;
+}
+.sku-list:hover,
+.sku-list.active {
+  @apply bg-blue-50;
 }
 </style>
