@@ -43,13 +43,18 @@
 <script setup>
 import ChooseSKu from '@/components/ChooseSKu.vue';
 import SKuCardItem from './SKuCardItem.vue'
-import { sku_card_list, btnLoading, addSkusCrad, handleUpdateSkuCard, handleDeleteSkuCard, handleSwapSkuCard, formLoading } from '@/composables/useSkus.js'
+import { sku_card_list, btnLoading, addSkusCrad, handleUpdateSkuCard, handleDeleteSkuCard, handleSwapSkuCard, formLoading, handleselectGoodsSkuCard } from '@/composables/useSkus.js'
 import { ref } from 'vue'
 
 const chooseSKuRef = ref(null)
 // 打开规格选择的弹框
 const handleSetSku = (item) => {
-  chooseSKuRef.value.open()
+  chooseSKuRef.value.open((value) => {
+    handleselectGoodsSkuCard(item.id, {
+        name: value.name,
+        value: value.list
+    })
+  })
 }
 </script>
 

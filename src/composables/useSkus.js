@@ -1,5 +1,5 @@
 import { ref, nextTick } from "vue"
-import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard, createGoodsSkusCardValue, updateGoodsSkusCardValue, deleteGoodsSkusCardValue } from "@/api/goods"
+import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard, createGoodsSkusCardValue, updateGoodsSkusCardValue, deleteGoodsSkusCardValue, selectAndSetGoodsSkuCard } from "@/api/goods"
 import { arrayToUp, arrayToDown } from "@/utils/arrayUpOrDown"
 // 当前商品id
 export const goodsId = ref(0)
@@ -64,6 +64,15 @@ export const handleDeleteSkuCard = async (item) => {
   const index = sku_card_list.value.findIndex(ele => ele.id === item.id)
   if (index !== -1) {
     sku_card_list.value.splice(index, 1)
+  }
+}
+
+// 选择规格和值
+export async function handleselectGoodsSkuCard(id, value) {
+  try {
+    await selectAndSetGoodsSkuCard(id, value)
+  } finally {
+
   }
 }
 // 排序规格选项

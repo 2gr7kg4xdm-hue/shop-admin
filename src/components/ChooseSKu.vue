@@ -58,8 +58,10 @@ const {
   }
 })
 const dialogVisible = ref(false)
+const callbackFunction = ref(null)
 // 打开修改规格的弹框的方法
-const open = () => {
+const open = (callback = null) => {
+  callbackFunction.value = callback
   getData(1)
   dialogVisible.value = true
 }
@@ -68,6 +70,7 @@ const activeId = ref(0)
 // 规格选项的值的列表
 const list = ref([])
 const form = ref({
+  name: '',
   list: []
 })
 const handleChangeActiveId = (id) => {
@@ -76,11 +79,15 @@ const handleChangeActiveId = (id) => {
   const item = tableData.value.find(ele => ele.id === id)
   if(item) {
     list.value = item.default.split(',')
+    form.value.name = item.name
   }
 }
 // 提交
 const submit = () => {
-
+      if (typeof callbackFunction.value === 'function') {
+        callbackFunction.value(form.value)
+      }
+      dialogVisible.value = false
 }
 defineExpose({
   open
