@@ -19,7 +19,8 @@ export const ininSkuCardList = (data) => {
     return item
   })
   console.log(data)
-  sku_list.value = data.goodsSkusCard
+  
+  sku_list.value = data.goodsSkus
 }
 
 // 添加规格选项

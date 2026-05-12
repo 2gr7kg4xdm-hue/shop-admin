@@ -36,12 +36,14 @@
       </template>
       <template v-else>
         <SkuCard></SkuCard>
+        <SkuTable></SkuTable>
       </template>
     </el-form>
   </FormDrawer>
 </template>
 
 <script setup>
+import SkuTable from './SkuTable.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
 import { ref } from 'vue'
 import { readGoods, updateGoodsSkus } from '@/api/goods'
