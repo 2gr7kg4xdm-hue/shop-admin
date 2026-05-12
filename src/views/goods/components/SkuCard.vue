@@ -6,7 +6,7 @@
         <div class="flex items-center">
           <el-input @change="handleUpdateSkuCard(item)" v-model="item.text" style="width: 200px;">
             <template #append>
-              <el-icon>
+              <el-icon class="cursor-pointer" @click="handleSetSku(item)">
                 <more />
               </el-icon>
             </template>
@@ -36,11 +36,21 @@
     <el-button type="success" size="small" :loading="btnLoading" @click="addSkusCrad">添加规格</el-button>
 
   </el-form-item>
+  <!-- 规格选择弹框 -->
+  <ChooseSKu ref="chooseSKuRef"></ChooseSKu>
 </template>
 
 <script setup>
+import ChooseSKu from '@/components/ChooseSKu.vue';
 import SKuCardItem from './SKuCardItem.vue'
 import { sku_card_list, btnLoading, addSkusCrad, handleUpdateSkuCard, handleDeleteSkuCard, handleSwapSkuCard, formLoading } from '@/composables/useSkus.js'
+import { ref } from 'vue'
+
+const chooseSKuRef = ref(null)
+// 打开规格选择的弹框
+const handleSetSku = (item) => {
+  chooseSKuRef.value.open()
+}
 </script>
 
 <style>
