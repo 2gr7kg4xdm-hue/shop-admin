@@ -76,6 +76,7 @@ const form = ref({
 const handleChangeActiveId = (id) => {
   activeId.value = id
   list.value = []
+  form.value.list = []
   const item = tableData.value.find(ele => ele.id === id)
   if(item) {
     list.value = item.default.split(',')

@@ -1,4 +1,4 @@
-import { ref, nextTick } from "vue"
+import { ref, nextTick, computed } from "vue"
 import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard, createGoodsSkusCardValue, updateGoodsSkusCardValue, deleteGoodsSkusCardValue, selectAndSetGoodsSkuCard } from "@/api/goods"
 import { arrayToUp, arrayToDown } from "@/utils/arrayUpOrDown"
 // 当前商品id
@@ -6,6 +6,7 @@ export const goodsId = ref(0)
 // 规格选项列表
 export const sku_card_list = ref([])
 
+const sku_list = ref([])
 // 初始化规格选项列表
 export const ininSkuCardList = (data) => {
   sku_card_list.value = data.goodsSkusCard.map(item => {
@@ -17,6 +18,8 @@ export const ininSkuCardList = (data) => {
     })
     return item
   })
+  console.log(data)
+  sku_list.value = data.goodsSkusCard
 }
 
 // 添加规格选项
@@ -69,10 +72,17 @@ export const handleDeleteSkuCard = async (item) => {
 
 // 选择规格和值
 export async function handleselectGoodsSkuCard(id, value) {
+  const item = sku_card_list.value.find(ele => ele.id === id)
+  item.loading = true
   try {
-    await selectAndSetGoodsSkuCard(id, value)
+    const res = await selectAndSetGoodsSkuCard(id, value)
+    item.name = item.text = res.data.goods_skus_card.name
+    item.goodsSkusCardValue = res.data.goods_skus_card_value.map(ele => {
+      ele.text = ele.value || '属性值'
+      return ele
+    })
   } finally {
-
+    item.loading = false
   }
 }
 // 排序规格选项
@@ -109,7 +119,7 @@ export const initSkusCardItem = (id) => {
     try {
       await deleteGoodsSkusCardValue(tag.id)
       const index = item.goodsSkusCardValue.find(ele => ele.id === tag.id)
-      if(index !== -1) {
+      if (index !== -1) {
         item.goodsSkusCardValue.splice(index, 1)
       }
     } finally {
@@ -148,7 +158,7 @@ export const initSkusCardItem = (id) => {
       loading.value = false
     }
   }
-// 修改规格选项的值
+  // 修改规格选项的值
   const handleChange = async (value, tag) => {
     loading.value = true
     try {
@@ -177,3 +187,59 @@ export const initSkusCardItem = (id) => {
     handleChange
   }
 }
+// 初始化表格
+export const initSkusTable = () => {
+  const skusTable = computed(() => sku_card_list.value.filter(item => item.goodsSkusCardValue.length > 0))
+  // 初始化表格头
+  const tableThs = computed(() => {
+    const length = skusTable.value.length
+    return [
+      {
+        name: '商品规格',
+        colspan: length,
+        width: '',
+        rowspan: length > 0 ? 1 : 2
+      },
+      {
+        name: '销售价',
+        width: '100',
+        rowspan: 2
+      },
+      {
+        name: '市场价',
+        width: '100',
+        rowspan: 2
+      },
+      {
+        name: '成本价',
+        width: '100',
+        rowspan: 2
+      },
+      {
+        name: '库存',
+        width: '100',
+        rowspan: 2
+      },
+      {
+        name: '体积',
+        width: '100',
+        rowspan: 2
+      },
+      {
+        name: '重量',
+        width: '100',
+        rowspan: 2
+      },
+      {
+        name: '编码',
+        width: '100',
+        rowspan: 2
+      },
+    ]
+  })
+  return {
+    skusTable,
+    tableThs,
+    sku_list
+  }
+} 
