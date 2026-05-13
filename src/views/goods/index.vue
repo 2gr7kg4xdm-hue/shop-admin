@@ -22,12 +22,15 @@
       </Search>
       <!-- 新增和刷新 -->
       <ListHeader @delete="handleMultiDelete" data="create,refresh,delete" @create="handleCreate" @refresh="getData">
-        <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'off'" @click="handleMultiUpdateStatus(1)">上架</el-button>
-        <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'saling'"@click="handleMultiUpdateStatus(0)">下架</el-button>
-        
+        <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'off'"
+          @click="handleMultiUpdateStatus(1)">上架</el-button>
+        <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'saling'"
+          @click="handleMultiUpdateStatus(0)">下架</el-button>
+
       </ListHeader>
       <!-- 表格 -->
-      <el-table @selection-change="handleSectionChange" ref="tableRef" :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+      <el-table @selection-change="handleSectionChange" ref="tableRef" :data="tableData" stripe style="width: 100%"
+        class="mb-5" v-loading="loading">
         <el-table-column type="selection" width="55" />
         <el-table-column prop="title" label="商品" width="280">
           <template #default="{ row }">
@@ -74,9 +77,13 @@
           <template #default="scope">
             <div v-if="searchForm.tab !== 'delete'">
               <el-button class="!px-1" type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
-              <el-button class="!px-1" type="primary" size="small" text @click="handleSetSkus(scope.row)" :loading="scope.row.skusLoading">商品规格</el-button>
-              <el-button class="!px-1" :type="scope.row.goods_banner?.length === 0 ? 'danger' : 'primary'" size="small" text @click="handleSetBanners(scope.row)" :loading="scope.row.bannersLoading">设置轮播图</el-button>
-              <el-button class="!px-1" :type="!scope.row.content ? 'danger' : 'primary'" size="small" text @click="handleSetContent(scope.row)" :loading="scope.row.contentLoading">商品详情</el-button>
+              <el-button class="!px-1"
+                :type="(scope.row.sku_type === 0 && !scope.row.sku_value) || (scope.row.sku_type === 1 && !scope.row.goods_skus.length) ? 'danger' : 'primary'"
+                size="small" text @click="handleSetSkus(scope.row)" :loading="scope.row.skusLoading">商品规格</el-button>
+              <el-button class="!px-1" :type="scope.row.goods_banner?.length === 0 ? 'danger' : 'primary'" size="small"
+                text @click="handleSetBanners(scope.row)" :loading="scope.row.bannersLoading">设置轮播图</el-button>
+              <el-button class="!px-1" :type="!scope.row.content ? 'danger' : 'primary'" size="small" text
+                @click="handleSetContent(scope.row)" :loading="scope.row.contentLoading">商品详情</el-button>
               <el-popconfirm title="你确定要删除该商品吗？" confirm-button-text="确认" cancel-button-text="取消"
                 @confirm="handleDelete(scope.row.id)">
                 <template #reference>
@@ -200,6 +207,7 @@ const {
     tableData.value = res.data.list.map(item => {
       item.bannersLoading = false
       item.contentLoading = false
+      if (item.cover?.startsWith('blob:')) item.cover = null
       return item
     })
   }

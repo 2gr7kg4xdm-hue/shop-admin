@@ -50,6 +50,10 @@ import { readGoods, updateGoodsSkus } from '@/api/goods'
 import { toast } from "@/utils/message"
 import SkuCard from './SkuCard.vue'
 import { goodsId, ininSkuCardList } from '@/composables/useSkus.js'
+import { initSkusTable } from '@/composables/useSkus.js'
+const {
+  sku_list
+} = initSkusTable()
 const form = ref({
   sku_type: 0,
   "sku_value": {
@@ -93,8 +97,15 @@ const emit = defineEmits(['reload'])
 // 提交
 const submit = async () => {
   formDrawerRef.value.showLoading()
+  const data = {
+    sku_type: form.value.sku_type,
+    sku_value: form.value.sku_value
+  }
+  if(form.value.sku_type === 1) {
+    data.goodsSkus = sku_list.value
+  }
   try {
-    await updateGoodsSkus(goodsId.value, form.value)
+    await updateGoodsSkus(goodsId.value, data)
     toast('设置商品规格成功')
     formDrawerRef.value.close()
     emit('reload')
