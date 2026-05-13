@@ -1,6 +1,7 @@
 import { ref, nextTick, computed } from "vue"
 import { createGoodsSkusCard, updateGoodsSkusCard, deleteGoodsSkusCard, sortGoodsSkusCard, createGoodsSkusCardValue, updateGoodsSkusCardValue, deleteGoodsSkusCardValue, selectAndSetGoodsSkuCard } from "@/api/goods"
 import { arrayToUp, arrayToDown } from "@/utils/arrayUpOrDown"
+import { cartesianProductOf } from "@/utils/skusort"
 // 当前商品id
 export const goodsId = ref(0)
 // 规格选项列表
@@ -18,8 +19,6 @@ export const ininSkuCardList = (data) => {
     })
     return item
   })
-  console.log(data)
-  
   sku_list.value = data.goodsSkus
 }
 
@@ -69,6 +68,7 @@ export const handleDeleteSkuCard = async (item) => {
   if (index !== -1) {
     sku_card_list.value.splice(index, 1)
   }
+  getTableData()
 }
 
 // 选择规格和值
@@ -82,6 +82,7 @@ export async function handleselectGoodsSkuCard(id, value) {
       ele.text = ele.value || '属性值'
       return ele
     })
+    getTableData()
   } finally {
     item.loading = false
   }
@@ -103,6 +104,7 @@ export const handleSwapSkuCard = async (action, index) => {
   try {
     await sortGoodsSkusCard({ sortdata: sortData })
     func(sku_card_list.value, index)
+    getTableData()
   } finally {
     formLoading.value = false
   }
@@ -114,15 +116,16 @@ export const initSkusCardItem = (id) => {
   const inputValue = ref('')
   const inputVisible = ref(false)
   const InputRef = ref()
-
+  // 删除规格的值
   const handleClose = async (tag) => {
     loading.value = true
     try {
       await deleteGoodsSkusCardValue(tag.id)
-      const index = item.goodsSkusCardValue.find(ele => ele.id === tag.id)
+      const index = item.goodsSkusCardValue.findIndex(ele => ele.id === tag.id)
       if (index !== -1) {
         item.goodsSkusCardValue.splice(index, 1)
       }
+      getTableData()
     } finally {
       loading.value = false
     }
@@ -153,6 +156,7 @@ export const initSkusCardItem = (id) => {
         ...res.data,
         text: res.data.value
       })
+      getTableData()
     } finally {
       inputVisible.value = false
       inputValue.value = ''
@@ -170,6 +174,7 @@ export const initSkusCardItem = (id) => {
         value: value
       })
       tag.value = value
+      getTableData()
     } catch {
       tag.text = tag.value
     } finally {
@@ -243,4 +248,36 @@ export const initSkusTable = () => {
     tableThs,
     sku_list
   }
-} 
+}
+// 获取规格数据
+const getTableData = () => {
+  if (sku_card_list.value.length === 0) return []
+
+  const list = []
+  sku_card_list.value.forEach(item => {
+    if (item.goodsSkusCardValue && item.goodsSkusCardValue.length > 0) {
+      list.push(item.goodsSkusCardValue)
+    }
+  })
+  if (list.length === 0) {
+    return []
+  }
+
+  // 调用sku排序算法
+  const arr = cartesianProductOf(...list)
+  sku_list.value = []
+  sku_list.value = arr.map(item => {
+    return {
+      code: "",
+      cprice: "0.00",
+      goods_id: goodsId.value,
+      image: "",
+      oprice: "0.00",
+      pprice: "0.00",
+      skus: item,
+      stock: 0,
+      volume: 0,
+      weight: 0,
+    }
+  })
+}
