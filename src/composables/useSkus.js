@@ -251,33 +251,35 @@ export const initSkusTable = () => {
 }
 // 获取规格数据
 const getTableData = () => {
-  if (sku_card_list.value.length === 0) return []
+  setTimeout(() => {
+    if (sku_card_list.value.length === 0) return []
 
-  const list = []
-  sku_card_list.value.forEach(item => {
-    if (item.goodsSkusCardValue && item.goodsSkusCardValue.length > 0) {
-      list.push(item.goodsSkusCardValue)
+    const list = []
+    sku_card_list.value.forEach(item => {
+      if (item.goodsSkusCardValue && item.goodsSkusCardValue.length > 0) {
+        list.push(item.goodsSkusCardValue)
+      }
+    })
+    if (list.length === 0) {
+      return []
     }
-  })
-  if (list.length === 0) {
-    return []
-  }
 
-  // 调用sku排序算法
-  const arr = cartesianProductOf(...list)
-  sku_list.value = []
-  sku_list.value = arr.map(item => {
-    return {
-      code: "",
-      cprice: "0.00",
-      goods_id: goodsId.value,
-      image: "",
-      oprice: "0.00",
-      pprice: "0.00",
-      skus: item,
-      stock: 0,
-      volume: 0,
-      weight: 0,
-    }
-  })
+    // 调用sku排序算法
+    const arr = cartesianProductOf(...list)
+    sku_list.value = []
+    sku_list.value = arr.map(item => {
+      return {
+        code: "",
+        cprice: "0.00",
+        goods_id: goodsId.value,
+        image: "",
+        oprice: "0.00",
+        pprice: "0.00",
+        skus: item,
+        stock: 0,
+        volume: 0,
+        weight: 0,
+      }
+    })
+  },200)
 }
