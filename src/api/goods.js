@@ -26,6 +26,12 @@ export function restoreGoods(ids) {
     ids
   })
 }
+// 彻底删除商品数据接口
+export function destoryGoods(ids) {
+  return request.post(`admin/goods/destroy`, {
+    ids
+  })
+}
 // 修改商品状态接口(批量上架/下架)
 export function updateGoodsStatus(ids, status) {
   return request.post(`admin/goods/changestatus`, {

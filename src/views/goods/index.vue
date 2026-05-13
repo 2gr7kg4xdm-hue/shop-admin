@@ -29,6 +29,12 @@
           </template>
         </el-popconfirm>
         <el-button type="warning" size="small" v-if="searchForm.tab === 'delete'" @click="handleRestoreGoods">批量恢复</el-button>
+        <el-popconfirm title="你确定要彻底删除选中商品吗？" confirm-button-text="确认" cancel-button-text="取消"
+          @confirm="handleDestoryGoods">
+          <template #reference>
+            <el-button type="danger" size="small" v-if="searchForm.tab === 'delete'">彻底删除</el-button>
+          </template>
+        </el-popconfirm>
         <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'off'"
           @click="handleMultiUpdateStatus(1)">上架</el-button>
         <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'saling'"
@@ -182,7 +188,7 @@ import FormDrawer from '@/components/FormDrawer.vue'
 import ChooseImage from '@/components/ChooseImage.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
-import { getGoodsList, updateGoodsStatus, createGoods, updateGoods, deleteGoods, restoreGoods } from '@/api/goods'
+import { getGoodsList, updateGoodsStatus, createGoods, updateGoods, deleteGoods, restoreGoods, destoryGoods } from '@/api/goods'
 import { useInitTable, useInitForm } from '@/composables/useCommon'
 import { getCategoryList } from '@/api/category'
 const {
@@ -303,18 +309,24 @@ const handleSetSkus = (row) => {
 }
 // 批量恢复商品
 const handleRestoreGoods= async () => {
+  restoryOrDestoryGoods(restoreGoods, '批量恢复')
+}
+// 彻底删除商品
+const handleDestoryGoods = () => {
+  restoryOrDestoryGoods(destoryGoods, '彻底删除')
+}
+async function restoryOrDestoryGoods(func, msg) {
   loading.value = true
   try {
-    await restoreGoods(multiSectionIds.value)
-    toast('批量恢复成功')
+    await func(multiSectionIds.value)
+    toast(msg + '成功')
     if (tableRef.value) {
       // 清空选中
       tableRef.value.clearSelection()
     }
-    getData() 
+    getData()
   } finally {
     loading.value = false
   }
-
 }
 </script>
