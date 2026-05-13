@@ -142,6 +142,14 @@ const asyncRoutes = [
       title: '规格列表'
     }
   },
+  {
+    path: 'category/list',
+    name: 'category/list',
+    component: Category,
+    meta: {
+      title: '分类列表'
+    }
+  },
 ]
 
 export const router = createRouter({
