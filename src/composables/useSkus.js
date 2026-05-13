@@ -266,20 +266,42 @@ const getTableData = () => {
 
     // 调用sku排序算法
     const arr = cartesianProductOf(...list)
+
+    // 获取之前的规格列表，将规格ID排序之后转化为字符串
+    const beforeSkuList = JSON.parse(JSON.stringify(sku_list.value)).map(item => {
+      if(!Array.isArray(item.skus)) {
+        // 转为数组形式
+        item.skus = Object.values(item.skus)
+      }
+      item.skusId = item.skus.sort((a, b) => a.id - b.id).map(v => v.id).join(',')
+      return item
+    })
+
     sku_list.value = []
-    sku_list.value = arr.map(item => {
+    sku_list.value = arr.map(skus => {
+      const o = getBeforeSkuItem(JSON.parse(JSON.stringify(skus)), beforeSkuList)
       return {
-        code: "",
-        cprice: "0.00",
+        code: o?.code || "",
+        cprice: o?.cprice || "0.00",
         goods_id: goodsId.value,
-        image: "",
-        oprice: "0.00",
-        pprice: "0.00",
-        skus: item,
-        stock: 0,
-        volume: 0,
-        weight: 0,
+        image: o?.image || "",
+        oprice: o?.oprice || "0.00",
+        pprice: o?.pprice || "0.00",
+        skus,
+        stock: o?.stock || 0,
+        volume: o?.volume || 0,
+        weight: o?.weight || 0,
       }
     })
   },200)
+}
+
+function getBeforeSkuItem(skus,beforeSkuList) {
+  const skusId = skus.sort((a,b) => a.id - b.id).map(item => item.id).join(',')
+  return beforeSkuList.find(obj => {
+    if(skus.length > obj.length) {
+      return skusId.indexOf(obj.skusId) !== -1
+    }
+    return obj.skusId.indexOf(skusId) !== -1
+  })
 }
