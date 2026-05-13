@@ -13,9 +13,16 @@ export function createGoods(data) {
 // 修改商品数据接口
 export function updateGoods(id, data) {
   return request.post(`admin/goods/${id}`, data)
-}// 批量删除商品数据接口
+}
+// 批量删除商品数据接口
 export function deleteGoods(ids) {
   return request.post(`admin/goods/delete_all`, {
+    ids
+  })
+}
+// 批量恢复商品数据接口
+export function restoreGoods(ids) {
+  return request.post(`admin/goods/restore`, {
     ids
   })
 }

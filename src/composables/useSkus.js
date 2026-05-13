@@ -298,10 +298,10 @@ const getTableData = () => {
 
 function getBeforeSkuItem(skus,beforeSkuList) {
   const skusId = skus.sort((a,b) => a.id - b.id).map(item => item.id).join(',')
-  return beforeSkuList.find(obj => {
-    if(skus.length > obj.length) {
-      return skusId.indexOf(obj.skusId) !== -1
+  return beforeSkuList.find(item => {
+    if(skus.length > item.skus.length) {
+      return skusId.indexOf(item.skusId) !== -1
     }
-    return obj.skusId.indexOf(skusId) !== -1
+    return item.skusId.indexOf(skusId) !== -1
   })
 }

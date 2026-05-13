@@ -21,7 +21,14 @@
         </template>
       </Search>
       <!-- 新增和刷新 -->
-      <ListHeader @delete="handleMultiDelete" data="create,refresh,delete" @create="handleCreate" @refresh="getData">
+      <ListHeader @delete="handleMultiDelete" data="create,refresh" @create="handleCreate" @refresh="getData">
+        <el-popconfirm title="你确定要批量删除选中商品吗？" confirm-button-text="确认" cancel-button-text="取消"
+          @confirm="handleMultiDelete">
+          <template #reference>
+            <el-button type="danger" size="small" v-if="searchForm.tab !== 'delete'">批量删除</el-button>
+          </template>
+        </el-popconfirm>
+        <el-button type="warning" size="small" v-if="searchForm.tab === 'delete'" @click="handleRestoreGoods">批量恢复</el-button>
         <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'off'"
           @click="handleMultiUpdateStatus(1)">上架</el-button>
         <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'saling'"
@@ -85,7 +92,7 @@
               <el-button class="!px-1" :type="!scope.row.content ? 'danger' : 'primary'" size="small" text
                 @click="handleSetContent(scope.row)" :loading="scope.row.contentLoading">商品详情</el-button>
               <el-popconfirm title="你确定要删除该商品吗？" confirm-button-text="确认" cancel-button-text="取消"
-                @confirm="handleDelete(scope.row.id)">
+                @confirm="handleDelete([scope.row.id])">
                 <template #reference>
                   <el-button class="!px-1" type="primary" size="small" text>删除</el-button>
                 </template>
@@ -175,7 +182,7 @@ import FormDrawer from '@/components/FormDrawer.vue'
 import ChooseImage from '@/components/ChooseImage.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
-import { getGoodsList, updateGoodsStatus, createGoods, updateGoods, deleteGoods } from '@/api/goods'
+import { getGoodsList, updateGoodsStatus, createGoods, updateGoods, deleteGoods, restoreGoods } from '@/api/goods'
 import { useInitTable, useInitForm } from '@/composables/useCommon'
 import { getCategoryList } from '@/api/category'
 const {
@@ -191,7 +198,8 @@ const {
   handleMultiUpdateStatus,
   handleSectionChange,
   tableRef,
-  handleMultiDelete
+  handleMultiDelete,
+  multiSectionIds
 } = useInitTable({
   searchForm: {
     tab: 'all',
@@ -292,5 +300,21 @@ const handleSetContent = (row) => {
 const skusDrawerRef = ref(null)
 const handleSetSkus = (row) => {
   skusDrawerRef.value.open(row)
+}
+// 批量恢复商品
+const handleRestoreGoods= async () => {
+  loading.value = true
+  try {
+    await restoreGoods(multiSectionIds.value)
+    toast('批量恢复成功')
+    if (tableRef.value) {
+      // 清空选中
+      tableRef.value.clearSelection()
+    }
+    getData() 
+  } finally {
+    loading.value = false
+  }
+
 }
 </script>

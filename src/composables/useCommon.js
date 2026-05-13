@@ -99,6 +99,7 @@ export function useInitTable(opt = {}) {
     getData()
   }
   return {
+    multiSectionIds,
     searchForm,
     resetSearchForm,
     tableData,
