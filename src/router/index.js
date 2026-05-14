@@ -16,6 +16,7 @@ import Manager from '@/views/manager/index.vue'
 import Access from '@/views/access/index.vue'
 import Role from '@/views/role/index.vue'
 import Sku from '@/views/sku/index.vue'
+import Level from '@/views/level/index.vue'
 // 默认路由, 所有人都能访问
 const routes = [
   {
@@ -148,6 +149,14 @@ const asyncRoutes = [
     component: Category,
     meta: {
       title: '分类列表'
+    }
+  },
+  {
+    path: 'level/list',
+    name: 'level/list',
+    component: Level,
+    meta: {
+      title: '会员等级'
     }
   },
 ]
