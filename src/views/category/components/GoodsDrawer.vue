@@ -1,5 +1,5 @@
 <template>
-  <FormDrawer ref="formDrawerRef" title="推荐产品">
+  <FormDrawer ref="formDrawerRef" title="推荐产品" confirmText="关联" @submit="handleConnect">
     <el-table :data="tableData" border stripe style="width: 100%;">
       <el-table-column prop="goods_id" label="ID" width="60" />
       <el-table-column label="商品封面" width="180">
@@ -21,9 +21,12 @@
     </el-table>
     
   </FormDrawer>
+  <!-- 关联商品弹框 -->
+  <ChooseGoods ref="chooseGoodsDrawer"></ChooseGoods>
 </template>
 
 <script setup>
+import ChooseGoods from '@/components/ChooseGoods.vue'
 import { toast } from '@/utils/message.js'
 import FormDrawer from '@/components/FormDrawer.vue'
 import { getCategoryGoods, deleteCategoryGoods } from '@/api/category'
@@ -57,6 +60,11 @@ const handleDelete = async (row) => {
   await deleteCategoryGoods(row.id)
   toast('删除成功')
   getData()
+}
+// 打开关联弹框
+const chooseGoodsDrawer = ref(null)
+const handleConnect = () => {
+  chooseGoodsDrawer.value.open()
 }
 defineExpose({
   open
