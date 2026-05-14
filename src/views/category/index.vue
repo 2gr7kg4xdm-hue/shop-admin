@@ -1,8 +1,7 @@
 <template>
   <el-card shadow="never" class="border-0">
     <ListHeader @create="handleCreate" @refresh="getData"></ListHeader>
-    <el-tree :data="tableData" :props="{ label: 'name', children: 'child' }" v-loading="loading" node-key="id"
-      :default-expanded-keys="defaultExpandedkeys">
+    <el-tree :data="tableData" :props="{ label: 'name', children: 'child' }" v-loading="loading" node-key="id">
       <template #default="{ node, data }">
         <div class="content-tree-node">
           <div>
@@ -12,7 +11,7 @@
             <span>{{ data.name }}</span>
           </div>
           <div class="ml-auto">
-            <el-button text type="primary" size="small">推荐产品</el-button>
+            <el-button text type="primary" size="small" @click="handleOpenDrawer(data)">推荐产品</el-button>
             <el-switch :modelValue="data.status" :active-value="1" :inactive-value="0" @click.stop="() => { }"
               @change="handleManagerStatus($event, data)">
             </el-switch>
@@ -30,47 +29,22 @@
 
     <FormDrawer ref="formDrawerRef" :title="drawerTitle" @submit="handleSubmit">
       <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false">
-        <el-form-item label="上级菜单" prop="rule_id">
-          <el-cascader v-model="form.rule_id" :options="options" placeholder="请选择上级菜单"
-            :props="{ value: 'id', label: 'name', children: 'child', checkStrictly: true, emitPath: false }" />
-        </el-form-item>
-        <el-form-item label="菜单/规则" prop="menu">
-          <el-radio-group v-model="form.menu">
-            <el-radio :value="1" border>菜单</el-radio>
-            <el-radio :value="0" border>规则</el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item label="名称" prop="name" style="width: 50%;">
-          <el-input v-model="form.name" placeholder="名称"></el-input>
-        </el-form-item>
-        <el-form-item label="菜单图标" prop="icon" v-if="form.menu === 1">
-          <IconSelect v-model="form.icon"></IconSelect>
-        </el-form-item>
-        <el-form-item label="前端路由" prop="frontpath" v-if="form.menu === 1 && form.rule_id > 0">
-          <el-input v-model="form.frontpath" placeholder="前端路由"></el-input>
-        </el-form-item>
-        <el-form-item label="后端规则" prop="condition" v-if="form.menu === 0">
-          <el-input placeholder="后端规则" v-model="form.condition"></el-input>
-        </el-form-item>
-        <el-form-item label="请求方式" prop="method" v-if="form.menu === 0">
-          <el-select v-model="form.method" placeholder="请选择请求方式" style="width: 240px">
-            <el-option v-for="item in ['GET', 'POST', 'PUT', 'DELETE']" :key="item" :label="item" :value="item" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="排序" prop="order">
-          <el-input-number v-model="form.order" :min="0" :max="1000" />
+        <el-form-item label="分类名称" prop="name">
+          <el-input v-model="form.name" placeholder="请输入分类名称"></el-input>
         </el-form-item>
       </el-form>
     </FormDrawer>
+
+    <GoodsDrawer ref="goodsDrawerRef"></GoodsDrawer>
   </el-card>
 </template>
 
 
 <script setup>
-import IconSelect from '@/components/IconSelect.vue'
+import GoodsDrawer from './components/GoodsDrawer.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
 import ListHeader from '@/components/ListHeader.vue'
-import { getCategoryList, createCategory, updateCategory, updateCategoryStatus, deleteCategory } from '@/api/category'
+import { getCategoryList, createCategory, updateCategory, updateCategoryStatus, deleteCategory, getCategoryGoods } from '@/api/category'
 import { useInitTable, useInitForm } from '@/composables/useCommon.js'
 import { ref } from 'vue'
 const defaultExpandedkeys = ref([])
@@ -99,12 +73,20 @@ const {
   handleSubmit,
   handleEdit,
 } = useInitForm({
-  form: {},
-  rules: {},
+  form: {
+    name: ''
+  },
+  rules: {
+    name: [{ required: true, message: '分类名称不能为空', trigger: 'blur' }],
+  },
   update: updateCategory,
   create: createCategory,
   getData,
 })
+const goodsDrawerRef = ref(null)
+const handleOpenDrawer = (data) => {
+  goodsDrawerRef.value.open(data)
+}
 </script>
 
 <style>

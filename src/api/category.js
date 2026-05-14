@@ -8,7 +8,8 @@ export function getCategoryList() {
 // 增加商品数据接口
 export function createCategory(data) {
   return request.post(`admin/category`, data)
-}// 修改商品数据接口
+}
+// 修改商品数据接口
 export function updateCategory(id, data) {
   return request.post(`admin/category/${id}`, data)
 }
@@ -21,4 +22,8 @@ export function updateCategoryStatus(id, status) {
 // 删除商品分类
 export function deleteCategory(id) {
   return request.post(`admin/category/${id}/delete`)
+}
+// 分类关联产品列表接口
+export function getCategoryGoods(id) {
+  return request.get(`admin/app_category_item/list?category_id=${id}`)
 }
