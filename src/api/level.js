@@ -1,4 +1,4 @@
-// 这里写角色模块相关接口
+// 这里写会员模块相关接口
 import request from "@/utils/request"
 
 // 会员列表数据接口
