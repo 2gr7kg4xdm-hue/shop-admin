@@ -9,8 +9,14 @@
       </el-table-column>
       <el-table-column prop="name" label="商品名称" width="180" />
       <el-table-column label="操作">
-        <el-button type="primary" text size="small">删除</el-button>
-        
+        <template #default="{ row }">
+          <el-popconfirm title="你确定要删除该商品吗？" confirm-button-text="确认" cancel-button-text="取消"
+            @confirm="handleDelete(row)">
+            <template #reference>
+              <el-button :loading="row.loading" type="primary" size="small" text>删除</el-button>
+            </template>
+          </el-popconfirm>
+        </template>
       </el-table-column>
     </el-table>
     
@@ -18,24 +24,39 @@
 </template>
 
 <script setup>
+import { toast } from '@/utils/message.js'
 import FormDrawer from '@/components/FormDrawer.vue'
-import { getCategoryGoods } from '@/api/category'
+import { getCategoryGoods, deleteCategoryGoods } from '@/api/category'
 import { ref } from 'vue'
 
 const formDrawerRef = ref(null)
 const categoryId = ref(0)
 const tableData = ref([])
 const open = async (item) => {
+  item.goodsDrawerLoading = true
   categoryId.value = item.id
   try {
     await getData()
     formDrawerRef.value.open()
   } finally {
-
+  item.goodsDrawerLoading = false
   }
 }
+// 封装获取数据的函数
 function getData() {
-  return getCategoryGoods(categoryId.value).then(res => tableData.value = res.data)
+  return getCategoryGoods(categoryId.value).then(res => {
+    tableData.value = res.data.map(item => {
+      item.loading = false
+      return item
+    })
+  })
+}
+// 删除商品
+const handleDelete = async (row) => {
+  row.loading = true
+  await deleteCategoryGoods(row.id)
+  toast('删除成功')
+  getData()
 }
 defineExpose({
   open

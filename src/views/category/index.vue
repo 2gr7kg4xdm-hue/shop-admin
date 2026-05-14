@@ -11,12 +11,12 @@
             <span>{{ data.name }}</span>
           </div>
           <div class="ml-auto">
-            <el-button text type="primary" size="small" @click="handleOpenDrawer(data)">推荐产品</el-button>
+            <el-button text type="primary" size="small" @click="handleOpenDrawer(data)" :loading="data.goodsDrawerLoading">推荐产品</el-button>
             <el-switch :modelValue="data.status" :active-value="1" :inactive-value="0" @click.stop="() => { }"
               @change="handleManagerStatus($event, data)">
             </el-switch>
             <el-button text type="primary" size="small" @click.stop="handleEdit(data)">修改</el-button>
-            <el-popconfirm title="你确定要删除该权限吗？" confirm-button-text="确认" cancel-button-text="取消"
+            <el-popconfirm title="你确定要删除该记录吗？" confirm-button-text="确认" cancel-button-text="取消"
               @confirm="handleDelete(data.id)">
               <template #reference>
                 <el-button type="primary" size="small" text @click.stop="() => { }">删除</el-button>
@@ -60,7 +60,10 @@ const {
   delete: deleteCategory,
   updateStatus: updateCategoryStatus,
   onGetListSuccess: (res) => {
-    tableData.value = res.data
+    tableData.value = res.data.map(item => {
+      item.goodsDrawerLoading = false
+      return item
+    })
   }
 })
 const {

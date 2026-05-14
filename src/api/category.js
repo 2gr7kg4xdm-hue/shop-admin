@@ -27,3 +27,7 @@ export function deleteCategory(id) {
 export function getCategoryGoods(id) {
   return request.get(`admin/app_category_item/list?category_id=${id}`)
 }
+// 删除关联产品接口
+export function deleteCategoryGoods(id) {
+  return request.post(`admin/app_category_item/${id}/delete`)
+}
