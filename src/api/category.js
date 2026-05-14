@@ -31,3 +31,7 @@ export function getCategoryGoods(id) {
 export function deleteCategoryGoods(id) {
   return request.post(`admin/app_category_item/${id}/delete`)
 }
+// 关联产品接口
+export function categoryGoodsItem(data) {
+  return request.post(`admin/app_category_item`, data)
+}

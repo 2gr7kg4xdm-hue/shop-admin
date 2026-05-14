@@ -1,18 +1,14 @@
 <template>
-  <el-dialog title="商品选择" v-model="dialogVisible" width="80%">
-    <el-table @selection-change="handleSectionChange" ref="tableRef" :data="tableData" stripe style="width: 100%"
-      class="mb-5" v-loading="loading">
+  <el-dialog title="商品选择" v-model="dialogVisible" width="80%" destroy-on-close>
+    <el-table @selection-change="handleSectionChange" ref="tableRef" :data="tableData" stripe style="width: 100%; height: 420px;" class="mb-5" v-loading="loading">
       <el-table-column type="selection" width="55" />
-      <el-table-column prop="title" label="商品" width="280">
+      <el-table-column prop="title" label="商品" >
         <template #default="{ row }">
           <div class="flex">
             <el-image class="mr-3" :src="row.cover" fit="cover" style="width: 50px; height: 50px;"></el-image>
             <div class="flex-1">
               <h5>{{ row.title }}</h5>
               <div>
-                <span class="text-rose-500">￥{{ row.min_price }}</span>
-                <el-divider direction="vertical" />
-                <span class="text-gray-500 text-xs">￥{{ row.min_oprice }}</span>
                 <p class="text-gray-400 text-xs mb-1">分类：{{ row.category ? row.category.name : '未分类' }}</p>
                 <p class="text-gray-400 text-xs">创建时间：{{ row.category?.create_time }}</p>
               </div>
@@ -47,8 +43,10 @@ import { ref } from 'vue'
 import { useInitTable } from '@/composables/useCommon'
 import { getGoodsList } from '@/api/goods'
 const dialogVisible = ref(false)
+const callbackFunction = ref(null)
 // 打开弹框
-const open = () => {
+const open = (callback = null) => {
+  callbackFunction.value = callback
   dialogVisible.value = true
 }
 // 关闭弹框
@@ -80,7 +78,10 @@ const {
   }
 })
 const submit = () => {
-
+  if(typeof callbackFunction.value === 'function') {
+    callbackFunction.value(multiSectionIds.value)
+  }
+  close()
 }
 defineExpose({
   open

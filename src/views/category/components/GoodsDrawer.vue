@@ -27,6 +27,7 @@
 
 <script setup>
 import ChooseGoods from '@/components/ChooseGoods.vue'
+import { categoryGoodsItem } from '@/api/category'
 import { toast } from '@/utils/message.js'
 import FormDrawer from '@/components/FormDrawer.vue'
 import { getCategoryGoods, deleteCategoryGoods } from '@/api/category'
@@ -64,7 +65,19 @@ const handleDelete = async (row) => {
 // 打开关联弹框
 const chooseGoodsDrawer = ref(null)
 const handleConnect = () => {
-  chooseGoodsDrawer.value.open()
+  chooseGoodsDrawer.value.open(async (goods_ids) => {
+    formDrawerRef.value.showLoading()
+    try {
+      await categoryGoodsItem({
+        category_id: categoryId.value,
+        goods_ids,
+      })
+      toast('关联成功')
+      getData()
+    } finally {
+      formDrawerRef.value.hideLoading()
+    }
+  })
 }
 defineExpose({
   open
