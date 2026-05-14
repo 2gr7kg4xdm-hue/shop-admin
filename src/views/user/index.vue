@@ -20,7 +20,7 @@
     <ListHeader @create="handleCreate" @refresh="getData"></ListHeader>
     <!-- 表格 -->
     <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
-      <el-table-column prop="title" label="会员" width="200">
+      <el-table-column prop="title" label="会员" width="280">
         <template #default="{ row }">
           <div class="flex items-center">
             <el-avatar :size="40" :src="row.avatar">
@@ -32,17 +32,18 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="会员等级" width="500" align="center">
+      <el-table-column label="会员等级" align="center">
         <template #default="{ row }" align="center">
-          <span>{{ row.user_level?.name}}</span>
+          <span>{{ row.user_level?.name || '-'}}</span>
         </template>
       </el-table-column>
-      <el-table-column label="登录注册" width="240" align="center">
+      <el-table-column label="登录注册" align="center" width="400">
         <template #default="{ row }" align="center">
-          <span>注册时间：{{ row.create_time }}</span>
+          <p v-if="row.last_login_tim">最后登录：{{ row.last_login_time }}</p>
+          <p>注册时间：{{ row.create_time }}</p>
         </template>
       </el-table-column>
-      <el-table-column label="状态" width="120">
+      <el-table-column label="状态" width="100">
         <template #default="{ row }">
           <el-switch :modelValue="row.status" :active-value="1" :inactive-value="0" :loading="row.statusLoading"
             :disabled="row.super === 1" @change="handleManagerStatus($event, row)">
@@ -80,14 +81,23 @@
         <el-form-item label="密码" prop="password">
           <el-input v-model="form.password" placeholder="请输入密码"></el-input>
         </el-form-item>
+        <el-form-item label="昵称" prop="nickname">
+          <el-input v-model="form.nickname" placeholder="请输入昵称"></el-input>
+        </el-form-item>
         <el-form-item label="头像" prop="avatar">
           <ChooseImage v-model="form.avatar"></ChooseImage>
         </el-form-item>
-        <el-form-item label="所属角色" prop="role_id">
-          <el-select v-model="form.role_id" placeholder="请选择所属角色" clearable filterable>
-            <el-option v-for="item in roles" :key="item.id" :label="item.name" :value="item.id">
+        <el-form-item label="会员等级" prop="user_level_id">
+          <el-select v-model="form.user_level_id" placeholder="请选择会员等级" clearable filterable>
+            <el-option v-for="item in userLevelList" :key="item.id" :label="item.name" :value="item.id">
             </el-option>
           </el-select>
+        </el-form-item>
+        <el-form-item label="手机号" prop="phone">
+          <el-input v-model="form.phone" placeholder="请输入手机号"></el-input>
+        </el-form-item>
+        <el-form-item label="邮箱" prop="emil">
+          <el-input v-model="form.emil" placeholder="请输入邮箱"></el-input>
         </el-form-item>
         <el-form-item label="状态" prop="status">
           <el-switch v-model="form.status" :active-value="1" :inactive-value="0">
@@ -156,7 +166,7 @@ const {
     nickname: '',
     phone: '',
     email: '',
-    user_level_id: 6,
+    user_level_id: null,
     status: 1,
     avatar: ''
   },
