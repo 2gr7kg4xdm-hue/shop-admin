@@ -17,7 +17,7 @@
             <div class="ml-3 flex-1">
               <div class="flex items-center">
                 <span class="mr-2">{{ row.user?.username || row.user?.nickname }}</span>
-                <small class="text-gray-400">{{ row.create_time }}</small>
+                <small class="text-gray-400">{{ row.review_time }}</small>
                 <el-button v-if="!row.textareaEdit && !row.extra" class="ml-auto" size="small" @click="openTextarea(row)">回复</el-button>
               </div>
               <p>{{ row.review?.data }}</p>
