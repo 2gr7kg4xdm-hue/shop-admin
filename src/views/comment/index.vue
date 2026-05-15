@@ -10,6 +10,29 @@
 
     <!-- 表格 -->
     <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+      <el-table-column type="expand">
+        <template #default="{ row }">
+          <div class="flex">
+            <el-avatar style="margin-left: 100px;" :size="50" :src="row.user?.avatar" fit="cover"></el-avatar>
+            <div class="ml-3 flex-1">
+              <div class="flex items-center">
+                <span class="mr-2">{{ row.user?.username || row.user?.nickname }}</span>
+                <small class="text-gray-400">{{ row.create_time }}</small>
+                <el-button class="ml-auto" size="small">回复</el-button>
+              </div>
+              <p>{{ row.review?.data }}</p>
+              <el-image v-for="(item, index) in row.review.image" :key="index" :src="item" fit="fill" :lazy="true" class="w-[100px] py-2 rounded"></el-image>
+              <div class="mt-3 bg-gray-100 p-3 rounded" v-for="(item, index) in row.extra" :key="index">
+                <h6 class="flex font-bold">
+                  客服
+                  <el-button type="info" size="small" class="ml-auto">修改</el-button>
+                </h6>
+                <p>{{ item.data }}</p>
+              </div>
+            </div>
+          </div>
+        </template>
+      </el-table-column>
       <el-table-column label="ID" width="100" prop="id" />
       <el-table-column label="商品" width="300">
         <template #default="{ row }">
