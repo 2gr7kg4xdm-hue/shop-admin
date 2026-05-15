@@ -1,0 +1,14 @@
+// 这里写订单列表相关接口
+import request from "@/utils/request"
+import { queryToUrl } from "@/utils/queryToUrl"
+// 订单列表数据接口
+export function getOrderList(page, query = {}) {
+  const r = queryToUrl(query)
+  return request.get(`admin/order/${page}${r}`,)
+}
+// 批量删除订单数据接口
+export function deleteOrder(ids) {
+  return request.post(`admin/order/delete_all`, {
+    ids
+  })
+}

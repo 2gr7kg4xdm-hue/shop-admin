@@ -21,7 +21,7 @@
         </template>
       </Search>
       <!-- 新增和刷新 -->
-      <ListHeader @delete="handleMultiDelete" data="create,refresh" @create="handleCreate" @refresh="getData">
+      <ListHeader data="create,refresh" @create="handleCreate" @refresh="getData">
         <el-popconfirm title="你确定要批量删除选中商品吗？" confirm-button-text="确认" cancel-button-text="取消"
           @confirm="handleMultiDelete">
           <template #reference>
@@ -217,7 +217,6 @@ const {
   updateStatus: updateGoodsStatus,
   onGetListSuccess: (res) => {
     total.value = res.data.totalCount
-    roles.value = res.data.roles
     tableData.value = res.data.list.map(item => {
       item.bannersLoading = false
       item.contentLoading = false
@@ -256,7 +255,6 @@ const {
   create: createGoods,
   getData
 })
-const roles = ref([])
 
 // 声明列表标签名称
 const tabbars = ref([

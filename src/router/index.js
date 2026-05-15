@@ -68,7 +68,7 @@ const asyncRoutes = [
     name: 'order/list',
     component: Order,
     meta: {
-      title: '订单列表'
+      title: '订单管理'
     }
   },
   {

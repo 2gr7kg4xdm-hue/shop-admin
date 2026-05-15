@@ -9,7 +9,7 @@
     </Search>
 
     <!-- 表格 -->
-    <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+    <el-table :data="tableData" row-key="id" stripe style="width: 100%" class="mb-5" v-loading="loading">
       <el-table-column type="expand">
         <template #default="{ row }">
           <div class="flex">
@@ -18,17 +18,26 @@
               <div class="flex items-center">
                 <span class="mr-2">{{ row.user?.username || row.user?.nickname }}</span>
                 <small class="text-gray-400">{{ row.create_time }}</small>
-                <el-button class="ml-auto" size="small">回复</el-button>
+                <el-button v-if="!row.textareaEdit && !row.extra" class="ml-auto" size="small" @click="openTextarea(row)">回复</el-button>
               </div>
               <p>{{ row.review?.data }}</p>
               <el-image v-for="(item, index) in row.review.image" :key="index" :src="item" fit="fill" :lazy="true" class="w-[100px] py-2 rounded"></el-image>
-              <div class="mt-3 bg-gray-100 p-3 rounded" v-for="(item, index) in row.extra" :key="index">
-                <h6 class="flex font-bold">
-                  客服
-                  <el-button type="info" size="small" class="ml-auto">修改</el-button>
-                </h6>
-                <p>{{ item.data }}</p>
+              <div v-if="row.textareaEdit">
+                <el-input v-model="textarea" placeholder="请输入评价内容" type="textarea" :rows="2"></el-input>
+                <div class="mt-2">
+                  <el-button type="primary" size="small" @click="review(row)">回复</el-button>
+                  <el-button size="small" @click="row.textareaEdit = false">取消</el-button>
+                </div>
               </div>
+              <template v-for="(item, index) in row.extra" :key="index">
+                <div v-if="!row.textareaEdit" class="mt-3 bg-gray-100 p-3 rounded">
+                  <h6 class="flex font-bold">
+                    客服
+                    <el-button type="info" size="small" class="ml-auto" @click="openTextarea(row, item.data)">修改</el-button>
+                  </h6>
+                  <p>{{ item.data }}</p>
+                </div>
+              </template>
             </div>
           </div>
         </template>
@@ -71,7 +80,7 @@ import SearchItem from '@/components/SearchItem.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getCommentList, updateCommentStatus, reviewComment } from '@/api/comment'
-import { useInitTable, useInitForm } from '@/composables/useCommon'
+import { useInitTable } from '@/composables/useCommon'
 const {
   searchForm,
   resetSearchForm,
@@ -92,8 +101,27 @@ const {
     total.value = res.data.totalCount
     tableData.value = res.data.list.map(item => {
       item.statusLoading = false
+      item.textareaEdit = false
       return item
     })
   }
 })
+
+// 回复内容
+const textarea = ref('')
+// 打开回复评价输入框
+const openTextarea = (row, data = '') => {
+  textarea.value = data || ''
+  row.textareaEdit = true
+}
+// 回复
+const review = async (row) => {
+  if(textarea.value === '') {
+    return toast('回复内容不能为空', 'error')
+  }
+  await reviewComment(row.id, textarea.value)
+  toast('回复成功')
+  row.textareaEdit = false
+  getData()
+}
 </script>
