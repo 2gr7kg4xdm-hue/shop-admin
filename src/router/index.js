@@ -76,7 +76,7 @@ const asyncRoutes = [
     name: 'comment/list',
     component: Comment,
     meta: {
-      title: '评价列表'
+      title: '评论管理'
     }
   },
   {
