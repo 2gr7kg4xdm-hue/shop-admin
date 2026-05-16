@@ -36,9 +36,9 @@
                 style="width: 60px; height: 60px;"></el-image>
               <div>
                 <h6>{{ item.goods_item?.title ?? '商品已被删除' }}</h6>
-                <p v-if="item.skus_type === 1 && item.goods_skus" class="mt-1">
+                <p v-if="item.sku" class="mt-1">
                   <el-tag type="info" size="small">
-                    {{ (item.goods_skus.skus.map(o => o.value)).join(',') }}
+                    {{ item.sku }}
                   </el-tag>
                 </p>
                 <span class="text-rose-600 mr-2">￥{{ item.price }}</span>
@@ -52,28 +52,64 @@
           </div>
         </div>
     </el-card>
+    <el-card shadow="never" v-if="info.ship_data" class="text-sm mb-2">
+      <template #header>
+        <div class="p-5">
+          <span class="font-bold text-sm">发货信息</span>
+        </div>
+      </template>
+          <el-form label-width="80px">
+            <el-form-item label="物流公司">
+              {{ info.ship_data?.express_company }}
+            </el-form-item>
+          </el-form>
+          <el-form label-width="80px">
+            <el-form-item label="运单号">
+              {{ info.ship_data?.express_no }}
+            </el-form-item>
+          </el-form>
+          <el-form label-width="80px">
+            <el-form-item label="发货时间">
+              {{ ship_time }}
+            </el-form-item>
+          </el-form>
+
+    </el-card>
     <el-card shadow="never" v-if="info.address" class="text-sm">
       <template #header>
         <div class="p-5">
           <span class="font-bold text-sm">收货信息</span>
         </div>
       </template>
-          <el-form label-width="80px">
-            <el-form-item label="收货人">
-              {{ info.address?.name }}
-            </el-form-item>
-          </el-form>
-          <el-form label-width="80px">
-            <el-form-item label="联系方式">
-              {{ info.address?.phone }}
-            </el-form-item>
-          </el-form>
-          <el-form label-width="80px">
-            <el-form-item label="收货地址">
-              {{ info.address?.province + info.address?.city + info.address?.district + info.address?.address }}
-            </el-form-item>
-          </el-form>
+      <el-form label-width="80px">
+        <el-form-item label="收货人">
+          {{ info.address?.name }}
+        </el-form-item>
+      </el-form>
+      <el-form label-width="80px">
+        <el-form-item label="联系方式">
+          {{ info.address?.phone }}
+        </el-form-item>
+      </el-form>
+      <el-form label-width="80px">
+        <el-form-item label="收货地址">
+          {{ info.address?.province + info.address?.city + info.address?.district + info.address?.address }}
+        </el-form-item>
+      </el-form>
 
+    </el-card>
+    <el-card shadow="never" v-if="info.refund_status !== 'pending'" class="text-sm">
+      <template #header>
+        <div class="p-5">
+          <span class="font-bold text-sm">退款信息</span>
+          <el-button text disabled class="float-right">{{ refund_status }}</el-button>
+        </div>
+      </template>
+      <el-form label-width="80px">
+        <el-form-item label="退款理由">
+          {{ info.extra.refund_reason }}
+        </el-form-item>
+      </el-form>
     </el-card>
   </el-drawer>
 
@@ -81,6 +117,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
+import { useDateFormat } from '@vueuse/core'
 
 const drawerVisible = ref(false)
 const info = ref(null)
@@ -88,6 +125,25 @@ const open = (obj) => {
   info.value = obj
   drawerVisible.value = true
 }
+// 获取发货时间
+const ship_time = computed(() => {
+  if(info.value.ship_data) {
+    const time = useDateFormat(info.value.ship_data.express_time * 1000, 'YYYY-MM-DD HH:mm:ss')
+    return time.value
+  }
+  return ''
+})
+// 获取退货信息
+const refund_status = computed(() => {
+  const opt = {
+    pending: '未退款',
+    applied: '已申请，等待审核',
+    processing: '退款中',
+    success: '退款成功',
+    failed: '退款失败',
+  }
+  return info.value.refund_status ? opt[info.value.refund_status] : ''
+})
 const close = () => drawerVisible.value = false
 defineExpose({
   open

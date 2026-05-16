@@ -192,6 +192,16 @@ const handleExportExcel = () => {
 // 打开订单详情抽屉
 const orderInfoDrawerRef = ref(null)
 const handleOrderInfo = (row) => {
+  row.order_items = row.order_items.map(o => {
+    if(o.skus_type === 1 && o.goods_skus) {
+      const s = []
+      for(const key in o.goods_skus.skus) {
+        s.push(o.goods_skus.skus[key].value)
+      }
+      o.sku = s.join(',')
+    }
+    return o
+  })
   orderInfoDrawerRef.value.open(row)
 }
 </script>
