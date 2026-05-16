@@ -12,3 +12,10 @@ export function deleteOrder(ids) {
     ids
   })
 }
+// 订单列表数据接口
+export function exportExcel(query = {}) {
+  const r = queryToUrl(query)
+  return request.post(`admin/order/excelexport${r}`, {}, {
+    responseType: 'blob'
+  })
+}

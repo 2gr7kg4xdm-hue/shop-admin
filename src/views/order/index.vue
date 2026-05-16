@@ -52,7 +52,7 @@
                   <small>{{ row.create_time }}</small>
                 </div>
               </div>
-              <div v-for="item in row.order_items" class="flex items-center mt-2">
+              <div v-for="item in row.order_items" :key="item.id" class="flex items-center mt-2">
                 <el-image class="mr-3" :src="item.goods_item?.cover || ''" fit="cover"
                   style="width: 30px; height: 30px;"></el-image>
                   <h6 class="text-blue-500">{{ item.goods_item?.title || '商品已被删除' }}</h6>
@@ -88,8 +88,8 @@
           </template>
         </el-table-column>
         <el-table-column label="操作" align="right">
-          <template #default="scope">
-              <el-button class="!px-1" type="primary" size="small" text>订单详情</el-button>
+          <template #default="{ row }">
+              <el-button class="!px-1" type="primary" size="small" text @click="handleOrderInfo(row)">订单详情</el-button>
               <el-button v-if="searchForm.tab === 'noship'" class="!px-1" type="primary" size="small" text>订单发货</el-button>
               <el-button v-if="searchForm.tab === 'refunding'" class="!px-1" type="primary" size="small" text>同意退款</el-button>
               <el-button v-if="searchForm.tab === 'refunding'" class="!px-1" type="primary" size="small" text>拒绝退款</el-button>
@@ -103,10 +103,12 @@
     </el-card>
 
     <ExportExcel ref="exportExcelRef" :tabbars="tabbars"></ExportExcel>
+    <OrderInfoDrawer ref="orderInfoDrawerRef"></OrderInfoDrawer>
   </div>
 </template>
 
 <script setup>
+import OrderInfoDrawer from './components/OrderInfoDrawer.vue'
 import ExportExcel from './components/ExportExcel.vue'
 import Search from '@/components/Search.vue'
 import SearchItem from '@/components/SearchItem.vue'
@@ -186,5 +188,10 @@ const exportExcelRef = ref(null)
 // 导出订单数据为excel表格
 const handleExportExcel = () => {
   exportExcelRef.value.open()
+}
+// 打开订单详情抽屉
+const orderInfoDrawerRef = ref(null)
+const handleOrderInfo = (row) => {
+  orderInfoDrawerRef.value.open(row)
 }
 </script>
