@@ -27,7 +27,7 @@
         </template>
       </Search>
       <!-- 新增和刷新 -->
-      <ListHeader data="refresh" @refresh="getData">
+      <ListHeader data="refresh,download" @refresh="getData" @download="handleExportExcel">
         <el-popconfirm title="你确定要批量删除选中商品吗？" confirm-button-text="确认" cancel-button-text="取消"
           @confirm="handleMultiDelete">
           <template #reference>
@@ -101,11 +101,13 @@
           :page-size="limit" @current-change="getData" />
       </div>
     </el-card>
-  </div>
 
+    <ExportExcel ref="exportExcelRef" :tabbars="tabbars"></ExportExcel>
+  </div>
 </template>
 
 <script setup>
+import ExportExcel from './components/ExportExcel.vue'
 import Search from '@/components/Search.vue'
 import SearchItem from '@/components/SearchItem.vue'
 import ListHeader from '@/components/ListHeader.vue'
@@ -179,4 +181,10 @@ const tabbars = ref([
     name: '退款中'
   }
 ])
+
+const exportExcelRef = ref(null)
+// 导出订单数据为excel表格
+const handleExportExcel = () => {
+  exportExcelRef.value.open()
+}
 </script>
