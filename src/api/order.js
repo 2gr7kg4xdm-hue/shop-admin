@@ -19,3 +19,7 @@ export function exportExcel(query = {}) {
     responseType: 'blob'
   })
 }
+// 查看订单物流信息接口
+export function getShipInfo(id) {
+  return request.get(`admin/order/${id}/get_ship_info`,)
+}

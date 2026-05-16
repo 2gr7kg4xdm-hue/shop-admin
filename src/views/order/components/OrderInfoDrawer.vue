@@ -66,6 +66,7 @@
           <el-form label-width="80px">
             <el-form-item label="运单号">
               {{ info.ship_data?.express_no }}
+              <el-button class="ml-5" type="primary" text size="small" @click="openShipInfo(info.id)" :loading="loading">查看物流</el-button>
             </el-form-item>
           </el-form>
           <el-form label-width="80px">
@@ -112,13 +113,14 @@
       </el-form>
     </el-card>
   </el-drawer>
-
+  <!-- 物流信息抽屉 -->
+  <ShipInfo ref="shipInfoRef"></ShipInfo>
 </template>
 
 <script setup>
 import { computed, ref } from 'vue'
 import { useDateFormat } from '@vueuse/core'
-
+import ShipInfo from './ShipInfo.vue'
 const drawerVisible = ref(false)
 const info = ref(null)
 const open = (obj) => {
@@ -144,6 +146,13 @@ const refund_status = computed(() => {
   }
   return info.value.refund_status ? opt[info.value.refund_status] : ''
 })
+// 打开物流信息抽屉
+const shipInfoRef = ref(null)
+const loading = ref(false)
+const openShipInfo = (id) => {
+  loading.value = true
+  shipInfoRef.value.open(id).finally(() => loading.value = false)
+}
 const close = () => drawerVisible.value = false
 defineExpose({
   open
