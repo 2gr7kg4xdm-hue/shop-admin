@@ -13,16 +13,18 @@
         </SearchItem>
         <template #show>
           <SearchItem label="收货人">
-           <el-input v-model="searchForm.name" placeholder="收货人" clearable ></el-input>
+            <el-input v-model="searchForm.name" placeholder="收货人" clearable></el-input>
           </SearchItem>
           <SearchItem label="手机号">
-           <el-input v-model="searchForm.phone" placeholder="手机号" clearable ></el-input>
+            <el-input v-model="searchForm.phone" placeholder="手机号" clearable></el-input>
           </SearchItem>
           <SearchItem label="开始时间">
-           <el-date-picker v-model="searchForm.starttime" type="date" placeholder="开始日期" style="width: 90%;"               value-format="YYYY-MM-DD" />
+            <el-date-picker v-model="searchForm.starttime" type="date" placeholder="开始日期" style="width: 90%;"
+              value-format="YYYY-MM-DD" />
           </SearchItem>
           <SearchItem label="结束时间">
-           <el-date-picker v-model="searchForm.endtime" type="date" placeholder="结束日期" style="width: 90%;"               value-format="YYYY-MM-DD" />
+            <el-date-picker v-model="searchForm.endtime" type="date" placeholder="结束日期" style="width: 90%;"
+              value-format="YYYY-MM-DD" />
           </SearchItem>
         </template>
       </Search>
@@ -55,7 +57,7 @@
               <div v-for="item in row.order_items" :key="item.id" class="flex items-center mt-2">
                 <el-image class="mr-3" :src="item.goods_item?.cover || ''" fit="cover"
                   style="width: 30px; height: 30px;"></el-image>
-                  <h6 class="text-blue-500">{{ item.goods_item?.title || '商品已被删除' }}</h6>
+                <h6 class="text-blue-500">{{ item.goods_item?.title || '商品已被删除' }}</h6>
               </div>
             </div>
           </template>
@@ -78,21 +80,25 @@
             <div>
               发货状态：
               <el-tag :type="row.ship_data ? 'success' : 'info'" size="small"> {{ row.ship_data ? '已发货' : '未发货'
-                }}</el-tag>
+              }}</el-tag>
             </div>
             <div>
               收货状态：
-              <el-tag :type="row.ship_status === 'received' ? 'success' : 'info'" size="small"> {{ row.ship_status === 'received' ? '已收货' : '未收货'
+              <el-tag :type="row.ship_status === 'received' ? 'success' : 'info'" size="small"> {{ row.ship_status ===
+                'received' ? '已收货' : '未收货'
                 }}</el-tag>
             </div>
           </template>
         </el-table-column>
         <el-table-column label="操作" align="right">
           <template #default="{ row }">
-              <el-button class="!px-1" type="primary" size="small" text @click="handleOrderInfo(row)">订单详情</el-button>
-              <el-button v-if="searchForm.tab === 'noship'" class="!px-1" type="primary" size="small" text>订单发货</el-button>
-              <el-button v-if="searchForm.tab === 'refunding'" class="!px-1" type="primary" size="small" text>同意退款</el-button>
-              <el-button v-if="searchForm.tab === 'refunding'" class="!px-1" type="primary" size="small" text>拒绝退款</el-button>
+            <el-button class="!px-1" type="primary" size="small" text @click="handleOrderInfo(row)">订单详情</el-button>
+            <el-button v-if="searchForm.tab === 'noship'" class="!px-1" type="primary" size="small"
+              text>订单发货</el-button>
+            <el-button v-if="searchForm.tab === 'refunding'" class="!px-1" type="primary" size="small" text
+              @click="handleRefund(row.id, 1)">同意退款</el-button>
+            <el-button v-if="searchForm.tab === 'refunding'" class="!px-1" type="primary" size="small" text
+              @click="handleRefund(row.id, 0)">拒绝退款</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -114,8 +120,8 @@ import Search from '@/components/Search.vue'
 import SearchItem from '@/components/SearchItem.vue'
 import ListHeader from '@/components/ListHeader.vue'
 import { computed, onMounted, ref } from 'vue'
-import { toast } from '@/utils/message.js'
-import { getOrderList, deleteOrder } from '@/api/order'
+import { toast, showModel, showPrompt } from '@/utils/message.js'
+import { getOrderList, deleteOrder, refundOrder } from '@/api/order'
 import { useInitTable } from '@/composables/useCommon'
 const {
   searchForm,
@@ -193,9 +199,9 @@ const handleExportExcel = () => {
 const orderInfoDrawerRef = ref(null)
 const handleOrderInfo = (row) => {
   row.order_items = row.order_items.map(o => {
-    if(o.skus_type === 1 && o.goods_skus) {
+    if (o.skus_type === 1 && o.goods_skus) {
       const s = []
-      for(const key in o.goods_skus.skus) {
+      for (const key in o.goods_skus.skus) {
         s.push(o.goods_skus.skus[key].value)
       }
       o.sku = s.join(',')
@@ -203,5 +209,19 @@ const handleOrderInfo = (row) => {
     return o
   })
   orderInfoDrawerRef.value.open(row)
+}
+
+// 同意或拒绝退款操作
+const handleRefund = (id, agree) => {
+  (agree ? showModel('是否要同意该订单退款?') : showPrompt('请输入拒绝的理由')).then(({ value }) => {
+    const data = { agree }
+    if (!agree) {
+      data.disagree_reason = value
+    }
+    refundOrder(id, data).then(res => {
+      getData()
+      toast('操作成功')
+    })
+  })
 }
 </script>

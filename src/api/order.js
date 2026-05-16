@@ -23,3 +23,7 @@ export function exportExcel(query = {}) {
 export function getShipInfo(id) {
   return request.get(`admin/order/${id}/get_ship_info`,)
 }
+// 拒绝or同意退款接口
+export function refundOrder(id, data) {
+  return request.post(`admin/order/${id}/handle_refund`, data)
+}
