@@ -103,7 +103,7 @@ const {
     level: 0,
     user_id: 0
   },
-  getList: (() => props.type === 'user' ? getAgentList : getAgentOrderList)(),
+  getList: props.type === 'user' ? getAgentList : getAgentOrderList,
   onGetListSuccess: (res) => {
     total.value = res.data.totalCount
     tableData.value = res.data.list
