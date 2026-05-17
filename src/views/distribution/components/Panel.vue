@@ -20,11 +20,8 @@
     <el-col :span="6" :offset="0" v-for="(item, index) in list" :key="index">
       <el-card shadow="never">
         <div class="flex items-center">
-          <el-icon class="mr-2 rounded-full" :size="20" :class="item.color" style="width: 40px; height: 40px;">
-            <User class="text-white" v-if="index === 0" />
-            <ShoppingCart class="text-white" v-if="index === 1" />
-            <PriceTag class="text-white" v-if="index === 2" />
-            <Timer class="text-white" v-if="index === 3" />
+          <el-icon class="mr-2 rounded-full" style="width: 40px; height: 40px;" :class="iconColors[index]" color="#fff">
+            <component :is="iconMap[index]" />
           </el-icon>
           <div>
             <h6 class="text-lg font-bold">{{ item.value }}</h6>
@@ -40,13 +37,22 @@
 <script setup>
 import { getAgentStatistics } from '@/api/distribution'
 import { onMounted, ref } from 'vue'
+import { User, ShoppingCart, PriceTag, Timer } from '@element-plus/icons-vue'
+
 const loading = ref(false)
 const list = ref([])
+
+const iconColors = ['bg-indigo-500', 'bg-blue-500', 'bg-green-500', 'bg-orange-500']
+const iconMap = [User, ShoppingCart, PriceTag, Timer]
+
 const getData = async () => {
   loading.value = true
   try {
     const res = await getAgentStatistics()
     list.value = res.data.panels
+  } catch (err) {
+    console.error('获取分销统计数据失败:', err)
+    list.value = []
   } finally {
     loading.value = false
   }

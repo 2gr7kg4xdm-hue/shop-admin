@@ -9,6 +9,10 @@ export function getAgentStatistics() {
 // 分销推广员列表接口
 export const getAgentList = (page, query = {}) => {
   const r = queryToUrl(query)
-  return request.get(`admin/agent/${page}${r}`,
-)
+  return request.get(`admin/agent/${page}${r}`,)
+}
+// 推广订单列表接口
+export const getAgentOrderList = (page, query = {}) => {
+  const r = queryToUrl(query)
+  return request.get(`admin/user_bill/${page}${r}`,)
 }

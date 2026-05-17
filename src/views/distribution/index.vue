@@ -55,8 +55,10 @@
         <el-table-column prop="cash_out_time" label="提现次数" align="center" />
         <el-table-column prop="no_cash_out_price" label="未提现金额" align="center" />
         <el-table-column fixed="right" label="操作" width="180" align="center">
-          <el-button type="primary" size="small" text>推广人</el-button>
-          <el-button type="primary" size="small" text>推广订单</el-button>
+          <template #default="{ row }">
+            <el-button type="primary" size="small" text @click="openDrawer(row.id, 'user')">推广人</el-button>
+            <el-button type="primary" size="small" text @click="openDrawer(row.id, 'order')">推广订单</el-button>
+          </template>
         </el-table-column>
       </el-table>
       <div class="flex justify-center items-center">
@@ -64,10 +66,13 @@
           :page-size="limit" @current-change="getData" />
       </div>
     </el-card>
+    <PromotionDrawer ref="promotionUserDrawerRef"></PromotionDrawer>
+    <PromotionDrawer ref="promotionOrderDrawerRef" type="order"></PromotionDrawer>
   </div>
 </template>
 
 <script setup>
+import PromotionDrawer from './components/PromotionDrawer.vue'
 import Panel from './components/Panel.vue'
 import Search from '@/components/Search.vue'
 import SearchItem from '@/components/SearchItem.vue'
@@ -97,4 +102,10 @@ const {
     tableData.value = res.data.list
   }
 })
+// 打开推广抽屉
+const promotionUserDrawerRef = ref(null)
+const promotionOrderDrawerRef = ref(null)
+const openDrawer = (id, type) => {
+  (type === 'user' ? promotionUserDrawerRef : promotionOrderDrawerRef).value.open(id)
+}
 </script>
