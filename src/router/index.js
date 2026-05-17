@@ -17,7 +17,8 @@ import Access from '@/views/access/index.vue'
 import Role from '@/views/role/index.vue'
 import Sku from '@/views/sku/index.vue'
 import Level from '@/views/level/index.vue'
-import Buy from '../views/setting/buy.vue'
+import Buy from '@/views/setting/buy.vue'
+import Ship from '@/views/setting/ship.vue'
 // 默认路由, 所有人都能访问
 const routes = [
   {
@@ -166,6 +167,14 @@ const asyncRoutes = [
     component: Buy,
     meta: {
       title: '交易设置'
+    }
+  },
+  {
+    path: 'setting/ship',
+    name: 'setting/ship',
+    component: Ship,
+    meta: {
+      title: '物流设置'
     }
   },
 ]

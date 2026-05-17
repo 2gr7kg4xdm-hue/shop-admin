@@ -25,35 +25,41 @@
 
         </el-tab-pane>
         <el-tab-pane label="购物设置" name="second">
-          <el-form-item label="未支付订单">
-            <el-input v-model="form.close_order_minute" placeholder="未支付订单" type="number" style="width: 60%;">
-              <template #append>
-                分钟后自动关闭
-              </template>
-            </el-input>
-            <small class="text-gray-500">
-              订单下单未付款，n分钟后自动关闭，设置0不自动关闭
-            </small>
-          </el-form-item>
+            <el-form-item label="未支付订单">
+              <div style="width: 100%;">
+                <el-input v-model="form.close_order_minute" placeholder="未支付订单" type="number" style="width: 60%;">
+                  <template #append>
+                    分钟后自动关闭
+                  </template>
+                </el-input>
+                <small class="text-gray-500" style="display: block;">
+                  订单下单未付款，n分钟后自动关闭，设置0不自动关闭
+                </small>
+              </div>
+            </el-form-item>
           <el-form-item label="已发货订单">
-            <el-input v-model="form.auto_received_day" placeholder="已发货订单" type="number" style="width: 60%;">
-              <template #append>
-                天后自动确认收货
-              </template>
-            </el-input>
-            <small class="text-gray-500">
-              如果在期间未确认收货，系统自动完成收货，设置0不自动收货
-            </small>
+            <div style="width: 100%;">
+              <el-input v-model="form.auto_received_day" placeholder="已发货订单" type="number" style="width: 60%;">
+                <template #append>
+                  天后自动确认收货
+                </template>
+              </el-input>
+              <small class="text-gray-500" style="display: block;">
+                如果在期间未确认收货，系统自动完成收货，设置0不自动收货
+              </small>
+            </div>
           </el-form-item>
           <el-form-item label="已完成订单">
-            <el-input v-model="form.after_sale_day" placeholder="已完成订单" type="number" style="width: 60%;">
-              <template #append>
-                天内允许申请售后
-              </template>
-            </el-input>
-            <small class="text-gray-500">
-              订单完成后 ，用户在n天内可以发起售后申请，设置0不允许申请售后
-            </small>
+            <div style="width: 100%;">
+              <el-input v-model="form.after_sale_day" placeholder="已完成订单" type="number" style="width: 60%;">
+                <template #append>
+                  天内允许申请售后
+                </template>
+              </el-input>
+              <small class="text-gray-500" style="display: block;">
+                订单完成后 ，用户在n天内可以发起售后申请，设置0不允许申请售后
+              </small>
+            </div>
           </el-form-item>
           <el-button type="primary" size="small" class="ml-40" @click="submit" :loading="loading">保存</el-button>
         </el-tab-pane>
@@ -100,10 +106,11 @@
             :action="updateAction"
             :limit="1"
             :headers="{
-              token: token
+              token: userStore.token
             }"
-
+            accpet=".pem"
             :on-success="updateClientSuccess"
+            :on-error="uploadError"
             >
               <el-button type="primary">点击上传</el-button>
               <template #tip>
@@ -116,8 +123,8 @@
           </el-form-item>
           <el-form-item label="cert_key">
             <el-upload :action="updateAction" :limit="1" :headers="{
-              token: token
-            }" :on-success="updateKeySuccess">
+              token: userStore.token
+            }" accpet=".pem" :on-success="updateKeySuccess" :on-error="uploadError">
               <el-button type="primary">点击上传</el-button>
               <template #tip>
                 <p class="text-rose-500">{{ form.wxpay.cert_key ? form.wxpay.cert_key : '还未配置' }}</p>
@@ -136,11 +143,11 @@
 import { useUserStore } from '@/store/user'
 import FormDrawer from '@/components/FormDrawer.vue'
 import { getSysconfing, setSysconfing, updateAction } from '@/api/sysconfig'
+import { toast } from '@/utils/message.js'
 import { onMounted, reactive, ref } from 'vue'
 import AlipayImg from '@/assets/alipay.png'
 import WepayImg from '@/assets/wepay.png'
 const userStore = useUserStore()
-const token = userStore.token
 const tableData = [
   {
     name: '支付宝支付',
@@ -217,5 +224,9 @@ const updateClientSuccess = (response, uploadFile, uploadFiles) => {
 }
 const updateKeySuccess = (response, uploadFile, uploadFiles) => {
   form.wxpay.cert_key = response.data
+}
+const uploadError = (error) => {
+  const msg = JSON.parse(error.message).msg || '上传失败'
+  toast(msg, 'error')
 }
 </script>
