@@ -9,3 +9,5 @@ export function getSysconfing() {
 export function setSysconfing(data) {
   return request.post('admin/sysconfig', data)
 }
+// 上传文件
+export const updateAction = '/api/admin/sysconfig/upload'

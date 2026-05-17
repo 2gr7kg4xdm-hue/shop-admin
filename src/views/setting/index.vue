@@ -1,5 +1,6 @@
 <template>
-  <div v-loading="loading" class="bg-white p-4">
+  <div v-loading="loading" class="bg-white p-4
+   rounded">
     <el-form :model="form" label-width="160px">
       <el-tabs v-model="activeName">
         <el-tab-pane label="注册与访问" name="first">
