@@ -19,6 +19,7 @@ import Sku from '@/views/sku/index.vue'
 import Level from '@/views/level/index.vue'
 import Buy from '@/views/setting/buy.vue'
 import Ship from '@/views/setting/ship.vue'
+import DistributionIndex from '@/views/distribution/index.vue'
 // 默认路由, 所有人都能访问
 const routes = [
   {
@@ -175,6 +176,14 @@ const asyncRoutes = [
     component: Ship,
     meta: {
       title: '物流设置'
+    }
+  },
+  {
+    path: 'distribution/index',
+    name: 'distribution/index',
+    component: DistributionIndex,
+    meta: {
+      title: '分销员管理'
     }
   },
 ]
