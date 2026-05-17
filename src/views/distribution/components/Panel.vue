@@ -46,7 +46,6 @@ const getData = async () => {
   loading.value = true
   try {
     const res = await getAgentStatistics()
-    console.log(res)
     list.value = res.data.panels
   } finally {
     loading.value = false
