@@ -16,3 +16,11 @@ export const getAgentOrderList = (page, query = {}) => {
   const r = queryToUrl(query)
   return request.get(`admin/user_bill/${page}${r}`,)
 }
+// 获取分销配置接口
+export const getDistributionSetting = () => {
+  return request.get(`admin/distribution_setting/get`)
+}
+// 修改分销配置接口
+export const setDistributionSetting = (data) => {
+  return request.post(`admin/distribution_setting/set`, data)
+}

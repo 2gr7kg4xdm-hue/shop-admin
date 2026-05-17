@@ -81,7 +81,7 @@
           </el-form-item>
           <el-form-item label="秘钥">
             <el-input v-model="form.api_secret" placeholder="秘钥" style="width: 50%;"></el-input>
-            <small               class="text-gray-500 flex mt-1">秘钥设置关系系统中api调用传输签名串的编码规则，以及会员token解析，请慎重设置，注意设置之后对应会员要求重新登录获取token</small>
+            <small class="text-gray-500 flex mt-1">秘钥设置关系系统中api调用传输签名串的编码规则，以及会员token解析，请慎重设置，注意设置之后对应会员要求重新登录获取token</small>
           </el-form-item>
           
         </el-tab-pane>
