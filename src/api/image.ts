@@ -2,13 +2,13 @@
 import request from "@/utils/request"
 
 // 获取图库模块分类下的图片列表数据接口
-export function getImageList(id, page = 1) {
+export function getImageList(id: number, page = 1) {
   return request({
     url: `admin/image_class/${id}/image/${page}`
   })
 }
 // 获取修改图片名称数据接口
-export function updateImage(id, name) {
+export function updateImage(id: number, name: string) {
   return request({
     url: `admin/image/${id}`,
     method: 'POST',
@@ -18,7 +18,7 @@ export function updateImage(id, name) {
   })
 }
 // 获取删除图片数据接口
-export function delteImageList(ids) {
+export function delteImageList(ids: number[]) {
   return request({
     url: `admin/image/delete_all`,
     method: 'POST',

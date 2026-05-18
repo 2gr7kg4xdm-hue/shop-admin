@@ -7,12 +7,12 @@ export function getAgentStatistics() {
   return request.get('admin/agent/statistics')
 }
 // 分销推广员列表接口
-export const getAgentList = (page, query = {}) => {
+export const getAgentList = (page: number, query = {}) => {
   const r = queryToUrl(query)
   return request.get(`admin/agent/${page}${r}`,)
 }
 // 推广订单列表接口
-export const getAgentOrderList = (page, query = {}) => {
+export const getAgentOrderList = (page: number, query = {}) => {
   const r = queryToUrl(query)
   return request.get(`admin/user_bill/${page}${r}`,)
 }
@@ -21,6 +21,6 @@ export const getDistributionSetting = () => {
   return request.get(`admin/distribution_setting/get`)
 }
 // 修改分销配置接口
-export const setDistributionSetting = (data) => {
+export const setDistributionSetting = (data: any) => {
   return request.post(`admin/distribution_setting/set`, data)
 }

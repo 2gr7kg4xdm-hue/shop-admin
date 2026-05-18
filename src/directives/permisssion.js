@@ -4,7 +4,7 @@ function hasPermission(value, el) {
   if(!Array.isArray(value)) {
     throw new Error(`请进行配置,例如v-permission = ['']`)
   }
-  const hasAuth = value.findIndex(item => userStore.userInfo?.data?.ruleNames?.includes(item)) !== -1
+  const hasAuth = value.findIndex(item => userStore.userInfo?.ruleNames?.includes(item)) !== -1
   if(!hasAuth) {
     el.remove()
   }

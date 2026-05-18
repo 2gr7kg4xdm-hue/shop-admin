@@ -38,7 +38,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { getSkusList } from '@/api/skus.js'
+import { getSkusList } from '@/api/skus'
 import { useInitTable } from '@/composables/useCommon'
 const {
   loading,

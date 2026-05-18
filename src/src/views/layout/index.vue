@@ -66,7 +66,7 @@ import IndexCard from '@/components/IndexCard.vue'
 import IndexNav from '@/components/IndexNav.vue'
 import IndexChart from '@/components/IndexChart.vue'
 import CountToValue from '@/components/CountToValue.vue'
-import { getStatistics1, getStatistics2 } from '@/api/index.js'
+import { getStatistics1, getStatistics2 } from '@/api/index'
 import { onMounted, ref } from 'vue'
 const panels = ref([])
 onMounted(async () => {

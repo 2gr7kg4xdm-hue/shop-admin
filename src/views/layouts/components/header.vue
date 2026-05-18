@@ -26,8 +26,8 @@
       </el-tooltip>
       <el-dropdown class="dropdown" @command="handleCommand">
         <span class="flex items-center justify-center">
-          <el-avatar class="mr-2" :size="25" :src="userStore.userInfo.data?.avatar" />
-          {{ userStore.userInfo.data?.username }}
+          <el-avatar class="mr-2" :size="25" :src="userStore.userInfo.avatar" />
+          {{ userStore.userInfo.username }}
           <el-icon class="el-icon--right">
             <arrow-down />
           </el-icon>

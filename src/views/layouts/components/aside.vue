@@ -37,7 +37,7 @@ const appStore = useAppStore()
 const userStore = useUserStore()
 const route = useRoute()
 // 侧边菜单数据（来自后端）
-const asideMenus = computed(() => userStore.userInfo.data?.menus || [])
+const asideMenus = computed(() => userStore.userInfo.menus || [])
 const capitalize = (str) => str?.charAt(0).toUpperCase() + str?.slice(1) || ''
 // 是否折叠
 const isCollapse = computed(() => !(appStore.asideWidth === '250px')) 

@@ -1,10 +1,15 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
-export const useTabListStore = defineStore('tabList', () => {
-  const tabList = ref([])
+interface TabItem {
+  title: string,
+  path: string
 
-  const setTabList = (list) => {
+}
+export const useTabListStore = defineStore('tabList', () => {
+  const tabList = ref<TabItem[]>([])
+
+  const setTabList = (list: TabItem[]) => {
     tabList.value = list
   }
 

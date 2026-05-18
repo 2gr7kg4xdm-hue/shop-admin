@@ -2,7 +2,7 @@
 import request from "@/utils/request"
 import { queryToUrl } from "@/utils/queryToUrl"
 // 登录接口
-export const getLoginAPI = (data) => {
+export const getLoginAPI = (data: any) => {
   return request({
     url: 'admin/login',
     method: 'POST',
@@ -26,7 +26,7 @@ export const getLogoutAPI = () => {
 }
 
 // 修改密码接口
-export const updatePasswordAPI = (data) => {
+export const updatePasswordAPI = (data: any) => {
   return request({
     url: 'admin/updatepassword',
     method: 'POST',
@@ -34,7 +34,7 @@ export const updatePasswordAPI = (data) => {
   })
 }
 // 获取管理员接口
-export const getManagerList = (page, query = {}) => {
+export const getManagerList = (page: number, query: Record<string, any> = {}) => {
   const r = queryToUrl(query)
   return request({
     url: `admin/manager/${page}${r}`,
@@ -42,20 +42,20 @@ export const getManagerList = (page, query = {}) => {
 }
 
 // 修改管理员状态接口
-export function updateManagerStatus(id, status) {
+export function updateManagerStatus(id: number, status: number) {
   return request.post(`admin/manager/${id}/update_status`, {
     status
   })
 }
 // 增加管理员状态接口
-export function createManager(data) {
+export function createManager(data: any) {
   return request.post(`admin/manager`, data)
 }
 // 修改管理员接口
-export function updateManager(id, data) {
+export function updateManager(id: number, data: any) {
   return request.post(`admin/manager/${id}`, data)
 }
 // 删除管理员接口
-export function deleteManager(id) {
+export function deleteManager(id: number) {
   return request.post(`admin/manager/${id}/delete`)
 }

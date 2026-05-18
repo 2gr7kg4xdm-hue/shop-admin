@@ -35,7 +35,7 @@
 <script setup>
 import { toast } from '@/utils/message.js'
 import { ref } from 'vue'
-import { getImageList, updateImage, delteImageList } from '@/api/image.js'
+import { getImageList, updateImage, delteImageList } from '@/api/image'
 import { showPrompt } from '@/utils/message'
 import UploadFile from '@/components/UploadFile.vue'
 // 分页

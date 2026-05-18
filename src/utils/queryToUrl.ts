@@ -1,5 +1,5 @@
 // 把query参数转为url编码
-export const queryToUrl = (query = {}) => {
+export const queryToUrl = (query: Record<string, any> = {}) => {
   let q = []
   for (const key in query) {
     if (query[key]) {

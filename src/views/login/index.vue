@@ -43,7 +43,7 @@
 <script setup>
 import { ref } from 'vue'
 import { toast } from '@/utils/message.js'
-import { getLoginAPI, getManagerInfoAPI } from '@/api/manager.js'
+import { getLoginAPI, getManagerInfoAPI } from '@/api/manager'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import useStore from 'element-plus/es/components/table/src/store/index.mjs'
@@ -83,7 +83,7 @@ const onSubmit = () => {
         // 获取管理员信息
         userStore.setToken(res.data.token)
         const res2 = await getManagerInfoAPI()
-        userStore.setUserInfo(res2)
+        userStore.setUserInfo(res2.data)
         // 跳转首页
         router.replace('/')
       } catch (error) {

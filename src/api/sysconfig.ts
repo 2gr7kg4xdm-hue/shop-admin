@@ -6,7 +6,7 @@ export function getSysconfing() {
   return request.get('admin/sysconfig')
 }
 // 修改系统设置接口
-export function setSysconfing(data) {
+export function setSysconfing(data: any) {
   return request.post('admin/sysconfig', data)
 }
 // 上传文件

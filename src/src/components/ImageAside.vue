@@ -29,7 +29,7 @@ import FormDrawer from '@/components/FormDrawer.vue'
 import { computed, onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import AsideList from './AsideList.vue'
-import { getImageAsideClassList, createImageClass, updateImageClass, deleteImageClass } from '@/api/image_class.js'
+import { getImageAsideClassList, createImageClass, updateImageClass, deleteImageClass } from '@/api/image_class'
 import { toast } from '@/utils/message.js'
 // 加载动画
 const loading = ref(false)

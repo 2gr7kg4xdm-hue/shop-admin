@@ -43,7 +43,7 @@
 <script setup>
 import { ref } from 'vue'
 import { toast } from '@/utils/message.js'
-import { getLoginAPI, getManagerInfoAPI } from '@/api/manager.js'
+import { getLoginAPI, getManagerInfoAPI } from '@/api/manager'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import useStore from 'element-plus/es/components/table/src/store/index.mjs'

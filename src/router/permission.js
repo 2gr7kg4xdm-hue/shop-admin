@@ -23,7 +23,7 @@ router.beforeEach((to, from, next) => {
   let hasNewRouter = false
   // 登录了之后,动态添加路由
   if(token) {
-    hasNewRouter = addRouters(userStore.userInfo.data.menus)
+    hasNewRouter = addRouters(userStore.userInfo.menus)
   }
   const title = to.meta.title ? to.meta.title : ''
   document.title = title + '--帝沙编程后台系统'

@@ -17,7 +17,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import * as echarts from 'echarts'
-import { getStatistics3 } from '@/api/index.js'
+import { getStatistics3 } from '@/api/index'
 import { useResizeObserver } from '@vueuse/core'
 const activeValue = ref('week')
 const typeDataList = [
