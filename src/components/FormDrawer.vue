@@ -2,11 +2,11 @@
   <el-drawer v-model="showDrawer" :title="title" :close-on-click-modal="false" :size="size" :destroy-on-close="destroyOnClose">
     <div class="form-drawer">
       <div class="body">
-        <slot></slot>
+        <slot />
       </div>
       <div class="btn">
-          <el-button type="primary" @click="submit" :loading="loading">{{ confirmText }}</el-button>
-          <el-button @click="close" type="default">取消</el-button>
+          <el-button type="primary" :loading="loading" @click="submit">{{ confirmText }}</el-button>
+          <el-button type="default" @click="close">取消</el-button>
       </div>
     </div>
   </el-drawer>

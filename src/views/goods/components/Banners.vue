@@ -1,11 +1,11 @@
 <template>
-  <el-drawer title="设置轮播图" v-model="drawerVisible" size="50%" destroy-on-close>
+  <el-drawer v-model="drawerVisible" title="设置轮播图" size="50%" destroy-on-close>
     <el-form :model="form" label-width="80px">
       <el-form-item label="轮播图">
-        <ChooseImage :limit="9" v-model="form.banners"></ChooseImage>
+        <ChooseImage v-model="form.banners" :limit="9" />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" @click="submit" :loading="loading">提交</el-button>
+        <el-button type="primary" :loading="loading" @click="submit">提交</el-button>
       </el-form-item>
     </el-form>
     

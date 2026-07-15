@@ -17,11 +17,11 @@ request.interceptors.request.use(function (config) {
   if(token) {
     config.headers['token'] = token
   }
-  return config;
+  return config
 }, function (error) {
   // 对请求错误做些什么
-  return Promise.reject(error);
-});
+  return Promise.reject(error)
+})
 
 // 添加响应拦截器
 request.interceptors.response.use(function (response) {
@@ -39,7 +39,7 @@ request.interceptors.response.use(function (response) {
   } else {
     toast(error?.response?.data?.msg || "请求失败", "error")
   }
-  return Promise.reject(error);
-});
+  return Promise.reject(error)
+})
 // 导出
 export default request

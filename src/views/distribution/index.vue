@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Panel></Panel>
+    <Panel />
     <el-card shadow="never" class="border-0">
       <!-- 搜索 -->
       <Search :model="searchForm" @search="getData" @reset="resetSearchForm">
@@ -14,26 +14,29 @@
         </SearchItem>
         <template #show>
           <SearchItem label="开始时间">
-            <el-date-picker v-model="searchForm.starttime" type="date" placeholder="开始日期" style="width: 90%;"
-              value-format="YYYY-MM-DD" />
+            <el-date-picker
+v-model="searchForm.starttime" type="date" placeholder="开始日期" style="width: 90%;"
+              value-format="YYYY-MM-DD"
+/>
           </SearchItem>
           <SearchItem label="结束时间">
-            <el-date-picker v-model="searchForm.endtime" type="date" placeholder="结束日期" style="width: 90%;"
-              value-format="YYYY-MM-DD" />
+            <el-date-picker
+v-model="searchForm.endtime" type="date" placeholder="结束日期" style="width: 90%;"
+              value-format="YYYY-MM-DD"
+/>
           </SearchItem>
           <SearchItem label="关键词">
-            <el-input v-model="searchForm.keyword" placeholder="请输入关键词" clearable></el-input>
+            <el-input v-model="searchForm.keyword" placeholder="请输入关键词" clearable />
           </SearchItem>
         </template>
       </Search>
 
       <!-- 表格 -->
-      <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+      <el-table v-loading="loading" :data="tableData" stripe style="width: 100%" class="mb-5">
         <el-table-column prop="id" label="ID" />
           <el-table-column label="头像" width="65">
             <template #default="{ row }">
-              <el-avatar :size="40" :src="row.avatar">
-              </el-avatar>
+              <el-avatar :size="40" :src="row.avatar" />
           </template>
           </el-table-column>
           
@@ -62,12 +65,14 @@
         </el-table-column>
       </el-table>
       <div class="flex justify-center items-center">
-        <el-pagination background layout="prev, pager, next" :current-page="currentPage" :total="total"
-          :page-size="limit" @current-change="getData" />
+        <el-pagination
+background layout="prev, pager, next" :current-page="currentPage" :total="total"
+          :page-size="limit" @current-change="getData"
+/>
       </div>
     </el-card>
-    <PromotionDrawer ref="promotionUserDrawerRef"></PromotionDrawer>
-    <PromotionDrawer ref="promotionOrderDrawerRef" type="order"></PromotionDrawer>
+    <PromotionDrawer ref="promotionUserDrawerRef" />
+    <PromotionDrawer ref="promotionOrderDrawerRef" type="order" />
   </div>
 </template>
 
@@ -76,8 +81,7 @@ import PromotionDrawer from './components/PromotionDrawer.vue'
 import Panel from './components/Panel.vue'
 import Search from '@/components/Search.vue'
 import SearchItem from '@/components/SearchItem.vue'
-import { computed, onMounted, ref } from 'vue'
-import { toast } from '@/utils/message.js'
+import { ref } from 'vue'
 import { getAgentList } from '@/api/distribution'
 import { useInitTable } from '@/composables/useCommon'
 const {

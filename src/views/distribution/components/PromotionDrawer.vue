@@ -1,5 +1,5 @@
 <template>
-  <el-drawer :title="drawerTitle" v-model="drawerVisible" size="70%">
+  <el-drawer v-model="drawerVisible" :title="drawerTitle" size="70%">
     <el-form :model="searchForm" size="small">
       <el-form-item label="时间选择">
         <el-radio-group v-model="searchForm.type">
@@ -10,15 +10,19 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item label="开始时间">
-        <el-date-picker v-model="searchForm.starttime" type="date" placeholder="开始日期" style="width: 90%;"
-          value-format="YYYY-MM-DD" />
+        <el-date-picker
+v-model="searchForm.starttime" type="date" placeholder="开始日期" style="width: 90%;"
+          value-format="YYYY-MM-DD"
+/>
       </el-form-item>
       <el-form-item label="结束时间">
-        <el-date-picker v-model="searchForm.endtime" type="date" placeholder="结束日期" style="width: 90%;"
-          value-format="YYYY-MM-DD" />
+        <el-date-picker
+v-model="searchForm.endtime" type="date" placeholder="结束日期" style="width: 90%;"
+          value-format="YYYY-MM-DD"
+/>
       </el-form-item>
       <el-form-item label="关键词">
-        <el-input v-model="searchForm.keyword" placeholder="请输入关键词" clearable style="width: 40%;"></el-input>
+        <el-input v-model="searchForm.keyword" placeholder="请输入关键词" clearable style="width: 40%;" />
       </el-form-item>
       <el-form-item label="用户类型">
         <el-radio-group v-model="searchForm.level">
@@ -34,13 +38,12 @@
     </el-form>
 
     <!-- 表格 -->
-    <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+    <el-table v-loading="loading" :data="tableData" stripe style="width: 100%" class="mb-5">
       <template v-if="props.type === 'user'">
         <el-table-column prop="id" label="ID" />
         <el-table-column label="头像" width="65">
           <template #default="{ row }">
-            <el-avatar :size="40" :src="row.avatar">
-            </el-avatar>
+            <el-avatar :size="40" :src="row.avatar" />
           </template>
         </el-table-column>
         <el-table-column label="用户信息" prop="username" align="center" />
@@ -52,7 +55,7 @@
         <el-table-column prop="order.no" label="订单号" />
         <el-table-column label="昵称|电话|姓名" align="center">
           <template #default="{ row }">
-            <div v-if="!row.order.user"></div>
+            <div v-if="!row.order.user" />
             <div v-else>
               {{ row.order.user.username }}|{{ row.order.user.nickname }}|{{ row.order.user.phone }}
             </div>
@@ -64,21 +67,19 @@
     </el-table>
 
     <div class="flex justify-center items-center">
-      <el-pagination background layout="prev, pager, next" :current-page="currentPage" :total="total" :page-size="limit"
-        @current-change="getData" />
+      <el-pagination
+background layout="prev, pager, next" :current-page="currentPage" :total="total" :page-size="limit"
+        @current-change="getData"
+/>
     </div>
   </el-drawer>
 
 </template>
 
 <script setup>
-import Search from '@/components/Search.vue'
-import SearchItem from '@/components/SearchItem.vue'
-import { computed, onMounted, ref } from 'vue'
-import { toast } from '@/utils/message.js'
+import { computed, ref } from 'vue'
 import { getAgentList, getAgentOrderList } from '@/api/distribution'
 import { useInitTable } from '@/composables/useCommon'
-import { type } from 'windicss/utils'
 const props = defineProps({
   type: {
     type: String,

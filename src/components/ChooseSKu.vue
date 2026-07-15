@@ -1,26 +1,28 @@
 <template>
   <el-dialog
-    title="规格选择"
     v-model="dialogVisible"
+    title="规格选择"
     width="80%"
     top="5vh"
     >
     <el-container style="height: 65vh;">
       <el-aside class="sku-aside" width="220px">
-        <div class="top" v-loading="loading">
-          <div class="sku-list" :class="{ 'active': activeId === item.id}" v-for="item in tableData" :key="item.id" @click="handleChangeActiveId(item.id)">
+        <div v-loading="loading" class="top">
+          <div v-for="item in tableData" :key="item.id" class="sku-list" :class="{ 'active': activeId === item.id}" @click="handleChangeActiveId(item.id)">
             {{ item.name }}
           </div>
         </div>
         <div class="bottom">
-          <el-pagination background layout="prev, next" :current-page="currentPage" :total="total" :page-size="limit"
-            @current-change="getData" />
+          <el-pagination
+background layout="prev, next" :current-page="currentPage" :total="total" :page-size="limit"
+            @current-change="getData"
+/>
         </div>
       </el-aside>
       <el-main>
         <el-checkbox-group v-model="form.list">
-          <el-checkbox class="mb-2 p-3 rounded border-1" v-for="item in list" :key="item" :value="item">
-            {{item}}
+          <el-checkbox v-for="item in list" :key="item" class="mb-2 p-3 rounded border-1" :value="item">
+            {{ item }}
           </el-checkbox>
         </el-checkbox-group>
         

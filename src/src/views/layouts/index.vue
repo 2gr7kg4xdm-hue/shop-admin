@@ -1,19 +1,19 @@
 <template>
   <el-container>
     <el-header>
-      <Header></Header>
+      <Header />
     </el-header>
     <el-container>
       <el-aside :style="{ width: appStore.asideWidth }">
-        <Aside></Aside>
+        <Aside />
       </el-aside>
       <el-main>
-        <TagNav></TagNav>
+        <TagNav />
         <!-- 主体内容，路由出口 -->
         <router-view v-slot="{ Component }">
           <transition name="fade">
            <keep-alive :max="10">
-              <component :is="Component"></component>
+              <component :is="Component" />
             </keep-alive>
           </transition>
         </router-view>

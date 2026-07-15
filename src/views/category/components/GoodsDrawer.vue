@@ -4,14 +4,16 @@
       <el-table-column prop="goods_id" label="ID" width="60" />
       <el-table-column label="商品封面" width="180">
         <template #default="{ row }">
-          <el-image :src="row.cover" fit="fill" :lazy="true" style="width: 64px; height: 64px;"></el-image>
+          <el-image :src="row.cover" fit="fill" :lazy="true" style="width: 64px; height: 64px;" />
         </template>
       </el-table-column>
       <el-table-column prop="name" label="商品名称" width="180" />
       <el-table-column label="操作">
         <template #default="{ row }">
-          <el-popconfirm title="你确定要删除该商品吗？" confirm-button-text="确认" cancel-button-text="取消"
-            @confirm="handleDelete(row)">
+          <el-popconfirm
+title="你确定要删除该商品吗？" confirm-button-text="确认" cancel-button-text="取消"
+            @confirm="handleDelete(row)"
+>
             <template #reference>
               <el-button :loading="row.loading" type="primary" size="small" text>删除</el-button>
             </template>
@@ -22,7 +24,7 @@
     
   </FormDrawer>
   <!-- 关联商品弹框 -->
-  <ChooseGoods ref="chooseGoodsDrawer"></ChooseGoods>
+  <ChooseGoods ref="chooseGoodsDrawer" />
 </template>
 
 <script setup>

@@ -4,27 +4,25 @@
     <!-- 搜索 -->
     <Search :model="searchForm" @search="getData" @reset="resetSearchForm">
       <SearchItem label="关键词">
-        <el-input v-model="searchForm.keyword" placeholder="手机号/邮箱/会员昵称" clearable></el-input>
+        <el-input v-model="searchForm.keyword" placeholder="手机号/邮箱/会员昵称" clearable />
       </SearchItem>
         <template #show>
           <SearchItem label="会员等级">
           <el-select v-model="searchForm.user_level_id" placeholder="请选择会员等级" clearable>
-            <el-option v-for="item in userLevelList" :key="item.id" :label="item.name" :value="item.id">
-            </el-option>
+            <el-option v-for="item in userLevelList" :key="item.id" :label="item.name" :value="item.id" />
           </el-select>
         </SearchItem>
         </template>
     </Search>
 
     <!-- 新增和刷新 -->
-    <ListHeader @create="handleCreate" @refresh="getData"></ListHeader>
+    <ListHeader @create="handleCreate" @refresh="getData" />
     <!-- 表格 -->
-    <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+    <el-table v-loading="loading" :data="tableData" stripe style="width: 100%" class="mb-5">
       <el-table-column prop="title" label="会员" width="280">
         <template #default="{ row }">
           <div class="flex items-center">
-            <el-avatar :size="40" :src="row.avatar">
-            </el-avatar>
+            <el-avatar :size="40" :src="row.avatar" />
             <div class="ml-3">
               <h6>{{ row.username }}</h6>
               <small>ID:{{ row.id }}</small>
@@ -34,7 +32,7 @@
       </el-table-column>
       <el-table-column label="会员等级" align="center">
         <template #default="{ row }" align="center">
-          <span>{{ row.user_level?.name || '-'}}</span>
+          <span>{{ row.user_level?.name || '-' }}</span>
         </template>
       </el-table-column>
       <el-table-column label="登录注册" align="center" width="400">
@@ -45,9 +43,10 @@
       </el-table-column>
       <el-table-column label="状态" width="100">
         <template #default="{ row }">
-          <el-switch :modelValue="row.status" :active-value="1" :inactive-value="0" :loading="row.statusLoading"
-            :disabled="row.super === 1" @change="handleManagerStatus($event, row)">
-          </el-switch>
+          <el-switch
+:modelValue="row.status" :active-value="1" :inactive-value="0" :loading="row.statusLoading"
+            :disabled="row.super === 1" @change="handleManagerStatus($event, row)"
+/>
         </template>
       </el-table-column>
       <el-table-column label="操作" width="180" align="center">
@@ -57,8 +56,10 @@
           </div>
           <div v-else>
             <el-button type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
-            <el-popconfirm title="你确定要删除该管理员吗？" confirm-button-text="确认" cancel-button-text="取消"
-              @confirm="handleDelete(scope.row.id)">
+            <el-popconfirm
+title="你确定要删除该管理员吗？" confirm-button-text="确认" cancel-button-text="取消"
+              @confirm="handleDelete(scope.row.id)"
+>
               <template #reference>
                 <el-button type="primary" size="small" text>删除</el-button>
               </template>
@@ -68,40 +69,40 @@
       </el-table-column>
     </el-table>
     <div class="flex justify-center items-center">
-      <el-pagination background layout="prev, pager, next" :current-page="currentPage" :total="total" :page-size="limit"
-        @current-change="getData" />
+      <el-pagination
+background layout="prev, pager, next" :current-page="currentPage" :total="total" :page-size="limit"
+        @current-change="getData"
+/>
     </div>
 
     <!-- 新增表单抽屉 -->
     <FormDrawer ref="formDrawerRef" :title="drawerTitle" @submit="handleSubmit">
-      <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="80px" :inline="false">
         <el-form-item label="用户名" prop="username">
-          <el-input v-model="form.username" placeholder="请输入用户名"></el-input>
+          <el-input v-model="form.username" placeholder="请输入用户名" />
         </el-form-item>
         <el-form-item label="密码" prop="password">
-          <el-input v-model="form.password" placeholder="请输入密码"></el-input>
+          <el-input v-model="form.password" placeholder="请输入密码" />
         </el-form-item>
         <el-form-item label="昵称" prop="nickname">
-          <el-input v-model="form.nickname" placeholder="请输入昵称"></el-input>
+          <el-input v-model="form.nickname" placeholder="请输入昵称" />
         </el-form-item>
         <el-form-item label="头像" prop="avatar">
-          <ChooseImage v-model="form.avatar"></ChooseImage>
+          <ChooseImage v-model="form.avatar" />
         </el-form-item>
         <el-form-item label="会员等级" prop="user_level_id">
           <el-select v-model="form.user_level_id" placeholder="请选择会员等级" clearable filterable>
-            <el-option v-for="item in userLevelList" :key="item.id" :label="item.name" :value="item.id">
-            </el-option>
+            <el-option v-for="item in userLevelList" :key="item.id" :label="item.name" :value="item.id" />
           </el-select>
         </el-form-item>
         <el-form-item label="手机号" prop="phone">
-          <el-input v-model="form.phone" placeholder="请输入手机号"></el-input>
+          <el-input v-model="form.phone" placeholder="请输入手机号" />
         </el-form-item>
         <el-form-item label="邮箱" prop="emil">
-          <el-input v-model="form.emil" placeholder="请输入邮箱"></el-input>
+          <el-input v-model="form.emil" placeholder="请输入邮箱" />
         </el-form-item>
         <el-form-item label="状态" prop="status">
-          <el-switch v-model="form.status" :active-value="1" :inactive-value="0">
-          </el-switch>
+          <el-switch v-model="form.status" :active-value="1" :inactive-value="0" />
 
         </el-form-item>
       </el-form>
@@ -116,8 +117,7 @@ import SearchItem from '@/components/SearchItem.vue'
 import ListHeader from '@/components/ListHeader.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
 import ChooseImage from '@/components/ChooseImage.vue'
-import { computed, onMounted, ref } from 'vue'
-import { toast } from '@/utils/message.js'
+import { ref } from 'vue'
 import { getUserList, updateUserStatus, createUser, updateUser, deleteUser } from '@/api/user'
 import { useInitTable, useInitForm } from '@/composables/useCommon'
 // 用户lever数据

@@ -1,7 +1,7 @@
 import { onMounted, computed, reactive, ref } from "vue"
-import { toast } from '@/utils/message.js'
+import { toast } from '@/utils/message'
 // 搜索、重置、修改
-export function useInitTable(opt = {}) {
+export function useInitTable(opt: any = {}) {
   let searchForm = null
   let resetSearchForm = null
   if(opt.searchForm) {
@@ -22,7 +22,7 @@ export function useInitTable(opt = {}) {
   const total = ref(0)
   const limit = ref(10)
   // 获取数据
-  const getData = async (page = null) => {
+  const getData = async (page: number = 1) => {
     // 切换页数
     if (typeof page === 'number') {
       currentPage.value = page
@@ -46,7 +46,7 @@ export function useInitTable(opt = {}) {
   }
   onMounted(() => getData())
   // 删除
-  const handleDelete = async (id) => {
+  const handleDelete = async (id: number) => {
     try {
       await opt.delete(id)
       toast('删除成功')
@@ -57,7 +57,7 @@ export function useInitTable(opt = {}) {
   }
 
   // 修改状态
-  const handleManagerStatus = async (status, row) => {
+  const handleManagerStatus = async (status: number, row: any) => {
     row.statusLoading = true
     try {
       await opt.updateStatus(row.id, status)
@@ -73,8 +73,8 @@ export function useInitTable(opt = {}) {
   }
 
   // 选中的规格id
-  const multiSectionIds = ref([])
-  const handleSectionChange = (e) => {
+  const multiSectionIds = ref<any[]>([])
+  const handleSectionChange = (e: any) => {
     multiSectionIds.value = e.map(item => item.id)
   }
   const tableRef = ref(null)
@@ -89,7 +89,7 @@ export function useInitTable(opt = {}) {
     getData()
   }
   // 批量改变状态
-  const handleMultiUpdateStatus = async (status) => {
+  const handleMultiUpdateStatus = async (status: any) => {
     await opt.updateStatus(multiSectionIds.value, status)
     toast('修改状态成功')
     if (tableRef.value) {
@@ -118,7 +118,7 @@ export function useInitTable(opt = {}) {
 }
 
 // 新增和修改功能
-export function useInitForm(opt = {}) {
+export function useInitForm(opt: any = {}) {
   // 新增
   const formDrawerRef = ref(null)
   const formRef = ref(null)
@@ -143,7 +143,7 @@ export function useInitForm(opt = {}) {
     formRef.value.validate(async (valid) => {
       if (!valid) return
       // 声明将要传入的参数
-      let body = ref(null)
+      const body = ref<any>(null)
       if (opt.beforeSubmit && typeof opt.beforeSubmit === 'function') {
         // 转换为时间戳
         body.value = opt.beforeSubmit(form.value)
@@ -162,7 +162,7 @@ export function useInitForm(opt = {}) {
     })
   }
   // 修改
-  const handleEdit = (row) => {
+  const handleEdit = (row: any) => {
     formDrawerRef.value.open()
     editId.value = row.id
     resetForm()

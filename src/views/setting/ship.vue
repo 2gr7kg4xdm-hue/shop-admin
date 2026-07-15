@@ -3,13 +3,13 @@
     <el-form :model="form" label-width="100px">
       <el-form-item label="物流查询key">
         <div>
-          <el-input v-model="form.ship"></el-input>
+          <el-input v-model="form.ship" />
           <small class="text-gray-500">
             用于查询物流信息，接口申请（仅供参考）
           </small>
         </div>
       </el-form-item>
-        <el-button type="primary" size="small" class="ml-40" @click="submit" :loading="loading">保存</el-button>
+        <el-button type="primary" size="small" class="ml-40" :loading="loading" @click="submit">保存</el-button>
     </el-form>
     
   </div>

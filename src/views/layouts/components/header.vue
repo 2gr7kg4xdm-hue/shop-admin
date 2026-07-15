@@ -4,23 +4,23 @@
       <el-icon size="25" class="mr-2"><eleme-filled /></el-icon>
       帝莎编程
     </span>
-    <el-icon @click="appStore.setAsideWidth" class="icon-btn">
+    <el-icon class="icon-btn" @click="appStore.setAsideWidth">
       <Fold v-if="appStore.asideWidth === '250px'" />
       <Expand v-else />
     </el-icon>
     <el-tooltip effect="dark" content="刷新" placement="bottom">
-      <el-icon @click="handleFresh" class="icon-btn">
+      <el-icon class="icon-btn" @click="handleFresh">
         <Refresh />
       </el-icon>
     </el-tooltip>
     <div class="ml-auto flex items-center">
       <el-tooltip v-if="!isFullscreen" effect="dark" content="全屏" placement="bottom">
-        <el-icon @click="toggle" class="icon-btn">
+        <el-icon class="icon-btn" @click="toggle">
           <FullScreen />
         </el-icon>
       </el-tooltip>
       <el-tooltip v-else effect="dark" content="退出全屏" placement="bottom">
-        <el-icon @click="toggle" class="icon-btn">
+        <el-icon class="icon-btn" @click="toggle">
           <Aim />
         </el-icon>
       </el-tooltip>
@@ -42,18 +42,15 @@
     </div>
   </div>
   <form-drawer ref="formDrawerRef" title="修改密码" destroy-on-close @submit="onSubmit">
-    <el-form ref="formRef" :rules="rules" :model="form" @keyup.enter="onSubmit" label-width="80px" size="small">
+    <el-form ref="formRef" :rules="rules" :model="form" label-width="80px" size="small" @keyup.enter="onSubmit">
       <el-form-item prop="oldpassword" label="旧密码">
-        <el-input type="password" show-password v-model="form.oldpassword" placeholder="请输入旧密码">
-        </el-input>
+        <el-input v-model="form.oldpassword" type="password" show-password placeholder="请输入旧密码" />
       </el-form-item>
       <el-form-item label="新密码" prop="password">
-        <el-input v-model="form.password" placeholder="请输入新密码" type="password" show-password>
-        </el-input>
+        <el-input v-model="form.password" placeholder="请输入新密码" type="password" show-password />
       </el-form-item>
       <el-form-item label="确认密码" prop="repassword">
-        <el-input v-model="form.repassword" placeholder="请输入确认密码" type="password" show-password>
-        </el-input>
+        <el-input v-model="form.repassword" placeholder="请输入确认密码" type="password" show-password />
       </el-form-item>
     </el-form>
   </form-drawer>
@@ -80,11 +77,11 @@ const handleCommand = (c) => {
     case 'rePassword':
       // 显示修改密码抽屉
       openRepasswordDrawer()
-      break;
+      break
     case 'logout':
       // 退出登录
       logout()
-      break;
+      break
   }
 }
 // 刷新页面

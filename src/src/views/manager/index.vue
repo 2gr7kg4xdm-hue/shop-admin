@@ -5,7 +5,7 @@
       <el-row :gutter="20">
         <el-col :span="8" :offset="0">
           <el-form-item label="关键词">
-            <el-input v-model="searchForm.keyword" placeholder="管理员昵称" clearable></el-input>
+            <el-input v-model="searchForm.keyword" placeholder="管理员昵称" clearable />
           </el-form-item>
         </el-col>
         <el-col :span="8" :offset="8">
@@ -29,12 +29,11 @@
       </el-tooltip>
     </div>
     <!-- 表格 -->
-    <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+    <el-table v-loading="loading" :data="tableData" stripe style="width: 100%" class="mb-5">
       <el-table-column prop="title" label="管理员" width="280">
         <template #default="{ row }">
           <div class="flex items-center">
-            <el-avatar :size="40" :src="row.avatar">
-            </el-avatar>
+            <el-avatar :size="40" :src="row.avatar" />
             <div class="ml-3">
               <h6>{{ row.username }}</h6>
               <small>ID:{{ row.id }}</small>
@@ -49,15 +48,16 @@
       </el-table-column>
       <el-table-column label="状态" width="120">
         <template #default="{ row }">
-          <el-switch :modelValue="row.status" :active-value="1" :inactive-value="0">
-          </el-switch>
+          <el-switch :modelValue="row.status" :active-value="1" :inactive-value="0" />
         </template>
       </el-table-column>
       <el-table-column label="操作" width="180" align="center">
         <template #default="scope">
           <el-button type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
-          <el-popconfirm title="你确定要删除该管理员吗？" confirm-button-text="确认" cancel-button-text="取消"
-            @confirm="handleDelete(scope.row.id)">
+          <el-popconfirm
+title="你确定要删除该管理员吗？" confirm-button-text="确认" cancel-button-text="取消"
+            @confirm="handleDelete(scope.row.id)"
+>
             <template #reference>
               <el-button type="primary" size="small" text>删除</el-button>
             </template>
@@ -66,18 +66,20 @@
       </el-table-column>
     </el-table>
     <div class="flex justify-center items-center">
-      <el-pagination background layout="prev, pager, next" :current-page="currentPage" :total="total" :page-size="limit"
-        @current-change="getData" />
+      <el-pagination
+background layout="prev, pager, next" :current-page="currentPage" :total="total" :page-size="limit"
+        @current-change="getData"
+/>
     </div>
 
     <!-- 新增表单抽屉 -->
     <FormDrawer ref="formDrawerRef" :title="drawerTitle" @submit="handleSubmit">
-      <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="80px" :inline="false">
         <el-form-item label="公告标题" prop="title">
-          <el-input v-model="form.title" placeholder="请输入公告标题"></el-input>
+          <el-input v-model="form.title" placeholder="请输入公告标题" />
         </el-form-item>
         <el-form-item label="公告内容" prop="content">
-          <el-input v-model="form.content" type="textarea" placeholder="请输入公告内容" :rows="5"></el-input>
+          <el-input v-model="form.content" type="textarea" placeholder="请输入公告内容" :rows="5" />
         </el-form-item>
       </el-form>
     </FormDrawer>
@@ -89,7 +91,7 @@
 import FormDrawer from '@/components/FormDrawer.vue'
 import { computed, onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
-import { getNoticeList, createNotice, updateNotice, deleteNotice } from '@/api/notice'
+import { createNotice, updateNotice, deleteNotice } from '@/api/notice'
 import { getManagerList } from '@/api/manager'
 
 // 搜索

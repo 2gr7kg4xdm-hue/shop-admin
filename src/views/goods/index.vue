@@ -3,52 +3,61 @@
   <div>
     <!-- 标签名称 -->
     <el-tabs v-model="searchForm.tab" @tab-change="getData">
-      <el-tab-pane v-for="(item, index) in tabbars" :key="index" :label="item.name" :name="item.key"></el-tab-pane>
+      <el-tab-pane v-for="(item, index) in tabbars" :key="index" :label="item.name" :name="item.key" />
     </el-tabs>
     <el-card shadow="never" class="border-0">
       <!-- 搜索 -->
       <Search :model="searchForm" @search="getData" @reset="resetSearchForm">
         <SearchItem label="商品名称">
-          <el-input v-model="searchForm.title" placeholder="商品名称" clearable></el-input>
+          <el-input v-model="searchForm.title" placeholder="商品名称" clearable />
         </SearchItem>
         <template #show>
           <SearchItem label="商品分类">
             <el-select v-model="searchForm.category_id" placeholder="商品分类" clearable>
-              <el-option v-for="item in categoryList" :key="item.id" :label="item.name" :value="item.id">
-              </el-option>
+              <el-option v-for="item in categoryList" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </SearchItem>
         </template>
       </Search>
       <!-- 新增和刷新 -->
       <ListHeader data="create,refresh" @create="handleCreate" @refresh="getData">
-        <el-popconfirm title="你确定要批量删除选中商品吗？" confirm-button-text="确认" cancel-button-text="取消"
-          @confirm="handleMultiDelete">
+        <el-popconfirm
+title="你确定要批量删除选中商品吗？" confirm-button-text="确认" cancel-button-text="取消"
+          @confirm="handleMultiDelete"
+>
           <template #reference>
-            <el-button type="danger" size="small" v-if="searchForm.tab !== 'delete'">批量删除</el-button>
+            <el-button v-if="searchForm.tab !== 'delete'" type="danger" size="small">批量删除</el-button>
           </template>
         </el-popconfirm>
-        <el-button type="warning" size="small" v-if="searchForm.tab === 'delete'" @click="handleRestoreGoods">批量恢复</el-button>
-        <el-popconfirm title="你确定要彻底删除选中商品吗？" confirm-button-text="确认" cancel-button-text="取消"
-          @confirm="handleDestoryGoods">
+        <el-button v-if="searchForm.tab === 'delete'" type="warning" size="small" @click="handleRestoreGoods">批量恢复</el-button>
+        <el-popconfirm
+title="你确定要彻底删除选中商品吗？" confirm-button-text="确认" cancel-button-text="取消"
+          @confirm="handleDestoryGoods"
+>
           <template #reference>
-            <el-button type="danger" size="small" v-if="searchForm.tab === 'delete'">彻底删除</el-button>
+            <el-button v-if="searchForm.tab === 'delete'" type="danger" size="small">彻底删除</el-button>
           </template>
         </el-popconfirm>
-        <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'off'"
-          @click="handleMultiUpdateStatus(1)">上架</el-button>
-        <el-button size="small" v-if="searchForm.tab === 'all' || searchForm.tab === 'saling'"
-          @click="handleMultiUpdateStatus(0)">下架</el-button>
+        <el-button
+v-if="searchForm.tab === 'all' || searchForm.tab === 'off'" size="small"
+          @click="handleMultiUpdateStatus(1)"
+>上架</el-button>
+        <el-button
+v-if="searchForm.tab === 'all' || searchForm.tab === 'saling'" size="small"
+          @click="handleMultiUpdateStatus(0)"
+>下架</el-button>
 
       </ListHeader>
       <!-- 表格 -->
-      <el-table @selection-change="handleSectionChange" ref="tableRef" :data="tableData" stripe style="width: 100%"
-        class="mb-5" v-loading="loading">
+      <el-table
+ref="tableRef" :data="tableData" v-loading="loading" stripe style="width: 100%"
+        class="mb-5" @selection-change="handleSectionChange"
+>
         <el-table-column type="selection" width="55" />
         <el-table-column prop="title" label="商品" width="280">
           <template #default="{ row }">
             <div class="flex">
-              <el-image class="mr-3" :src="row.cover" fit="cover" style="width: 50px; height: 50px;"></el-image>
+              <el-image class="mr-3" :src="row.cover" fit="cover" style="width: 50px; height: 50px;" />
               <div class="flex-1">
                 <h5>{{ row.title }}</h5>
                 <div>
@@ -90,15 +99,23 @@
           <template #default="scope">
             <div v-if="searchForm.tab !== 'delete'">
               <el-button class="!px-1" type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
-              <el-button class="!px-1"
+              <el-button
+class="!px-1"
                 :type="(scope.row.sku_type === 0 && !scope.row.sku_value) || (scope.row.sku_type === 1 && !scope.row.goods_skus.length) ? 'danger' : 'primary'"
-                size="small" text @click="handleSetSkus(scope.row)" :loading="scope.row.skusLoading">商品规格</el-button>
-              <el-button class="!px-1" :type="scope.row.goods_banner?.length === 0 ? 'danger' : 'primary'" size="small"
-                text @click="handleSetBanners(scope.row)" :loading="scope.row.bannersLoading">设置轮播图</el-button>
-              <el-button class="!px-1" :type="!scope.row.content ? 'danger' : 'primary'" size="small" text
-                @click="handleSetContent(scope.row)" :loading="scope.row.contentLoading">商品详情</el-button>
-              <el-popconfirm title="你确定要删除该商品吗？" confirm-button-text="确认" cancel-button-text="取消"
-                @confirm="handleDelete([scope.row.id])">
+                size="small" text :loading="scope.row.skusLoading" @click="handleSetSkus(scope.row)"
+>商品规格</el-button>
+              <el-button
+class="!px-1" :type="scope.row.goods_banner?.length === 0 ? 'danger' : 'primary'" size="small"
+                text :loading="scope.row.bannersLoading" @click="handleSetBanners(scope.row)"
+>设置轮播图</el-button>
+              <el-button
+class="!px-1" :type="!scope.row.content ? 'danger' : 'primary'" size="small" text
+                :loading="scope.row.contentLoading" @click="handleSetContent(scope.row)"
+>商品详情</el-button>
+              <el-popconfirm
+title="你确定要删除该商品吗？" confirm-button-text="确认" cancel-button-text="取消"
+                @confirm="handleDelete([scope.row.id])"
+>
                 <template #reference>
                   <el-button class="!px-1" type="primary" size="small" text>删除</el-button>
                 </template>
@@ -109,30 +126,31 @@
         </el-table-column>
       </el-table>
       <div class="flex justify-center items-center">
-        <el-pagination background layout="prev, pager, next" :current-page="currentPage" :total="total"
-          :page-size="limit" @current-change="getData" />
+        <el-pagination
+background layout="prev, pager, next" :current-page="currentPage" :total="total"
+          :page-size="limit" @current-change="getData"
+/>
       </div>
 
       <!-- 新增表单抽屉 -->
       <FormDrawer ref="formDrawerRef" :title="drawerTitle" @submit="handleSubmit">
-        <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false">
+        <el-form ref="formRef" :model="form" :rules="rules" label-width="80px" :inline="false">
           <el-form-item label="商品名称" prop="title">
-            <el-input v-model="form.title" placeholder="请输入商品名称,不能超过60个字符"></el-input>
+            <el-input v-model="form.title" placeholder="请输入商品名称,不能超过60个字符" />
           </el-form-item>
           <el-form-item label="封面" prop="cover">
-            <ChooseImage v-model="form.cover"></ChooseImage>
+            <ChooseImage v-model="form.cover" />
           </el-form-item>
           <el-form-item label="商品分类" prop="category_id">
             <el-select v-model="form.category_id" placeholder="请选择商品分类" clearable filterable>
-              <el-option v-for="item in categoryList" :key="item.id" :label="item.name" :value="item.id">
-              </el-option>
+              <el-option v-for="item in categoryList" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
           <el-form-item label="商品描述" prop="desc">
-            <el-input v-model="form.desc" placeholder="选填，商品卖点简述"></el-input>
+            <el-input v-model="form.desc" placeholder="选填，商品卖点简述" />
           </el-form-item>
           <el-form-item label="商品单位" prop="unit">
-            <el-input v-model="form.unit" placeholder="请输入商品单位" style="width: 60%;"></el-input>
+            <el-input v-model="form.unit" placeholder="请输入商品单位" style="width: 60%;" />
           </el-form-item>
           <el-form-item label="总库存" prop="stock">
             <el-input v-model="form.stock" style="width: 50%;">
@@ -170,9 +188,9 @@
       </FormDrawer>
     </el-card>
 
-    <Banners @reload="getData" ref="bannersDrawerRef"></Banners>
-    <Content @reload="getData" ref="contentDrawerRef"></Content>
-    <Skus @reload="getData" ref="skusDrawerRef"></Skus>
+    <Banners ref="bannersDrawerRef" @reload="getData" />
+    <Content ref="contentDrawerRef" @reload="getData" />
+    <Skus ref="skusDrawerRef" @reload="getData" />
   </div>
 
 </template>
@@ -186,7 +204,7 @@ import SearchItem from '@/components/SearchItem.vue'
 import ListHeader from '@/components/ListHeader.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
 import ChooseImage from '@/components/ChooseImage.vue'
-import { computed, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getGoodsList, updateGoodsStatus, createGoods, updateGoods, deleteGoods, restoreGoods, destoryGoods } from '@/api/goods'
 import { useInitTable, useInitForm } from '@/composables/useCommon'

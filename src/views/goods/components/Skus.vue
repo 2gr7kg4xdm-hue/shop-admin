@@ -1,5 +1,5 @@
 <template>
-  <FormDrawer ref="formDrawerRef" title="设置商品规格" destroy-on-close @submit="submit" size="70%">
+  <FormDrawer ref="formDrawerRef" title="设置商品规格" destroy-on-close size="70%" @submit="submit">
     <el-form :model="form">
       <el-form-item label="规格类型" prop="sku_type">
         <el-radio-group v-model="form.sku_type">
@@ -35,8 +35,8 @@
         </el-form-item>
       </template>
       <template v-else>
-        <SkuCard></SkuCard>
-        <SkuTable></SkuTable>
+        <SkuCard />
+        <SkuTable />
       </template>
     </el-form>
   </FormDrawer>
@@ -85,9 +85,9 @@ const open = async (row) => {
       "cprice": 0,
       "weight": 0,
       "volume": 0
-    },
-      ininSkuCardList(res.data)
-      formDrawerRef.value.open()
+    }
+    ininSkuCardList(res.data)
+    formDrawerRef.value.open()
   } finally {
     row.skusLoading = false
   }

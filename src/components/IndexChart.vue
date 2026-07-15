@@ -5,12 +5,12 @@
       <div class="flex justify-between">
         <span class="text-sm">订单统计</span>
         <div>
-          <el-check-tag style="margin-right: 8px;" @click="changeActive(item.type)" v-for="(item, index) in typeDataList" :key="index" :checked="activeValue === item.type">{{ item.text }}</el-check-tag>
+          <el-check-tag v-for="(item, index) in typeDataList" :key="index" style="margin-right: 8px;" :checked="activeValue === item.type" @click="changeActive(item.type)">{{ item.text }}</el-check-tag>
         </div>
       </div>
     </template>
     <!-- 卡片主体(柱状图) -->
-     <div ref="el" id="chart" style="width: 100%; height: 300px;"></div>
+     <div id="chart" ref="el" style="width: 100%; height: 300px;" />
   </el-card>
 </template>
 
@@ -82,5 +82,5 @@ const getData = async () => {
 }
 // 等比例缩放
 const el = ref(null)
-useResizeObserver(el, (entries) => myChart.resize())
+useResizeObserver(el, () => myChart.resize())
 </script>

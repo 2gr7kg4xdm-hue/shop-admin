@@ -1,6 +1,6 @@
 // 把query参数转为url编码
 export const queryToUrl = (query: Record<string, any> = {}) => {
-  let q = []
+  const q = []
   for (const key in query) {
     if (query[key]) {
       q.push(`${key}=${encodeURIComponent(query[key])}`)

@@ -9,7 +9,7 @@
       </div>
     </template>
     <el-row :gutter="20">
-      <el-col :span="6" :offset="0" v-for="(item, index) in datas" :key="index">
+      <el-col v-for="(item, index) in datas" :key="index" :span="6" :offset="0">
           <el-card shadow="hover" class="border-0 inner-card">
             <div class="flex flex-col justify-center items-center">
             <span class="text-xl mb-2">{{ item.value }}</span>

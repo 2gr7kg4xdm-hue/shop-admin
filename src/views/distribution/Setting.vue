@@ -1,6 +1,8 @@
 <template>
-  <div v-loading="loading" class="bg-white p-4
-   rounded">
+  <div
+v-loading="loading" class="bg-white p-4
+   rounded"
+>
     <div>
         <h3 class="bg-gray-100 p-3 mb-4 rounded">基础设置</h3>
       <el-form :model="form" label-width="160px">
@@ -18,7 +20,7 @@
           </div>
         </el-form-item>
         <el-form-item label="分销海报图">
-          <ChooseImage :limit="9" v-model="form.spread_banners"></ChooseImage>
+          <ChooseImage v-model="form.spread_banners" :limit="9" />
         </el-form-item>
       </el-form>
     </div>
@@ -81,7 +83,7 @@
             <small class="text-gray-500 flex mt-1">关闭分销功能后不会再产生新的分销佣金，商城端分销入口会关闭。</small>
           </div>
         </el-form-item>
-        <el-button type="primary" size="small" class="ml-40" @click="submit" :loading="loading">保存</el-button>
+        <el-button type="primary" size="small" class="ml-40" :loading="loading" @click="submit">保存</el-button>
       </el-form>
     </div>
   </div>
@@ -90,6 +92,7 @@
 import ChooseImage from '@/components/ChooseImage.vue'
 import { getDistributionSetting, setDistributionSetting } from '@/api/distribution'
 import { onMounted, reactive, ref } from 'vue'
+import { toast } from '@/utils/message'
 
 const form = reactive({
   "distribution_open": 1,

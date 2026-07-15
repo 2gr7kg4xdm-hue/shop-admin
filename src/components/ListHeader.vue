@@ -9,7 +9,7 @@
         </template>
       </el-popconfirm>
       <!-- 插槽  -->
-      <slot></slot>
+      <slot />
     </div>
     <div>
       <el-tooltip v-if="btns.includes('refresh')" effect="dark" content="刷新数据" placement="top">
@@ -31,7 +31,7 @@
 </template>
 
 <script setup>
-import { Download } from '@element-plus/icons-vue';
+import { Download } from '@element-plus/icons-vue'
 import { computed } from 'vue'
 
 const props = defineProps({

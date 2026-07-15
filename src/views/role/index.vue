@@ -1,24 +1,27 @@
 <template>
   <el-card shadow="never" class="border-0">
     <!-- 新增和刷新 -->
-    <ListHeader @create="handleCreate" @refresh="getData"></ListHeader>
+    <ListHeader @create="handleCreate" @refresh="getData" />
     <!-- 表格 -->
-    <el-table :data="tableData" stripe style="width: 100%" class="mb-5" v-loading="loading">
+    <el-table v-loading="loading" :data="tableData" stripe style="width: 100%" class="mb-5">
       <el-table-column prop="name" label="角色名称" />
       <el-table-column prop="desc" label="角色描述" width="380" />
       <el-table-column label="状态" width="120">
         <template #default="{ row }">
-          <el-switch :modelValue="row.status" :active-value="1" :inactive-value="0" :loading="row.statusLoading"
-            :disabled="row.super === 1" @change="handleManagerStatus($event, row)">
-          </el-switch>
+          <el-switch
+:modelValue="row.status" :active-value="1" :inactive-value="0" :loading="row.statusLoading"
+            :disabled="row.super === 1" @change="handleManagerStatus($event, row)"
+/>
         </template>
       </el-table-column>
       <el-table-column label="操作" width="270" align="center">
         <template #default="scope">
           <el-button type="primary" size="small" text @click="openSetRule(scope.row)">配置权限</el-button>
           <el-button type="primary" size="small" text @click="handleEdit(scope.row)">修改</el-button>
-          <el-popconfirm title="你确定要删除该角色吗？" confirm-button-text="确认" cancel-button-text="取消"
-            @confirm="handleDelete(scope.row.id)">
+          <el-popconfirm
+title="你确定要删除该角色吗？" confirm-button-text="确认" cancel-button-text="取消"
+            @confirm="handleDelete(scope.row.id)"
+>
             <template #reference>
               <el-button type="primary" size="small" text>删除</el-button>
             </template>
@@ -27,29 +30,30 @@
       </el-table-column>
     </el-table>
     <div class="flex justify-center items-center">
-      <el-pagination background layout="prev, pager, next" :current-page="currentPage" :total="total" :page-size="limit"
-        @current-change="getData" />
+      <el-pagination
+background layout="prev, pager, next" :current-page="currentPage" :total="total" :page-size="limit"
+        @current-change="getData"
+/>
     </div>
 
     <!-- 新增表单抽屉 -->
     <FormDrawer ref="formDrawerRef" :title="drawerTitle" @submit="handleSubmit">
-      <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="80px" :inline="false">
         <el-form-item label="角色名称" prop="name">
-          <el-input v-model="form.name" placeholder="请输入角色名称"></el-input>
+          <el-input v-model="form.name" placeholder="请输入角色名称" />
         </el-form-item>
         <el-form-item label="角色描述" prop="desc">
-          <el-input v-model="form.desc" type="textarea" placeholder="请输入角色描述" :rows="5"></el-input>
+          <el-input v-model="form.desc" type="textarea" placeholder="请输入角色描述" :rows="5" />
         </el-form-item>
         <el-form-item label="状态" prop="status">
-          <el-switch v-model="form.status" :active-value="1" :inactive-value="0">
-          </el-switch>
+          <el-switch v-model="form.status" :active-value="1" :inactive-value="0" />
         </el-form-item>
       </el-form>
     </FormDrawer>
     <!-- 配置权限树形控件 -->
     <FormDrawer ref="setRuleFormDrawerRef" title="配置权限" @submit="handleSetRuleSubmit">
-      <el-tree-v2 ref="treeV2Ref" node-key="id" style="max-width: 600px" :data="ruleList" :props="{ label: 'name', children: 'child'}" show-checkbox :height="treeHeight" :default-expanded-keys="defaultExpandedKeys" @check="handleTreeCheck" :check-strictly="checkStrictly">
-        <template #default="{ node, data }">
+      <el-tree-v2 ref="treeV2Ref" node-key="id" style="max-width: 600px" :data="ruleList" :props="{ label: 'name', children: 'child'}" show-checkbox :height="treeHeight" :default-expanded-keys="defaultExpandedKeys" :check-strictly="checkStrictly" @check="handleTreeCheck">
+        <template #default="{ data }">
           <div>
             <el-tag :type="data.menu ? undefined : 'info'" size="small">
               {{ data.menu ? '菜单' : '权限' }}
@@ -66,7 +70,7 @@
 <script setup>
 import ListHeader from '@/components/ListHeader.vue'
 import FormDrawer from '@/components/FormDrawer.vue'
-import { computed, onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import { toast } from '@/utils/message.js'
 import { getRoleList, createRole, updateRole, deleteRole, updateRoleStatus, setRoleRules } from '@/api/role'
 import { useInitTable, useInitForm } from '@/composables/useCommon'

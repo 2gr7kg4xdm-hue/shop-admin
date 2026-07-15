@@ -1,8 +1,10 @@
 <template>
   <div class="tag-nav" :style="{ left: appStore.asideWidth }">
     <el-tabs v-model="activeTab" type="card" class="demo-tabs" @tab-remove="removeTab" @tab-change="changeTab">
-      <el-tab-pane :closable="item.path !== '/'" v-for="item in tabListStore.tabList" :key="item.path"
-        :label="item.title" :name="item.path"></el-tab-pane>
+      <el-tab-pane
+v-for="item in tabListStore.tabList" :key="item.path" :closable="item.path !== '/'"
+        :label="item.title" :name="item.path"
+/>
     </el-tabs>
 
     <span class="tag-btn">

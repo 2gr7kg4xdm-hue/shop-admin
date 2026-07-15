@@ -1,14 +1,18 @@
 <template>
   <div v-if="modelValue && preview">
-    <el-image v-if="typeof modelValue === 'string'" :src="modelValue" fit="cover"
-      class="w-[100px] h-[100px] rounded border mr-2"></el-image>
+    <el-image
+v-if="typeof modelValue === 'string'" :src="modelValue" fit="cover"
+      class="w-[100px] h-[100px] rounded border mr-2"
+/>
     <div v-else class="flex flex-wrap">
-      <div class="relative mx-1 mb-2 w-[100px] h-[100px]" v-for="(url, index) in modelValue" :key="index">
-        <el-icon class="bg-white cursor-pointer rounded-full"
-          style="position: absolute; top: 5px; right: 5px; z-index: 99;" @click="removeImage(url)">
+      <div v-for="(url, index) in modelValue" :key="index" class="relative mx-1 mb-2 w-[100px] h-[100px]">
+        <el-icon
+class="bg-white cursor-pointer rounded-full"
+          style="position: absolute; top: 5px; right: 5px; z-index: 99;" @click="removeImage(url)"
+>
           <CircleClose />
         </el-icon>
-        <el-image :src="url" fit="cover" class="w-[100px] h-[100px] rounded border mr-2"></el-image>
+        <el-image :src="url" fit="cover" class="w-[100px] h-[100px] rounded border mr-2" />
       </div>
     </div>
   </div>
@@ -17,15 +21,15 @@
       <Plus />
     </el-icon>
   </div>
-  <el-dialog title="选择图片" v-model="dialogVisible" width="80%" top="5vh">
+  <el-dialog v-model="dialogVisible" title="选择图片" width="80%" top="5vh">
     <el-container class="bg-white rounded" style="height: 70vh;">
       <el-header class="image-header">
         <el-button type="primary" size="small" @click="handleOpenCreate">新增图书分类</el-button>
         <el-button type="warning" size="small" @click="handleUploadFile">上传图片</el-button>
       </el-header>
       <el-container>
-        <ImageAside ref="imageAsideRef" @change="handleAsideChange"></ImageAside>
-        <ImageMain :limit="limit" ref="imageMianRef" @choose="handleChoose" :isVisibleCheckbox="true"></ImageMain>
+        <ImageAside ref="imageAsideRef" @change="handleAsideChange" />
+        <ImageMain ref="imageMianRef" :limit="limit" :isVisibleCheckbox="true" @choose="handleChoose" />
       </el-container>
     </el-container>
     <template #footer>
@@ -81,7 +85,7 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue'])
 const submit = () => {
   // 声明图片的url
-  let value = []
+  let value
   if (props.limit === 1) {
     value = imageUrl.value[0]
   } else {

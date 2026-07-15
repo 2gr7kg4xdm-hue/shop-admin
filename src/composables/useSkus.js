@@ -54,7 +54,7 @@ export const handleUpdateSkuCard = async (item) => {
       type: 0
     })
     item.name = item.text
-  } catch (error) {
+  } catch {
     item.text = item.name
   } finally {
     item.loading = false

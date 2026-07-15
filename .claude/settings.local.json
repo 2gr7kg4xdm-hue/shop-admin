@@ -12,7 +12,24 @@
       "Bash(node -e ' *)",
       "Bash(curl -s \"http://localhost:5173/src/views/layouts/components/header.vue\")",
       "Bash(curl -s \"http://localhost:5173/src/components/FormDrawer.vue\")",
-      "Bash(curl -s \"http://localhost:5173/node_modules/.vite/deps/vue.js?v=59a00144\")"
+      "Bash(curl -s \"http://localhost:5173/node_modules/.vite/deps/vue.js?v=59a00144\")",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\router\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\api\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\store\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\utils\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\views\\\\login\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\views\\\\home\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\views\\\\goods\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\views\\\\order\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\views\\\\user\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\views\\\\category\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\views\\\\coupon\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\styles\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\directives\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\composables\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\assets\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\views\\\\layouts\\\\components\" /b)",
+      "Bash(dir \"c:\\\\Users\\\\12562\\\\Desktop\\\\我的shop-admin\\\\src\\\\views\\\\goods\\\\components\" /b)"
     ]
   }
 }

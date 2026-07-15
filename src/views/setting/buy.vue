@@ -7,8 +7,10 @@
             <el-table-column label="支付方式">
               <template #default="{ row }">
                 <div class="flex items-center">
-                  <el-image :src="row.src" fit="fill" :lazy="true" class="mr-3 rounded"
-                    style="width: 40px; height: 40px;"></el-image>
+                  <el-image
+:src="row.src" fit="fill" :lazy="true" class="mr-3 rounded"
+                    style="width: 40px; height: 40px;"
+/>
                   <div>
                     <h6>{{ row.name }}</h6>
                     <small class="text-gray-500">{{ row.desc }}</small>
@@ -61,45 +63,49 @@
               </small>
             </div>
           </el-form-item>
-          <el-button type="primary" size="small" class="ml-40" @click="submit" :loading="loading">保存</el-button>
+          <el-button type="primary" size="small" class="ml-40" :loading="loading" @click="submit">保存</el-button>
         </el-tab-pane>
       </el-tabs>
     </el-form>
-    <FormDrawer @submit="submit" ref="formDrawerRef" title="配置">
+    <FormDrawer ref="formDrawerRef" title="配置" @submit="submit">
       <div v-if="key === 'alipay'">
         <el-form :model="form" label-width="80px">
           <el-form-item label="app_id">
-            <el-input v-model="form.alipay.app_id" style="width: 80%;"></el-input>
+            <el-input v-model="form.alipay.app_id" style="width: 80%;" />
           </el-form-item>
           <el-form-item label="公钥">
-            <el-input v-model="form.alipay.ali_public_key" style="width: 80%;" placeholder="公钥" type="textarea"
-              :rows="4"></el-input>
+            <el-input
+v-model="form.alipay.ali_public_key" style="width: 80%;" placeholder="公钥" type="textarea"
+              :rows="4"
+/>
           </el-form-item>
           <el-form-item label="私钥">
-            <el-input v-model="form.alipay.private_key" style="width: 80%;" placeholder="私钥" type="textarea"
-              :rows="4"></el-input>
+            <el-input
+v-model="form.alipay.private_key" style="width: 80%;" placeholder="私钥" type="textarea"
+              :rows="4"
+/>
           </el-form-item>
         </el-form>
       </div>
       <div v-else>
         <el-form :model="form" label-width="130px">
           <el-form-item label="公众号 APPID">
-            <el-input v-model="form.wxpay.app_id" style="width: 70%;" placeholder="公众号 APPID"></el-input>
+            <el-input v-model="form.wxpay.app_id" style="width: 70%;" placeholder="公众号 APPID" />
           </el-form-item>
           <el-form-item label="小程序 APPID">
-            <el-input v-model="form.wxpay.miniapp_id" style="width: 70%;" placeholder="小程序 APPID"></el-input>
+            <el-input v-model="form.wxpay.miniapp_id" style="width: 70%;" placeholder="小程序 APPID" />
           </el-form-item>
           <el-form-item label="小程序 secret">
-            <el-input v-model="form.wxpay.secret" style="width: 70%;" placeholder="小程序 secret"></el-input>
+            <el-input v-model="form.wxpay.secret" style="width: 70%;" placeholder="小程序 secret" />
           </el-form-item>
           <el-form-item label="appid">
-            <el-input v-model="form.wxpay.appid" style="width: 70%;" placeholder="appid"></el-input>
+            <el-input v-model="form.wxpay.appid" style="width: 70%;" placeholder="appid" />
           </el-form-item>
           <el-form-item label="商户号">
-            <el-input v-model="form.wxpay.mch_id" style="width: 70%;" placeholder="商户号"></el-input>
+            <el-input v-model="form.wxpay.mch_id" style="width: 70%;" placeholder="商户号" />
           </el-form-item>
           <el-form-item label="API 密钥">
-            <el-input v-model="form.wxpay.key" placeholder="API 密钥"></el-input>
+            <el-input v-model="form.wxpay.key" placeholder="API 密钥" />
           </el-form-item>
           <el-form-item label="cert_client">
             <el-upload 
@@ -122,9 +128,11 @@
             </el-upload>
           </el-form-item>
           <el-form-item label="cert_key">
-            <el-upload :action="updateAction" :limit="1" :headers="{
+            <el-upload
+:action="updateAction" :limit="1" :headers="{
               token: userStore.token
-            }" accpet=".pem" :on-success="updateKeySuccess" :on-error="uploadError">
+            }" accpet=".pem" :on-success="updateKeySuccess" :on-error="uploadError"
+>
               <el-button type="primary">点击上传</el-button>
               <template #tip>
                 <p class="text-rose-500">{{ form.wxpay.cert_key ? form.wxpay.cert_key : '还未配置' }}</p>
@@ -219,10 +227,10 @@ const openFormDrawer = (k) => {
   key.value = k
   formDrawerRef.value.open()
 }
-const updateClientSuccess = (response, uploadFile, uploadFiles) => {
+const updateClientSuccess = (response) => {
   form.wxpay.cert_client = response.data
 }
-const updateKeySuccess = (response, uploadFile, uploadFiles) => {
+const updateKeySuccess = (response) => {
   form.wxpay.cert_key = response.data
 }
 const uploadError = (error) => {

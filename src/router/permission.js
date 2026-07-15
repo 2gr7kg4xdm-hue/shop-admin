@@ -27,10 +27,14 @@ router.beforeEach((to, from, next) => {
   }
   const title = to.meta.title ? to.meta.title : ''
   document.title = title + '--帝沙编程后台系统'
-  hasNewRouter ? next(to.fullPath) : next()
+  if (hasNewRouter) {
+    next(to.fullPath)
+  } else {
+    next()
+  }
 })
 // 全局后置守卫
-router.afterEach((to, from) => {
+router.afterEach(() => {
   // 隐藏loading进度条
   hideFullLoading()
 })

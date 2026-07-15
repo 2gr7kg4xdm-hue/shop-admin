@@ -1,5 +1,5 @@
 <template>
-  <el-drawer title="订单详情" v-model="drawerVisible" size="50%">
+  <el-drawer v-model="drawerVisible" title="订单详情" size="50%">
     <el-card shadow="never" class="text-sm">
       <template #header>
       <div class="p-5">
@@ -32,8 +32,10 @@
         <div class="p-5">
           <div>
             <div v-for="item in info.order_items" :key="item.id" class="flex items-center mt-2">
-              <el-image class="mr-3" :src="item.goods_item?.cover ?? ''" fit="cover"
-                style="width: 60px; height: 60px;"></el-image>
+              <el-image
+class="mr-3" :src="item.goods_item?.cover ?? ''" fit="cover"
+                style="width: 60px; height: 60px;"
+/>
               <div>
                 <h6>{{ item.goods_item?.title ?? '商品已被删除' }}</h6>
                 <p v-if="item.sku" class="mt-1">
@@ -52,7 +54,7 @@
           </div>
         </div>
     </el-card>
-    <el-card shadow="never" v-if="info.ship_data" class="text-sm mb-2">
+    <el-card v-if="info.ship_data" shadow="never" class="text-sm mb-2">
       <template #header>
         <div class="p-5">
           <span class="font-bold text-sm">发货信息</span>
@@ -66,7 +68,7 @@
           <el-form label-width="80px">
             <el-form-item label="运单号">
               {{ info.ship_data?.express_no }}
-              <el-button class="ml-5" type="primary" text size="small" @click="openShipInfo(info.id)" :loading="loading">查看物流</el-button>
+              <el-button class="ml-5" type="primary" text size="small" :loading="loading" @click="openShipInfo(info.id)">查看物流</el-button>
             </el-form-item>
           </el-form>
           <el-form label-width="80px">
@@ -76,7 +78,7 @@
           </el-form>
 
     </el-card>
-    <el-card shadow="never" v-if="info.address" class="text-sm">
+    <el-card v-if="info.address" shadow="never" class="text-sm">
       <template #header>
         <div class="p-5">
           <span class="font-bold text-sm">收货信息</span>
@@ -99,7 +101,7 @@
       </el-form>
 
     </el-card>
-    <el-card shadow="never" v-if="info.refund_status !== 'pending'" class="text-sm">
+    <el-card v-if="info.refund_status !== 'pending'" shadow="never" class="text-sm">
       <template #header>
         <div class="p-5">
           <span class="font-bold text-sm">退款信息</span>
@@ -114,7 +116,7 @@
     </el-card>
   </el-drawer>
   <!-- 物流信息抽屉 -->
-  <ShipInfo ref="shipInfoRef"></ShipInfo>
+  <ShipInfo ref="shipInfoRef" />
 </template>
 
 <script setup>
@@ -153,7 +155,6 @@ const openShipInfo = (id) => {
   loading.value = true
   shipInfoRef.value.open(id).finally(() => loading.value = false)
 }
-const close = () => drawerVisible.value = false
 defineExpose({
   open
 })

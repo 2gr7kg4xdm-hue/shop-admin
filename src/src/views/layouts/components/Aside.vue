@@ -1,18 +1,20 @@
 <template>
   <div :style="{ width: appStore.asideWidth }" class="f-menu">
-    <el-menu :collapse="isCollapse" :unique-opened="true" :collapse-transition="false" router
-      :default-active="route.path" class="border-0">
+    <el-menu
+:collapse="isCollapse" :unique-opened="true" :collapse-transition="false" router
+      :default-active="route.path" class="border-0"
+>
       <template v-for="(item, index) in asideMenus" :key="index">
         <el-sub-menu v-if="item.child && item.child.length > 0" :index="item.name">
           <template #title>
             <el-icon>
-              <component :is="capitalize(item.icon)"></component>
+              <component :is="capitalize(item.icon)" />
             </el-icon>
             <span>{{ item.name }}</span>
           </template>
-          <el-menu-item v-for="(item2, index2) in item.child" :index="item2.frontpath">
+          <el-menu-item v-for="item2 in item.child" :key="item2.frontpath" :index="item2.frontpath">
             <el-icon>
-              <component :is="capitalize(item2.icon)"></component>
+              <component :is="capitalize(item2.icon)" />
             </el-icon>
             <span>{{ item2.name }}</span>
           </el-menu-item>
@@ -20,7 +22,7 @@
 
         <el-menu-item v-else :index="item.frontpath">
           <el-icon>
-            <component :is="capitalize(item.icon)"></component>
+            <component :is="capitalize(item.icon)" />
           </el-icon>
           <span>{{ item.name }}</span>
         </el-menu-item>

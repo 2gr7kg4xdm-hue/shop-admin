@@ -1,10 +1,10 @@
 <template>
   <el-row :gutter="20" class="mt-5">
-    <el-col :span="3" :offset="0" v-for="(item, index) in iconNavs" :key="index">
+    <el-col v-for="(item, index) in iconNavs" :key="index" :span="3" :offset="0">
       <el-card shadow="hover" @click="$router.push(item.path)">
         <div class="flex flex-col items-center justify-center cursor-pointer">
           <el-icon :size="16" :color="item.color">
-            <component :is="item.icon"></component>
+            <component :is="item.icon" />
           </el-icon>
         <span class="text-sm mt-2">{{ item.title }}</span>
         </div>

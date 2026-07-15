@@ -2,7 +2,7 @@
   <FormDrawer ref="formDrawerRef" title="设置商品详情" destroy-on-close @submit="submit">
     <el-form :model="form">
       <el-form-item>
-        <TinymceEditor v-model="form.content"></TinymceEditor>
+        <TinymceEditor v-model="form.content" />
       </el-form-item>
     </el-form>
   </FormDrawer>

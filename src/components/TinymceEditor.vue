@@ -1,10 +1,10 @@
 <template>
   <editor v-model="content" tag-name="div" :init="init" />
-  <ChooseImage :preview="false" ref="chooseImageRef" :limit="9"></ChooseImage>
+  <ChooseImage ref="chooseImageRef" :preview="false" :limit="9" />
 </template>
 
 <script setup>
-import Editor from "@tinymce/tinymce-vue";
+import Editor from "@tinymce/tinymce-vue"
 import ChooseImage from '@/components/ChooseImage.vue'
 import { ref, watch } from "vue"
 import { useUserStore } from '@/store/user.js'
@@ -67,9 +67,9 @@ const init = {
     })
 
   }
-};
+}
 const revert_data = (d) => {
-  emit("update:modelValue", d);
+  emit("update:modelValue", d)
 }
 
 const sanitize = (html) => html?.replace(/<img[^>]*?src="blob:[^"]*"[^>]*?>/gi, '') || html

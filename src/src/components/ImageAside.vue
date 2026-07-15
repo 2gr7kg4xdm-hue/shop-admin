@@ -1,20 +1,22 @@
 <template>
   <el-aside class="image-aside" width="220px">
-    <div class="top" v-loading="loading">
+    <div v-loading="loading" class="top">
       <AsideList v-for="item in list" :key="item.id" :active="activeId === item.id" @edit="handleEdit(item)" @delete="handleDelete(item.id)" @click="handleActiveId(item.id)">
         {{ item.name }}
       </AsideList>
     </div>
     <div class="bottom">
-      <el-pagination background layout="prev, next" :current-page="currentPage" :total="total" :page-size="limit"
-        @current-change="getData" />
+      <el-pagination
+background layout="prev, next" :current-page="currentPage" :total="total" :page-size="limit"
+        @current-change="getData"
+/>
     </div>
   </el-aside>
 
-  <FormDrawer :title="drawerTitle" ref="formDrawerRef" @submit="handleSubmit">
-    <el-form :model="form" ref="formRef" :rules="rules" label-width="80px" :inline="false" size="default">
+  <FormDrawer ref="formDrawerRef" :title="drawerTitle" @submit="handleSubmit">
+    <el-form ref="formRef" :model="form" :rules="rules" label-width="80px" :inline="false" size="default">
       <el-form-item label="分类名称" prop="name">
-        <el-input v-model="form.name"></el-input>
+        <el-input v-model="form.name" />
       </el-form-item>
       <el-form-item label="排序" prop="order">
         <el-input-number v-model="form.order" :min="0" :max="1000" />
@@ -55,7 +57,7 @@ const getData = async (page = null) => {
     if (item) {
       handleActiveId(item.id)
     }
-  } catch (err) {
+  } catch {
     ElMessage.error('获取分类数据失败')
   } finally {
     loading.value = false
@@ -115,7 +117,7 @@ const handleDelete = async (id) => {
     toast('删除成功')
     getData()
   } catch {
-    toast('删除失败', error)
+    toast('删除失败')
   }
 }
 // 点击的分类列表高亮

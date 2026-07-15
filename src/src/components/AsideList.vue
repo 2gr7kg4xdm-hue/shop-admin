@@ -1,6 +1,6 @@
 <template>
   <div class="aside-list" :class="{ active: active}">
-    <span class="truncate"><slot></slot></span>
+    <span class="truncate"><slot /></span>
     <el-button class="ml-auto" text type="primary" size="small" @click.stop="$emit('edit')">
       <el-icon :size="16"><Edit /></el-icon>
     </el-button>

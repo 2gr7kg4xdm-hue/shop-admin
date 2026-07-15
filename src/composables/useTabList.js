@@ -42,7 +42,7 @@ export function useTabList() {
       tabListStore.tabList.push(tab)
     }
   }
-  onBeforeRouteUpdate((to, from) => {
+  onBeforeRouteUpdate((to) => {
     activeTab.value = to.path
     addTab({
       title: to.meta.title,
@@ -55,14 +55,14 @@ export function useTabList() {
     // 全部关闭
     if (commandValue === 'clearAll') {
       activeTab.value = '/'
-      tabList = [{
+      tabList.value = [{
         title: '后台首页',
         path: '/'
       }]
     }
     // 关闭其他
     if (commandValue === 'clearOther') {
-      tabList = tabListStore.tabList.filter(item => item.path === '/' || item.path === activeTab.value)
+      tabList.value = tabListStore.tabList.filter(item => item.path === '/' || item.path === activeTab.value)
     }
     tabListStore.setTabList(tabList)
   }

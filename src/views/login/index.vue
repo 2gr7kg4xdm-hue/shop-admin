@@ -9,9 +9,9 @@
     <el-col :lg="8" :md="12" class="right">
       <h2 class="title">欢迎回来</h2>
       <div class="sub-title">
-        <span class="line"></span>
+        <span class="line" />
         <span>账号密码登录</span>
-        <span class="line"></span>
+        <span class="line" />
       </div>
       <el-form ref="formRef" :rules="rules" :model="form" class="w-250px" @keyup.enter="onSubmit">
         <el-form-item prop="username">
@@ -33,7 +33,7 @@
           </el-input>
         </el-form-item>
         <el-form-item>
-          <el-button :loading="loading" @click="onSubmit" type="primary" round class="w-250px bg-[#626aef] hover:bg-[#5560d6]">登 录</el-button>
+          <el-button :loading="loading" type="primary" round class="w-250px bg-[#626aef] hover:bg-[#5560d6]" @click="onSubmit">登 录</el-button>
         </el-form-item>
       </el-form>
     </el-col>
@@ -46,7 +46,6 @@ import { toast } from '@/utils/message.js'
 import { getLoginAPI, getManagerInfoAPI } from '@/api/manager'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/store/user'
-import useStore from 'element-plus/es/components/table/src/store/index.mjs'
 const userStore = useUserStore()
 const router = useRouter()
 const form = ref({
@@ -86,7 +85,7 @@ const onSubmit = () => {
         userStore.setUserInfo(res2.data)
         // 跳转首页
         router.replace('/')
-      } catch (error) {
+      } catch {
         // 错误提示由响应拦截器统一处理
       } finally {
         loading.value = false

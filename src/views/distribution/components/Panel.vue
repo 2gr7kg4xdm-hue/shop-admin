@@ -1,7 +1,7 @@
 <template>
   <el-row :gutter="20">
     <template v-if="loading">
-      <el-col :span="6" :offset="0" v-for="i in 4" :key="i">
+      <el-col v-for="i in 4" :key="i" :span="6" :offset="0">
         <el-skeleton style="width: 100%" animated loading>
           <template #template>
             <el-card shadow="hover">
@@ -17,7 +17,7 @@
         </el-skeleton>
       </el-col>
     </template>
-    <el-col :span="6" :offset="0" v-for="(item, index) in list" :key="index">
+    <el-col v-for="(item, index) in list" :key="index" :span="6" :offset="0">
       <el-card shadow="never">
         <div class="flex items-center">
           <el-icon class="mr-2 rounded-full" style="width: 40px; height: 40px;" :class="iconColors[index]" color="#fff">

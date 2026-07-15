@@ -3,8 +3,10 @@
     <el-tag v-for="tag in dynamicTags" :key="tag" closable :disable-transitions="false" @close="handleClose(tag)">
       {{ tag }}
     </el-tag>
-    <el-input v-if="inputVisible" ref="InputRef" v-model="inputValue" class="w-20" size="small"
-      @keyup.enter="handleInputConfirm" @blur="handleInputConfirm" />
+    <el-input
+v-if="inputVisible" ref="InputRef" v-model="inputValue" class="w-20" size="small"
+      @keyup.enter="handleInputConfirm" @blur="handleInputConfirm"
+/>
     <el-button v-else class="button-new-tag" size="small" @click="showInput">
       + 添加值
     </el-button>

@@ -53,7 +53,7 @@ export function useRepassoword() {
           userStore.logoutClear()
           // 跳转登录页
           router.push('/login')
-        } catch (error) {
+        } catch {
           // 错误提示由响应拦截器统一处理
         } finally {
           formDrawerRef.value.hideLoading()

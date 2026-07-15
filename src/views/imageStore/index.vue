@@ -6,8 +6,8 @@
       
     </el-header>
     <el-container>
-      <ImageAside ref="imageAsideRef" @change="handleAsideChange"></ImageAside>
-      <ImageMain ref="imageMianRef"></ImageMain>
+      <ImageAside ref="imageAsideRef" @change="handleAsideChange" />
+      <ImageMain ref="imageMianRef" />
       
     </el-container>
   </el-container>

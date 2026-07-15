@@ -1,8 +1,8 @@
 <template>
-  <el-drawer title="物流信息" v-model="drawerVisible" size="40%">
+  <el-drawer v-model="drawerVisible" title="物流信息" size="40%">
     <el-card shadow="never" class="!border-0 mb-5">
       <div class="flex items-center">
-        <el-image :src="info.logo" fit="fill" :lazy="true" class="rounded mr-2 border" style="width: 60px; height: 60px;"></el-image>
+        <el-image :src="info.logo" fit="fill" :lazy="true" class="rounded mr-2 border" style="width: 60px; height: 60px;" />
         <div>
           <p class="text-sm mb-2">物流公司：{{ info.typename }}</p>
           <p class="text-sm">物流单号：{{ info.number }}</p>

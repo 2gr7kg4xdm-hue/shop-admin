@@ -4,7 +4,7 @@ import { ref } from 'vue'
 export const useAppStore = defineStore('app', () => {
   const asideWidth = ref('250px')
 
-  const setAsideWidth = (width) => {
+  const setAsideWidth = () => {
     asideWidth.value = asideWidth.value === '250px' ? '64px' : '250px'
   }
 

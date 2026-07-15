@@ -3,43 +3,51 @@
   <div>
     <!-- 标签名称 -->
     <el-tabs v-model="searchForm.tab" @tab-change="getData">
-      <el-tab-pane v-for="(item, index) in tabbars" :key="index" :label="item.name" :name="item.key"></el-tab-pane>
+      <el-tab-pane v-for="(item, index) in tabbars" :key="index" :label="item.name" :name="item.key" />
     </el-tabs>
     <el-card shadow="never" class="border-0">
       <!-- 搜索 -->
       <Search :model="searchForm" @search="getData" @reset="resetSearchForm">
         <SearchItem label="订单编号">
-          <el-input v-model="searchForm.no" placeholder="订单编号" clearable></el-input>
+          <el-input v-model="searchForm.no" placeholder="订单编号" clearable />
         </SearchItem>
         <template #show>
           <SearchItem label="收货人">
-            <el-input v-model="searchForm.name" placeholder="收货人" clearable></el-input>
+            <el-input v-model="searchForm.name" placeholder="收货人" clearable />
           </SearchItem>
           <SearchItem label="手机号">
-            <el-input v-model="searchForm.phone" placeholder="手机号" clearable></el-input>
+            <el-input v-model="searchForm.phone" placeholder="手机号" clearable />
           </SearchItem>
           <SearchItem label="开始时间">
-            <el-date-picker v-model="searchForm.starttime" type="date" placeholder="开始日期" style="width: 90%;"
-              value-format="YYYY-MM-DD" />
+            <el-date-picker
+v-model="searchForm.starttime" type="date" placeholder="开始日期" style="width: 90%;"
+              value-format="YYYY-MM-DD"
+/>
           </SearchItem>
           <SearchItem label="结束时间">
-            <el-date-picker v-model="searchForm.endtime" type="date" placeholder="结束日期" style="width: 90%;"
-              value-format="YYYY-MM-DD" />
+            <el-date-picker
+v-model="searchForm.endtime" type="date" placeholder="结束日期" style="width: 90%;"
+              value-format="YYYY-MM-DD"
+/>
           </SearchItem>
         </template>
       </Search>
       <!-- 新增和刷新 -->
       <ListHeader data="refresh,download" @refresh="getData" @download="handleExportExcel">
-        <el-popconfirm title="你确定要批量删除选中商品吗？" confirm-button-text="确认" cancel-button-text="取消"
-          @confirm="handleMultiDelete">
+        <el-popconfirm
+title="你确定要批量删除选中商品吗？" confirm-button-text="确认" cancel-button-text="取消"
+          @confirm="handleMultiDelete"
+>
           <template #reference>
             <el-button type="danger" size="small">批量删除</el-button>
           </template>
         </el-popconfirm>
       </ListHeader>
       <!-- 表格 -->
-      <el-table @selection-change="handleSectionChange" ref="tableRef" :data="tableData" stripe style="width: 100%"
-        class="mb-5" v-loading="loading">
+      <el-table
+ref="tableRef" :data="tableData" v-loading="loading" stripe style="width: 100%"
+        class="mb-5" @selection-change="handleSectionChange"
+>
         <el-table-column type="selection" width="55" />
         <el-table-column prop="title" label="商品" width="350">
           <template #default="{ row }">
@@ -55,8 +63,10 @@
                 </div>
               </div>
               <div v-for="item in row.order_items" :key="item.id" class="flex items-center mt-2">
-                <el-image class="mr-3" :src="item.goods_item?.cover || ''" fit="cover"
-                  style="width: 30px; height: 30px;"></el-image>
+                <el-image
+class="mr-3" :src="item.goods_item?.cover || ''" fit="cover"
+                  style="width: 30px; height: 30px;"
+/>
                 <h6 class="text-blue-500">{{ item.goods_item?.title || '商品已被删除' }}</h6>
               </div>
             </div>
@@ -93,23 +103,31 @@
         <el-table-column label="操作" align="right">
           <template #default="{ row }">
             <el-button class="!px-1" type="primary" size="small" text @click="handleOrderInfo(row)">订单详情</el-button>
-            <el-button v-if="searchForm.tab === 'noship'" class="!px-1" type="primary" size="small"
-              text>订单发货</el-button>
-            <el-button v-if="searchForm.tab === 'refunding'" class="!px-1" type="primary" size="small" text
-              @click="handleRefund(row.id, 1)">同意退款</el-button>
-            <el-button v-if="searchForm.tab === 'refunding'" class="!px-1" type="primary" size="small" text
-              @click="handleRefund(row.id, 0)">拒绝退款</el-button>
+            <el-button
+v-if="searchForm.tab === 'noship'" class="!px-1" type="primary" size="small"
+              text
+>订单发货</el-button>
+            <el-button
+v-if="searchForm.tab === 'refunding'" class="!px-1" type="primary" size="small" text
+              @click="handleRefund(row.id, 1)"
+>同意退款</el-button>
+            <el-button
+v-if="searchForm.tab === 'refunding'" class="!px-1" type="primary" size="small" text
+              @click="handleRefund(row.id, 0)"
+>拒绝退款</el-button>
           </template>
         </el-table-column>
       </el-table>
       <div class="flex justify-center items-center">
-        <el-pagination background layout="prev, pager, next" :current-page="currentPage" :total="total"
-          :page-size="limit" @current-change="getData" />
+        <el-pagination
+background layout="prev, pager, next" :current-page="currentPage" :total="total"
+          :page-size="limit" @current-change="getData"
+/>
       </div>
     </el-card>
 
-    <ExportExcel ref="exportExcelRef" :tabbars="tabbars"></ExportExcel>
-    <OrderInfoDrawer ref="orderInfoDrawerRef"></OrderInfoDrawer>
+    <ExportExcel ref="exportExcelRef" :tabbars="tabbars" />
+    <OrderInfoDrawer ref="orderInfoDrawerRef" />
   </div>
 </template>
 
@@ -119,7 +137,7 @@ import ExportExcel from './components/ExportExcel.vue'
 import Search from '@/components/Search.vue'
 import SearchItem from '@/components/SearchItem.vue'
 import ListHeader from '@/components/ListHeader.vue'
-import { computed, onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import { toast, showModel, showPrompt } from '@/utils/message.js'
 import { getOrderList, deleteOrder, refundOrder } from '@/api/order'
 import { useInitTable } from '@/composables/useCommon'
@@ -132,11 +150,9 @@ const {
   total,
   limit,
   getData,
-  handleDelete,
   handleSectionChange,
   tableRef,
-  handleMultiDelete,
-  multiSectionIds
+  handleMultiDelete
 } = useInitTable({
   searchForm: {
     tab: 'all',
@@ -218,7 +234,7 @@ const handleRefund = (id, agree) => {
     if (!agree) {
       data.disagree_reason = value
     }
-    refundOrder(id, data).then(res => {
+    refundOrder(id, data).then(() => {
       getData()
       toast('操作成功')
     })
